@@ -5,5 +5,8 @@ description: >
   among the best neighborhoods in the Boston area.
 color: "#4A8B5C"
 restaurants: []
-cafesDesserts: []
-attractions: []
+cafesDesserts:
+  - name: Diesel Cafe
+attractions:
+  - name: MemTea
+  - name: Glass Ripples

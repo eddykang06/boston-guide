@@ -4,6 +4,7 @@ description: >
   The oldest part of the city, where colonial-era streets meet the
   Financial District, City Hall Plaza, and Faneuil Hall Marketplace.
 color: "#8C2F39"
-restaurants: []
+restaurants:
+  - name: bb.q Chicken
 cafesDesserts: []
 attractions: []
