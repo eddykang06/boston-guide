@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BostonMap from '../components/BostonMap.astro';
+---
+
+<Layout title="Boston, on foot — an interactive neighborhood guide">
+  <section class="max-w-7xl mx-auto px-6 pt-10 pb-6">
+    <h1 class="text-2xl font-semibold mb-2">Find a neighborhood</h1>
+    <p class="text-[var(--color-muted)] max-w-2xl">
+      A personal map of restaurants and spots worth remembering, organized
+      by neighborhood. Click an area on the map to see what's there.
+    </p>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-6 pb-16">
+    <BostonMap />
+  </section>
+</Layout>

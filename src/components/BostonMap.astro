@@ -1,0 +1,271 @@
+---
+import neighborhoods from '../data/neighborhoods-geo.json';
+
+const REGIONS = [
+  {
+    label: 'Cambridge',
+    slugs: [
+      'harvard-square', 'kendall-mit', 'central-square', 'inman-square', 'porter-square',
+      'cambridgeport', 'east-cambridge', 'mid-cambridge', 'riverside', 'west-cambridge',
+      'baldwin',
+    ],
+  },
+  {
+    label: 'Somerville',
+    slugs: ['davis-square', 'ball-square', 'union-square', 'spring-hill', 'east-somerville'],
+  },
+  {
+    label: 'Allston/Brighton',
+    slugs: ['allston', 'brighton'],
+  },
+  {
+    label: 'Boston',
+    slugs: [
+      'downtown', 'chinatown', 'back-bay', 'beacon-hill', 'west-end', 'north-end', 'south-end',
+      'fenway-kenmore', 'longwood', 'south-boston', 'seaport', 'charlestown',
+    ],
+  },
+];
+
+const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
+---
+
+<div class="map-shell">
+  <div id="boston-map" class="map-canvas" aria-label="Interactive map of Boston-area neighborhoods. Select a colored area to view its guide."></div>
+</div>
+
+<script type="application/json" id="neighborhoods-data" set:html={JSON.stringify(neighborhoods)} />
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const dataEl = document.getElementById('neighborhoods-data');
+  const areas = JSON.parse(dataEl.textContent);
+
+  const mapEl = document.getElementById('boston-map');
+  const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, minZoom: 11 });
+
+  function tileUrlFor(theme) {
+    const variant = theme === 'dark' ? 'dark_all' : 'light_all';
+    return `https://{s}.basemaps.cartocdn.com/${variant}/{z}/{x}/{y}{r}.png`;
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  let tileLayer = L.tileLayer(tileUrlFor(currentTheme()), {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  }).addTo(map);
+
+  window.addEventListener('theme-change', (e) => {
+    map.removeLayer(tileLayer);
+    tileLayer = L.tileLayer(tileUrlFor(e.detail.theme), {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19,
+    }).addTo(map);
+  });
+
+  let locationMarker = null;
+  let accuracyCircle = null;
+
+  const LocateControl = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const button = L.DomUtil.create('button', 'locate-control');
+      button.type = 'button';
+      button.title = 'Show my location';
+      button.setAttribute('aria-label', 'Show my location');
+      button.textContent = '⌖';
+      L.DomEvent.disableClickPropagation(button);
+
+      button.addEventListener('click', () => {
+        if (!navigator.geolocation) return;
+
+        button.disabled = true;
+        navigator.geolocation.getCurrentPosition(
+          ({ coords }) => {
+            const latLng = [coords.latitude, coords.longitude];
+
+            if (locationMarker) {
+              locationMarker.setLatLng(latLng);
+              accuracyCircle.setLatLng(latLng).setRadius(coords.accuracy);
+            } else {
+              accuracyCircle = L.circle(latLng, {
+                radius: coords.accuracy,
+                color: '#2563eb',
+                weight: 1,
+                fillColor: '#2563eb',
+                fillOpacity: 0.15,
+              }).addTo(map);
+              locationMarker = L.circleMarker(latLng, {
+                radius: 8,
+                color: '#fff',
+                weight: 2,
+                fillColor: '#2563eb',
+                fillOpacity: 1,
+              }).addTo(map);
+            }
+
+            map.setView(latLng, Math.max(map.getZoom(), 15));
+            button.disabled = false;
+          },
+          () => {
+            button.disabled = false;
+          },
+        );
+      });
+
+      return button;
+    },
+  });
+
+  map.addControl(new LocateControl());
+
+  const layers = [];
+
+  areas.forEach((area) => {
+    const feature = {
+      type: 'Feature',
+      properties: { name: area.name, slug: area.slug },
+      geometry: area.geometry,
+    };
+
+    const baseStyle = { color: '#fffdf9', weight: 1, fillColor: area.color, fillOpacity: 0.42 };
+    const hoverStyle = { weight: 2, fillOpacity: 0.65 };
+
+    const layer = L.geoJSON(feature, { style: baseStyle });
+    layer.bindTooltip(area.name, { sticky: true, direction: 'top', className: 'area-tooltip' });
+
+    layer.on('mouseover', () => layer.setStyle(hoverStyle));
+    layer.on('mouseout', () => layer.setStyle(baseStyle));
+    layer.on('click', () => {
+      window.location.href = `/neighborhoods/${area.slug}/`;
+    });
+
+    layer.addTo(map);
+    layers.push(layer);
+  });
+
+  const group = L.featureGroup(layers);
+  map.fitBounds(group.getBounds(), { padding: [16, 16] });
+</script>
+
+<nav class="area-index" aria-label="Browse all neighborhoods">
+  {
+    REGIONS.map((region) => (
+      <div class="area-index-group">
+        <h3>{region.label}</h3>
+        <ul>
+          {region.slugs.map((slug) => {
+            const n = bySlug[slug];
+            return (
+              <li>
+                <a href={`/neighborhoods/${slug}/`}>
+                  <span class="dot" style={`background:${n.color};`} />
+                  {n.name}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
+  }
+</nav>
+
+<style>
+  .map-shell {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 12px 30px -18px rgba(30, 20, 10, 0.35);
+  }
+
+  .map-canvas {
+    height: min(85vh, 780px);
+    min-height: 420px;
+    width: 100%;
+    background: var(--color-paper);
+  }
+
+  :global(.locate-control) {
+    width: 34px;
+    height: 34px;
+    border: 2px solid rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  :global(.locate-control:hover) {
+    background: var(--color-brand);
+    color: #fff;
+  }
+
+  :global(.locate-control:disabled) {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  :global(.area-tooltip) {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .area-index {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.5rem 2rem;
+  }
+
+  .area-index-group h3 {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .area-index-group ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .area-index-group a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .area-index-group a:hover {
+    color: var(--color-brand);
+  }
+
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'A personal, walking record of Boston-area neighborhoods, restaurants, and favorite spots.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        document.documentElement.setAttribute('data-theme', stored || 'light');
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--color-paper)] text-[var(--color-ink)] flex flex-col min-h-screen">
+    <header class="border-b border-[var(--color-line)]">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <a href="/" class="font-[var(--font-display)] text-xl font-semibold tracking-tight">
+          Eddy's guide to Boston
+        </a>
+        <nav class="text-sm text-[var(--color-muted)] flex items-center gap-4">
+          <a href="/" class="hover:text-[var(--color-brand)] transition-colors">Map</a>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 min-w-0">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--color-line)] mt-16">
+      <div class="max-w-7xl mx-auto px-6 py-8 text-sm text-[var(--color-muted)] flex flex-col sm:flex-row gap-2 sm:justify-between">
+        <p>A guide to some of my favorite spots across the greater Boston area.</p>
+        <p>Updated as I explore new spots.</p>
+      </div>
+    </footer>
+  </body>
+</html>
