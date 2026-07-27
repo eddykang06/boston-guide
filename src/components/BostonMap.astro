@@ -34,19 +34,26 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
   <div id="boston-map" class="map-canvas" aria-label="Interactive map of Boston-area neighborhoods. Select a colored area to view its guide."></div>
 </div>
 
-<script type="application/json" id="neighborhoods-data" set:html={JSON.stringify(neighborhoods)} />
+<script type="application/json" id="neighborhoods-data" is:inline set:html={JSON.stringify(neighborhoods)} />
 
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
 
+  interface Area {
+    slug: string;
+    name: string;
+    color: string;
+    geometry: GeoJSON.Geometry;
+  }
+
   const dataEl = document.getElementById('neighborhoods-data')!;
-  const areas = JSON.parse(dataEl.textContent!);
+  const areas: Area[] = JSON.parse(dataEl.textContent!);
 
   const mapEl = document.getElementById('boston-map')!;
   const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, minZoom: 11 });
 
-  function tileUrlFor(theme) {
+  function tileUrlFor(theme: string) {
     const variant = theme === 'dark' ? 'dark_all' : 'light_all';
     return `https://{s}.basemaps.cartocdn.com/${variant}/{z}/{x}/{y}{r}.png`;
   }
@@ -73,8 +80,8 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
     }).addTo(map);
   });
 
-  let locationMarker = null;
-  let accuracyCircle = null;
+  let locationMarker: L.CircleMarker | null = null;
+  let accuracyCircle: L.Circle | null = null;
 
   const LocateControl = L.Control.extend({
     options: { position: 'topright' },
@@ -92,9 +99,9 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
         button.disabled = true;
         navigator.geolocation.getCurrentPosition(
           ({ coords }) => {
-            const latLng = [coords.latitude, coords.longitude];
+            const latLng: L.LatLngTuple = [coords.latitude, coords.longitude];
 
-            if (locationMarker) {
+            if (locationMarker && accuracyCircle) {
               locationMarker.setLatLng(latLng);
               accuracyCircle.setLatLng(latLng).setRadius(coords.accuracy);
             } else {
@@ -129,10 +136,10 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
 
   map.addControl(new LocateControl());
 
-  const layers = [];
+  const layers: L.GeoJSON[] = [];
 
   areas.forEach((area) => {
-    const feature = {
+    const feature: GeoJSON.Feature = {
       type: 'Feature',
       properties: { name: area.name, slug: area.slug },
       geometry: area.geometry,
@@ -147,7 +154,7 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
     layer.on('mouseover', () => layer.setStyle(hoverStyle));
     layer.on('mouseout', () => layer.setStyle(baseStyle));
     layer.on('click', () => {
-      window.location.href = `/neighborhoods/${area.slug}/`;
+      window.location.href = `${import.meta.env.BASE_URL}neighborhoods/${area.slug}/`;
     });
 
     layer.addTo(map);
@@ -168,7 +175,7 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
             const n = bySlug[slug];
             return (
               <li>
-                <a href={`/neighborhoods/${slug}/`}>
+                <a href={`${import.meta.env.BASE_URL}neighborhoods/${slug}/`}>
                   <span class="dot" style={`background:${n.color};`} />
                   {n.name}
                 </a>

@@ -14,7 +14,7 @@ const { title, description = 'A personal, walking record of Boston-area neighbor
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
@@ -29,11 +29,11 @@ const { title, description = 'A personal, walking record of Boston-area neighbor
   <body class="bg-[var(--color-paper)] text-[var(--color-ink)] flex flex-col min-h-screen">
     <header class="border-b border-[var(--color-line)]">
       <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-        <a href="/" class="font-[var(--font-display)] text-xl font-semibold tracking-tight">
+        <a href={import.meta.env.BASE_URL} class="font-[var(--font-display)] text-xl font-semibold tracking-tight">
           Eddy's guide to Boston
         </a>
         <nav class="text-sm text-[var(--color-muted)] flex items-center gap-4">
-          <a href="/" class="hover:text-[var(--color-brand)] transition-colors">Map</a>
+          <a href={import.meta.env.BASE_URL} class="hover:text-[var(--color-brand)] transition-colors">Map</a>
           <ThemeToggle />
         </nav>
       </div>

@@ -23,7 +23,7 @@ const { name, tagline, description, color, restaurants, cafesDesserts, attractio
 <Layout title={`${name} — Boston, on foot`} description={tagline}>
   <section class="max-w-3xl mx-auto px-6 pt-10 pb-8">
     <a
-      href="/"
+      href={import.meta.env.BASE_URL}
       class="text-sm text-[var(--color-muted)] hover:text-[var(--color-brand)] inline-flex items-center gap-1 transition-colors"
     >
       ← Back to the map
