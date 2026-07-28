@@ -7,6 +7,8 @@ interface Place {
   photos?: string[];
   tags?: string[];
   url?: string;
+  bucketList?: boolean;
+  reason?: string;
 }
 
 interface Props {
@@ -15,13 +17,17 @@ interface Props {
 }
 
 const { place, accent } = Astro.props;
-const photos = (place.photos ?? []).slice(0, 2);
+const photos = (place.photos ?? []).slice(0, 2).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`);
 const mapsUrl = place.address
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.address}`)}`
   : undefined;
+const blurb = place.bucketList ? place.reason : place.description;
 ---
 
-<article class="rounded-xl border border-[var(--color-line)] bg-[var(--color-paper-raised)] overflow-hidden flex flex-col">
+<article
+  class={`rounded-xl border bg-[var(--color-paper-raised)] overflow-hidden flex flex-col ${place.bucketList ? 'border-dashed' : ''}`}
+  style={`border-color:${place.bucketList ? accent : 'var(--color-line)'};`}
+>
   {
     photos.length > 0 && (
       <div class="grid gap-px bg-[var(--color-line)]" style={`grid-template-columns: repeat(${photos.length}, 1fr);`}>
@@ -45,6 +51,17 @@ const mapsUrl = place.address
     </div>
 
     {
+      place.bucketList && (
+        <span
+          class="text-xs font-semibold px-2 py-0.5 rounded-full border border-dashed w-fit"
+          style={`color:${accent}; border-color:${accent};`}
+        >
+          🔖 Bucket list
+        </span>
+      )
+    }
+
+    {
       place.address && (
         <a
           href={mapsUrl}
@@ -57,7 +74,7 @@ const mapsUrl = place.address
       )
     }
 
-    {place.description && <p class="text-sm text-[var(--color-muted)] leading-relaxed">{place.description}</p>}
+    {blurb && <p class="text-sm text-[var(--color-muted)] leading-relaxed">{blurb}</p>}
 
     {
       (place.tags?.length || place.url) && (

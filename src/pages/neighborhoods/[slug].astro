@@ -3,6 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
 import EmptyState from '../../components/EmptyState.astro';
+import NeighborhoodMap from '../../components/NeighborhoodMap.astro';
+import neighborhoodsGeo from '../../data/neighborhoods-geo.json';
 
 export async function getStaticPaths() {
   const neighborhoods = await getCollection('neighborhoods');
@@ -17,10 +19,44 @@ interface Props {
 }
 
 const { neighborhood } = Astro.props;
-const { name, tagline, description, color, restaurants, cafesDesserts, attractions } = neighborhood.data;
+const { name, tagline, description, color, photos, restaurants, cafesDesserts, attractions } = neighborhood.data;
+
+const geometry = neighborhoodsGeo.find((n) => n.slug === neighborhood.id)!.geometry as GeoJSON.Geometry;
+
+const headerPhotos = photos.map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`);
+
+const mapPlaces = [
+  { category: 'Restaurant', items: restaurants },
+  { category: 'Cafe/Dessert', items: cafesDesserts },
+  { category: 'Attraction', items: attractions },
+].flatMap(({ category, items }) =>
+  items
+    .filter((place) => place.lat != null && place.lng != null)
+    .map((place) => ({
+      name: place.name,
+      lat: place.lat!,
+      lng: place.lng!,
+      category,
+      blurb: place.bucketList ? place.reason : place.description,
+      photo: place.photos?.[0] ? `${import.meta.env.BASE_URL}${place.photos[0].replace(/^\//, '')}` : undefined,
+      mapsUrl: place.address
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.address}`)}`
+        : undefined,
+    })),
+);
 ---
 
 <Layout title={`${name} — Boston, on foot`} description={tagline}>
+  {
+    headerPhotos.length > 0 && (
+      <div class="grid gap-1" style={`grid-template-columns: repeat(${headerPhotos.length}, 1fr);`}>
+        {headerPhotos.map((src) => (
+          <img src={src} alt={name} loading="lazy" class="w-full h-56 sm:h-72 object-cover" />
+        ))}
+      </div>
+    )
+  }
+
   <section class="max-w-3xl mx-auto px-6 pt-10 pb-8">
     <a
       href={import.meta.env.BASE_URL}
@@ -35,6 +71,11 @@ const { name, tagline, description, color, restaurants, cafesDesserts, attractio
     </h1>
     <p class="mt-2" style={`color:${color};`}>{tagline}</p>
     <p class="mt-4 text-[var(--color-muted)] leading-relaxed">{description}</p>
+  </section>
+
+  <section class="max-w-3xl mx-auto px-6 pb-12">
+    <h2 class="text-2xl font-semibold mb-4">Map</h2>
+    <NeighborhoodMap geometry={geometry} color={color} places={mapPlaces} />
   </section>
 
   <section class="max-w-3xl mx-auto px-6 pb-12">

@@ -5,10 +5,14 @@ const place = z.object({
   name: z.string(),
   description: z.string().default(''),
   address: z.string().optional(),
+  lat: z.number().optional(),
+  lng: z.number().optional(),
   rating: z.number().min(0).max(5).optional(),
   photos: z.array(z.string()).max(2).default([]),
   tags: z.array(z.string()).default([]),
   url: z.string().url().optional(),
+  bucketList: z.boolean().default(false),
+  reason: z.string().optional(),
 });
 
 const neighborhoods = defineCollection({
@@ -18,6 +22,7 @@ const neighborhoods = defineCollection({
     tagline: z.string(),
     description: z.string(),
     color: z.string(),
+    photos: z.array(z.string()).max(4).default([]),
     restaurants: z.array(place).default([]),
     cafesDesserts: z.array(place).default([]),
     attractions: z.array(place).default([]),

@@ -1,0 +1,174 @@
+---
+interface MapPlace {
+  name: string;
+  lat: number;
+  lng: number;
+  category: string;
+  blurb?: string;
+  photo?: string;
+}
+
+interface Props {
+  geometry: GeoJSON.Geometry;
+  color: string;
+  places: MapPlace[];
+}
+
+const { geometry, color, places } = Astro.props;
+---
+
+<div class="map-shell">
+  <div id="neighborhood-map" class="map-canvas" aria-label="Map of this neighborhood with tagged locations"></div>
+</div>
+
+<script type="application/json" id="neighborhood-map-data" is:inline set:html={JSON.stringify({ geometry, color, places })} />
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  interface MapPlace {
+    name: string;
+    lat: number;
+    lng: number;
+    category: string;
+    blurb?: string;
+    photo?: string;
+  }
+
+  interface MapData {
+    geometry: GeoJSON.Geometry;
+    color: string;
+    places: MapPlace[];
+  }
+
+  const dataEl = document.getElementById('neighborhood-map-data')!;
+  const { geometry, color, places }: MapData = JSON.parse(dataEl.textContent!);
+
+  const mapEl = document.getElementById('neighborhood-map')!;
+  const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  }).addTo(map);
+
+  const feature: GeoJSON.Feature = { type: 'Feature', properties: {}, geometry };
+
+  // Frame the view on the tagged places themselves (not the whole neighborhood
+  // outline) so the map opens zoomed in on the spots that matter. Falls back to
+  // the neighborhood outline only if no places have coordinates yet.
+  //
+  // Bounds are computed from detached geometry and the view is set BEFORE any
+  // vector layer is added to the map — Leaflet's SVG renderer throws if a path
+  // layer is added while the map has no center/zoom set yet.
+  const bounds =
+    places.length > 0
+      ? L.latLngBounds(places.map((place): L.LatLngTuple => [place.lat, place.lng]))
+      : L.geoJSON(feature).getBounds();
+  map.fitBounds(bounds, { padding: [40, 40], maxZoom: 17 });
+
+  L.geoJSON(feature, {
+    style: { color, weight: 2, fillColor: color, fillOpacity: 0.06 },
+  }).addTo(map);
+
+  places.forEach((place) => {
+    const latLng: L.LatLngTuple = [place.lat, place.lng];
+    const marker = L.circleMarker(latLng, {
+      radius: 8,
+      color: '#fff',
+      weight: 2,
+      fillColor: color,
+      fillOpacity: 1,
+    }).addTo(map);
+
+    const preview = document.createElement('div');
+    preview.className = 'place-preview';
+
+    if (place.photo) {
+      const img = document.createElement('img');
+      img.src = place.photo;
+      img.alt = '';
+      img.className = 'place-preview-photo';
+      preview.appendChild(img);
+    }
+
+    const body = document.createElement('div');
+    body.className = 'place-preview-body';
+
+    const title = document.createElement('div');
+    title.className = 'place-preview-title';
+    title.textContent = place.name;
+    body.appendChild(title);
+
+    if (place.blurb) {
+      const blurb = document.createElement('div');
+      blurb.className = 'place-preview-blurb';
+      blurb.textContent = place.blurb;
+      body.appendChild(blurb);
+    }
+
+    preview.appendChild(body);
+
+    marker.bindTooltip(preview, { direction: 'top', offset: [0, -8], className: 'place-preview-tooltip' });
+  });
+</script>
+
+<style>
+  .map-shell {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+  }
+
+  .map-canvas {
+    height: 320px;
+    width: 100%;
+    background: var(--color-paper);
+  }
+
+  :global(.place-preview-tooltip) {
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    opacity: 1;
+  }
+
+  :global(.place-preview) {
+    width: 170px;
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  :global(.place-preview-photo) {
+    display: block;
+    width: 100%;
+    height: 85px;
+    object-fit: cover;
+  }
+
+  :global(.place-preview-body) {
+    padding: 0.5rem 0.6rem;
+    background: var(--color-paper-raised);
+  }
+
+  :global(.place-preview-title) {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  :global(.place-preview-blurb) {
+    margin-top: 0.15rem;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--color-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>
