@@ -1,17 +1,34 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BostonMap from '../components/BostonMap.astro';
+import neighborhoodsGeo from '../data/neighborhoods-geo.json';
+import { getResolvedPlaces } from '../lib/places';
+
+const colorBySlug = new Map(neighborhoodsGeo.map((n) => [n.slug, n.color]));
+
+const places = (await getResolvedPlaces())
+  .filter((place) => place.lat != null && place.lng != null)
+  .map((place) => ({
+    name: place.name,
+    lat: place.lat!,
+    lng: place.lng!,
+    category: place.category,
+    blurb: place.bucketList ? place.reason : place.description,
+    photos: (place.photos ?? []).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`),
+    color: colorBySlug.get(place.neighborhoodSlug) ?? '#7a2e2e',
+    neighborhoodSlug: place.neighborhoodSlug,
+  }));
 ---
 
 <Layout title="Boston, on foot — an interactive neighborhood guide">
   <section class="max-w-7xl mx-auto px-6 pt-10 pb-6">
     <h1 class="text-2xl font-semibold mb-2">Find a neighborhood!</h1>
     <p class="text-[var(--color-muted)] max-w-2xl">
-      This is an interactive map of some of my favorite spots across the greater Boston area, as well as some spots on my bucket list. Click on the map to get started!
+      This is an interactive map of some of my favorite spots across the greater Boston area, as well as some spots on my bucket list. Click on a neighborhood or location on the map to get started!
     </p>
   </section>
 
   <section class="max-w-7xl mx-auto px-6 pb-16">
-    <BostonMap />
+    <BostonMap places={places} />
   </section>
 </Layout>

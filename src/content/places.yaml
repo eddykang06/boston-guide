@@ -1,0 +1,665 @@
+# All restaurants, cafes/desserts, and attractions for the site live here in one
+# flat list. To add a new spot, the minimum is just a name and category:
+#
+#   - name: Some Place
+#     category: restaurant        # restaurant | cafeDessert | attraction
+#
+# Save, and while `pnpm dev` is running (or on the next `pnpm build`), this
+# file gets rewritten automatically to fill in:
+#   - `address`, `url`, `lat`, `lng` — looked up from the name alone
+#   - `lat`/`lng` — geocoded instead, if you typed an `address` yourself
+#   - which neighborhood page it belongs on, based on those coordinates and
+#     the boundaries in src/data/neighborhoods-geo.json
+#
+# So the only things worth writing by hand are the personal parts:
+#
+#   - name: Some Place
+#     category: restaurant
+#     description: A short blurb.
+#     tags: [tag-one, tag-two]
+#     photos: [/photos/some-place-1.jpg]
+#
+# If the name alone is too ambiguous to find automatically (chains especially),
+# the lookup leaves it alone and logs a warning — add `address` yourself in
+# that case. `neighborhood: <slug>` is only for a spot the lookup can't place
+# at all (no address anywhere online); it skips auto-detection entirely.
+
+# --- Allston ---
+- name: Happy Lamb
+  category: restaurant
+  description: $20 AYCE hotpot from 2-5!
+  address: 138 Brighton Ave, Boston, MA 02134
+  tags:
+    - hotpot
+    - ayce
+  photos:
+    - /photos/happy-lamb-1.jpg
+    - /photos/happy-lamb-2.jpg
+  url: https://happylambhotpot.com/
+  lat: 42.3528003
+  lng: -71.1316912
+
+- name: NOVO Marketplace
+  category: restaurant
+  description: Asian food court with affordable meals
+  address: 122 Brighton Ave, Allston, MA 02134
+  tags:
+    - foodcourt
+    - asian
+  photos:
+    - /photos/novo-1.jpg
+    - /photos/novo-2.jpg
+  url: https://novomarketplace.com/
+  lat: 42.3521282
+  lng: -71.1310882
+
+- name: Spring Shabu Shabu
+  category: restaurant
+  description: Hotpot with HUGE buffet selection and matcha ice cream
+  address: 304 Western Ave, Brighton, MA 02135
+  tags:
+    - hotpot
+  photos:
+    - /photos/spring-shabu-1.jpg
+    - /photos/spring-shabu-2.jpg
+  url: https://www.springshabu.com/
+  lat: 42.3627464
+  lng: -71.1359
+
+- name: Nan Xiang Express
+  category: restaurant
+  description: Fantastic, unique dumplings
+  address: 52 Beach Street, Boston, MA 02111
+  tags:
+    - chinese
+    - dumplings
+  photos:
+    - /photos/nan-xiang-1.jpg
+    - /photos/nan-xiang-2.jpg
+  lat: 42.3514881
+  lng: -71.0606747
+  url: https://nanxiangexpress.com/
+
+- name: Waku Waku
+  category: restaurant
+  description: Top-tier ramen (tonkotsu is amazing) with a fun, night-life vibe.
+  address: 2 Tyler St, Boston, MA 02111
+  tags:
+    - ramen
+  photos:
+    - /photos/waku-1.jpg
+    - /photos/waku-2.jpg
+  lat: 42.3512289
+  lng: -71.0604295
+  url: https://www.wakuwakuramen.com/
+
+- name: Tora
+  category: restaurant
+  description: Great, clean sushi and Japanese rice bowls. Great dark ambience.
+  address: 99 Harrison Avenue, Boston, MA 02111
+  tags:
+    - sushi
+  photos:
+    - /photos/tora-1.jpg
+    - /photos/tora-2.jpg
+  lat: 42.3508164
+  lng: -71.0615987
+  url: https://toraboston.com
+
+- name: Hunan Cuisine
+  category: restaurant
+  description: Hunan-style cooking with huge, authentic menu
+  address: 45 Beach Street, Boston, MA 02111
+  tags: 
+    - chinese
+  photos:
+    - /photos/hunan-1.jpg
+    - /photos/hunan-2.jpg
+  lat: 42.3513308
+  lng: -71.0609509
+  url: https://www.hunancuisineboston.com/
+
+- name: Diesel Cafe
+  category: cafeDessert
+  description: Vintage, classic cafe with a cute, old-timey photobooth!
+  address: 257 Elm Street, Somerville, MA 02144
+  tags:
+    - vintage
+    - photobooth
+  photos:
+    - /photos/diesel-1.jpg
+    - /photos/diesel-2.jpg
+  lat: 42.3957125
+  lng: -71.1219616
+  url: https://www.diesel-cafe.com/
+
+- name: MEM Tea
+  category: store
+  description: Nice, quiet tea shop with a super diverse selection
+  address: 196 Elm St, Cambridge, MA 02140
+  tags:
+    - teashop
+  photos:
+    - /photos/memtea-1.jpg
+    - /photos/memtea-2.jpg
+  neighborhood: davis-square
+  url: https://memteaimports.com/
+
+- name: Glass Ripples
+  category: store
+  description: Quiet, fun glass art store with local artists
+  address: 200 Elm St, North Cambridge, MA 02140
+  tags:
+    - art
+  photos:
+    - /photos/glass-1.jpg
+    - /photos/glass-2.jpg
+  neighborhood: davis-square
+  url: https://glassripples.com/
+
+- name: bb.q Chicken
+  category: restaurant
+  description: Delicious, authentic Korean fried chicken
+  address: 62 Boylston Street, Boston, MA 02128
+  tags:
+    - korean
+    - fried chicken
+  photos:
+    - /photos/bbq-1.jpg
+    - /photos/bbq-2.jpg
+  lat: 42.3522299
+  lng: -71.0643294
+  url: https://bbqchicken.com/
+
+- name: Nine Tastes
+  category: restaurant
+  description: Classic Thai place popular with students.
+  address: 50 John F. Kennedy St, Cambridge, MA
+  lat: 42.3723583
+  lng: -71.1201008
+  tags:
+    - thai
+    - student-approved
+  photos:
+    - /photos/nine-tastes-1.jpg
+    - /photos/nine-tastes-2.jpg
+  url: https://www.9taste.com/
+
+- name: Joe's Pizza
+  category: restaurant
+  description: New York-style pizza open until 2 am!
+  address: 3 Brattle St, Cambridge, MA 02138
+  lat: 42.3733596
+  lng: -71.1208102
+  tags:
+    - pizza
+    - student-approved
+  photos:
+    - /photos/joes-2.jpg
+    - /photos/joes-1.jpg
+  url: https://joespizzacambridge.com/
+
+- name: Pinocchio's Pizza
+  category: restaurant
+  description: Thick, sicilian pizza. Mark Zuckerberg-approved!
+  address: 74 Winthrop St, Cambridge, MA 02138
+  lat: 42.3720032
+  lng: -71.1202684
+  tags:
+    - pizza
+    - student-approved
+  photos:
+    - /photos/nochs-1.jpg
+    - /photos/nochs-2.jpg
+  url: https://pinocchiospizza.net/
+
+- name: Friendly Toast
+  category: restaurant
+  description: American-style all-day brunch with a fun atmosphere.
+  address: 1230 Massachusetts Ave, Cambridge, MA 02138
+  lat: 42.3722616
+  lng: -71.1158899
+  tags:
+    - brunch
+  photos:
+    - /photos/friendly-toast-1.jpg
+    - /photos/friendly-toast-2.jpg
+  url: https://www.thefriendlytoast.com/
+
+- name: Le's
+  category: restaurant
+  description: Student-favorite Vietnamese cuisine.
+  address: 35 Dunster St, Cambridge, MA 02138
+  lat: 42.3721229
+  lng: -71.1193022
+  tags:
+    - vietnamese
+  photos:
+    - /photos/les-1.jpg
+    - /photos/les-2.jpg
+  url: https://www.grubhub.com/restaurant/les-vietnamese-cuisine-36-dunster-st-cambridge/269337
+
+- name: Boiling Crab
+  category: restaurant
+  description: Cajun-style seafood boil. Awesome shrimp combo!
+  address: 96 Winthrop St, Cambridge, MA 02138
+  lat: 42.3722818
+  lng: -71.1211741
+  tags:
+    - cajun
+  photos:
+    - /photos/boiling-crab-1.jpg
+    - /photos/boiling-crab-2.jpg
+  url: https://theboilingcrab.com/
+
+- name: Tasty Burger
+  category: restaurant
+  description: Classic burger place with amazing spicy ketchup.
+  tags:
+    - burger
+  photos:
+    - /photos/tasty-1.jpg
+    - /photos/tasty-2.jpg
+  address: Mount Auburn Street, Cambridge, MA 02163
+  lat: 42.3725971
+  lng: -71.1199019
+  url: https://www.tastyburger.com/location/harvard-square/
+
+
+- name: Source
+  category: restaurant
+  description: Higher-end pizza and pasta menu
+  tags:
+    - pizza
+    - pasta
+  photos:
+    - /photos/source-1.jpg
+    - /photos/source-2.jpg
+  address: Church Street, Cambridge, MA 02318
+  lat: 42.374526
+  lng: -71.1200301
+  url: https://sourcerestaurants.com/
+
+- name: Black Sheep Bagel
+  category: cafeDessert
+  address: 56 John F. Kennedy Street, Cambridge, MA 02138
+  lat: 42.3718251
+  lng: -71.120591
+  url: https://www.blacksheepbagelcafe.com
+  description: Diverse, delicious selection of bagel sandwiches
+  tags:
+    - bagels
+    - breakfast
+  photos:
+    - /photos/black-sheep-1.jpg
+    - /photos/black-sheep-2.jpg
+
+- name: J.P. Licks
+  category: cafeDessert
+  address: 1312 Massachusetts Avenue, Cambridge, MA 02138
+  lat: 42.3728601
+  lng: -71.1174909
+  url: https://jplicks.com/locations/f/Cambridge-~amp~-Somerville/28
+  description: Ice cream with lots of fun flavors!
+  tags:
+    - ice cream
+  photos:
+    - /photos/
+
+- name: Yume Wo Katare
+  category: restaurant
+  address: 1923 Massachusetts Avenue, Cambridge, MA 02140
+  lat: 42.3893688
+  lng: -71.1197175
+  url: https://www.yumewokatare.org/
+  description: Fun, small, authentic ramen place. Get there 30 min before opening (crazy lines!)
+  tags:
+    - ramen
+
+- name: H-Mart
+  category: store
+  address: 581 Massachusetts Avenue, Cambridge, MA 02139
+  lat: 42.3652283
+  lng: -71.102417
+  url: https://nj.hmart.com/ourstores/cambridge/
+  description: An Asian essential.
+  tags:
+    - grocery
+
+- name: Boston Common
+  category: attraction
+  address: Boston, MA
+  lat: 42.35504
+  lng: -71.066071
+  url: http://www.cityofboston.gov/freedomtrail/bostoncommon.asp
+
+- name: Boston Public Garden
+  category: attraction
+  address: 4, Boston, MA 02116
+  lat: 42.3540901
+  lng: -71.0700402
+  url: https://friendsofthepublicgarden.org/our-parks/the-garden/
+
+- name: Harvard Book Store
+  category: store
+  address: 1256 Massachusetts Avenue, Cambridge, MA 02138
+  lat: 42.3725414
+  lng: -71.1163631
+  url: https://www.harvard.com/
+
+- name: Commonwealth Books
+  category: store
+  address: 9 Spring Lane, Boston, MA 02109
+  lat: 42.3573914
+  lng: -71.0579303
+  url: https://commonwealthbooks.blackwidowpress.com/
+
+- name: Growl Growl
+  category: restaurant
+  address: 48 Winter Street, Boston, MA 02108
+  lat: 42.3560034
+  lng: -71.0618838
+  url: https://www.growlgrowl.com/
+
+- name: TESO Life
+  category: store
+  address: 459 Washington Street, Boston, MA 02111
+  lat: 42.35523
+  lng: -71.0609758
+
+- name: AMC Downtown
+  category: attraction
+  address: 175 Tremont Street, Boston, MA 02111
+  lat: 42.3532266
+  lng: -71.0640876
+
+- name: Cafe Nero
+  category: cafeDessert
+  address: 205-207 Newbury Street, Boston, MA 02116
+  lat: 42.350232
+  lng: -71.0809431
+  url: https://caffenero.com/us/store/newbury-street-11019/
+
+- name: Paddle Boston
+  category: attraction
+  neighborhood: allston
+
+- name: Modern Pastry Shop
+  category: cafeDessert
+  address: 259 Hanover Street, Boston, MA 02113
+  lat: 42.3632657
+  lng: -71.0547881
+
+- name: Carmelina's
+  category: restaurant
+  address: Lathrop Place, Boston, MA 02113
+  lat: 42.3638729
+  lng: -71.0541727
+
+- name: Cantina Italiana
+  category: restaurant
+  address: Hanover Street, Boston, MA 02113
+  lat: 42.3649864
+  lng: -71.0534128
+
+- name: The Paul Revere House
+  category: attraction
+  address: 19 North Square, Boston, MA 02113
+  lat: 42.3637378
+  lng: -71.0536827
+
+- name: Acorn Street
+  category: attraction
+  address: Acorn Street, Boston, MA 02108
+  lat: 42.3576199
+  lng: -71.0688367
+
+- name: Quincy Market
+  category: attraction
+  address: South Market Street, Boston, MA 02109
+  lat: 42.3602076
+  lng: -71.0549128
+
+- name: New England Aquarium
+  category: attraction
+  address: 1 Boston HarborWalk, Boston, MA 02110
+  lat: 42.3592003
+  lng: -71.0491841
+  url: https://www.neaq.org/
+
+- name: Long Wharf
+  category: attraction
+  address: Boston, MA
+  lat: 42.3603164
+  lng: -71.048073
+
+- name: Boston Whale Watching
+  category: attraction
+
+- name: Assembly Row
+  category: store
+  bucketList: true
+  reason: I've heard it's super clean, modern, and trendy
+  address: Somerville, MA
+  lat: 42.3941763
+  lng: -71.0804586
+  url: https://assemblyrow.com/
+
+- name: Bow Market
+  category: store
+  address: 335;337;341 Somerville Avenue, Somerville, MA 02143
+  lat: 42.3809981
+  lng: -71.0980175
+  url: https://www.bowmarketsomerville.com/
+
+
+- name: PRB Boulangerie
+  category: cafeDessert
+  address: 295 Third Street, Cambridge, MA 02142
+  lat: 42.3643922
+  lng: -71.0833182
+  url: https://www.prbboulangerie.com/
+
+- name: Bom Dough
+  category: cafeDessert
+  address: 1 Canal Park, Cambridge, MA 02214
+  lat: 42.3695947
+  lng: -71.0770268
+
+- name: Sweet Cheeks Q
+  category: restaurant
+  address: 1381 Boylston Street, Boston, MA 02215
+  lat: 42.343909
+  lng: -71.1011137
+  url: https://www.sweetcheeksq.com/
+
+- name: Isabella Stewart Gardner Museum
+  category: attraction
+  address: 25 Evans Way, Boston, MA 02115
+  lat: 42.338245
+  lng: -71.0991538
+  url: https://www.gardnermuseum.org/
+
+- name: Museum of Fine Arts
+  category: attraction
+  address: 465 Huntington Avenue, Boston, MA 02115
+  lat: 42.3394573
+  lng: -71.093897
+  url: https://www.mfa.org/
+
+- name: Prudential Center
+  category: store
+  address: 800 Boylston Street, Boston, MA 02199
+  lat: 42.3470908
+  lng: -71.081655
+  url: https://www.prudentialcenter.com/
+
+- name: Boston Public Library
+  category: attraction
+  address: 700 Boylston Street, Boston, MA 02116
+  lat: 42.3493298
+  lng: -71.0786547
+  url: https://bpl.org/
+
+- name: Castle Island
+  category: attraction
+  address: Boston, MA
+  lat: 42.3372832
+  lng: -71.0112739
+
+- name: Lan Feast
+  category: restaurant
+  address: 250 Harvard Street, Brookline, MA 02446
+  lat: 42.3414213
+  lng: -71.121229
+  url: https://www.lan-feast.com
+
+- name: Maruichi
+  category: store
+  address: 299 Harvard Street, Brookline, MA 02446
+  lat: 42.3430554
+  lng: -71.1224304
+  url: https://www.maruichius.net/
+
+- name: Japonaise Bakery & Cafe
+  category: cafeDessert
+  address: 1020 Beacon Street, Brookline, MA 02446
+  lat: 42.346182
+  lng: -71.107795
+  url: https://www.japonaisebakery.com/
+
+- name: USS Constitution Museum
+  category: attraction
+  address: 22 First Avenue, Boston, MA 02129
+  lat: 42.3738878
+  lng: -71.0555158
+  url: https://www.nps.gov/bost/learn/historyculture/cny.htm
+
+- name: Bunker Hill Monument
+  category: attraction
+  address: Monument Square, Boston, MA 02129
+  lat: 42.3763522
+  lng: -71.0607673
+  url: https://www.nps.gov/bost/learn/historyculture/bhm.htm
+
+- name: Revere Beach
+  category: attraction
+  address: Revere, MA
+  lat: 42.4187939
+  lng: -70.9864183
+
+- name: Burg and Shaw
+  category: restaurant
+
+- name: Aatma at Widowmaker
+  category: restaurant
+
+- name: Maharaja
+  category: restaurant
+  address: 57 John F. Kennedy Street, Cambridge, MA 02138
+  lat: 42.3721709
+  lng: -71.1207789
+  url: https://maharajaboston.com/
+
+- name: Institute of Contemporary Art
+  category: attraction
+  address: 25 Harbor Shore Drive, Boston, MA 02210
+  lat: 42.3528651
+  lng: -71.0429628
+  url: https://www.icaboston.org/
+
+- name: Fan Pier Park
+  category: attraction
+  address: Boston, MA
+  lat: 42.3546576
+  lng: -71.0471783
+
+- name: Copley Square Farmer's Market
+  category: store
+  address: Copley Square, Boston, MA 02116
+  lat: 42.3499845
+  lng: -71.0765438
+
+
+
+
+- name: Dumpling House
+  category: restaurant
+  neighborhood: harvard-square
+
+
+
+- name: Pressed Cafe
+  category: cafeDessert
+
+- name: Felipe's
+  category: restaurant
+
+- name: North End Parks
+  category: attraction
+  
+- name: BerryLine
+  category: cafeDessert
+  neighborhood: harvard-square
+
+- name: Tatte
+  category: cafeDessert
+  neighborhood: harvard-square
+
+- name: Harvard Art Museums
+  category: attraction
+  neighborhood: harvard-square
+
+- name: Harvard Natural History Museum
+  category: attraction
+  neighborhood: harvard-square
+
+- name: Area Four
+  category: restaurant
+  neighborhood: kendall-mit
+
+- name: Black Ruby
+  category: restaurant
+  neighborhood: porter-square
+
+- name: Yume Ga Arukara
+  category: restaurant
+  neighborhood: porter-square
+
+- name: Elephantine Bakery
+  category: cafeDessert
+
+- name: The Abbey
+  category: restaurant
+  neighborhood: porter-square
+
+- name: Bagelsaurus
+  category: cafeDessert
+  neighborhood: porter-square
+
+- name: Honeycomb Creamery
+  category: cafeDessert
+  neighborhood: porter-square
+
+- name: Sugar and Spice
+  category: restaurant
+  address: 1933 Massachusetts Avenue, Cambridge, MA 02140
+  lat: 42.3896475
+  lng: -71.1199932
+  url: https://sugarspices.com/
+
+- name: MIT Museum
+  category: attraction
+  bucketList: true
+  reason: Friends have told me it's super interesting!
+  address: 314 Main Street, Cambridge, MA 02139
+  lat: 42.3619754
+  lng: -71.0864154
+
+- name: Cambridge Common
+  category: attraction
+  address: Cambridge, MA
+  lat: 42.3766751
+  lng: -71.1209997
+
+- name: Mountain House

@@ -46,3 +46,160 @@ a {
 ::selection {
   background: var(--color-brand-soft);
 }
+
+/* Shared Leaflet marker/tooltip styling for BostonMap.astro and
+   NeighborhoodMap.astro, so both maps look and behave identically. */
+
+/* Leaflet's clickable shapes/markers are focusable for keyboard users, which
+   browsers render as a hard rectangle on click without this. Suppress it for
+   mouse interaction but keep a visible ring for keyboard-only focus. */
+.leaflet-interactive {
+  outline: none;
+}
+
+.leaflet-interactive:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+
+.category-marker {
+  background: transparent;
+  border: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.35));
+  cursor: pointer;
+}
+
+/* Compound selector (not just `.you-are-here-tooltip`) so it reliably beats
+   Leaflet's own same-specificity `.leaflet-tooltip` defaults (padding,
+   background, white-space) regardless of CSS load order — see the
+   `.leaflet-tooltip.place-preview-tooltip` rule below for the same issue. */
+.leaflet-tooltip.you-are-here-tooltip {
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.leaflet-tooltip.you-are-here-tooltip::before {
+  border-top-color: #2563eb;
+}
+
+.locate-control {
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.locate-control:hover {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.locate-control:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.map-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: var(--color-ink);
+  cursor: default;
+}
+
+.map-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.map-legend-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+/* Leaflet's own stylesheet sets `.leaflet-tooltip { white-space: nowrap }`.
+   That's the same specificity as a single-class selector here, so which rule
+   wins depends on CSS load order — not reliable. The compound selector below
+   is more specific and always wins, so descriptions actually wrap. */
+.leaflet-tooltip.place-preview-tooltip {
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  opacity: 1;
+  max-width: min(240px, 80vw);
+  white-space: normal;
+}
+
+.place-preview {
+  width: min(220px, 78vw);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.place-preview-photos {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line);
+}
+
+.place-preview-photo {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+}
+
+.place-preview-body {
+  padding: 0.55rem 0.65rem;
+  background: var(--color-paper-raised);
+}
+
+.place-preview-title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.place-preview-category {
+  margin-top: 0.1rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.place-preview-blurb {
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-muted);
+  /* Intentionally no line-clamp/overflow-hidden — full descriptions must
+     always be readable, never cut off. */
+}

@@ -5,53 +5,79 @@ import PlaceCard from '../../components/PlaceCard.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import NeighborhoodMap from '../../components/NeighborhoodMap.astro';
 import neighborhoodsGeo from '../../data/neighborhoods-geo.json';
+import { getResolvedPlaces, type ResolvedPlace } from '../../lib/places';
+
+type GroupedPlaces = Record<'restaurants' | 'cafesDesserts' | 'stores' | 'attractions', ResolvedPlace[]>;
 
 export async function getStaticPaths() {
-  const neighborhoods = await getCollection('neighborhoods');
+  // getStaticPaths runs in its own isolated scope at build time and can only
+  // reference imports, not other consts declared in this file — so this map
+  // has to live here rather than at module scope.
+  const CATEGORY_TO_KEY = {
+    restaurant: 'restaurants',
+    cafeDessert: 'cafesDesserts',
+    store: 'stores',
+    attraction: 'attractions',
+  } as const;
+
+  const [neighborhoods, places] = await Promise.all([getCollection('neighborhoods'), getResolvedPlaces()]);
+
+  const byNeighborhood = new Map<string, GroupedPlaces>(
+    neighborhoods.map((n) => [n.id, { restaurants: [], cafesDesserts: [], stores: [], attractions: [] }]),
+  );
+
+  for (const place of places) {
+    byNeighborhood.get(place.neighborhoodSlug)?.[CATEGORY_TO_KEY[place.category]].push(place);
+  }
+
   return neighborhoods.map((neighborhood) => ({
     params: { slug: neighborhood.id },
-    props: { neighborhood },
+    props: { neighborhood, places: byNeighborhood.get(neighborhood.id)! },
   }));
 }
 
 interface Props {
   neighborhood: CollectionEntry<'neighborhoods'>;
+  places: GroupedPlaces;
 }
 
-const { neighborhood } = Astro.props;
-const { name, tagline, description, color, photos, restaurants, cafesDesserts, attractions } = neighborhood.data;
+const { neighborhood, places } = Astro.props;
+const { restaurants, cafesDesserts, stores, attractions } = places;
+const { name, tagline, description, color, photos } = neighborhood.data;
 
 const geometry = neighborhoodsGeo.find((n) => n.slug === neighborhood.id)!.geometry as GeoJSON.Geometry;
 
 const headerPhotos = photos.map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`);
 
-const mapPlaces = [
-  { category: 'Restaurant', items: restaurants },
-  { category: 'Cafe/Dessert', items: cafesDesserts },
-  { category: 'Attraction', items: attractions },
-].flatMap(({ category, items }) =>
-  items
-    .filter((place) => place.lat != null && place.lng != null)
-    .map((place) => ({
-      name: place.name,
-      lat: place.lat!,
-      lng: place.lng!,
-      category,
-      blurb: place.bucketList ? place.reason : place.description,
-      photo: place.photos?.[0] ? `${import.meta.env.BASE_URL}${place.photos[0].replace(/^\//, '')}` : undefined,
-      mapsUrl: place.address
-        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name}, ${place.address}`)}`
-        : undefined,
-    })),
-);
+// Cap at 2 columns on narrow screens regardless of photo count, so each tile
+// stays wide enough to read — the full column count only kicks in at sm+.
+const HEADER_PHOTO_GRID_CLASS: Record<number, string> = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'grid-cols-2 sm:grid-cols-3',
+  4: 'grid-cols-2 sm:grid-cols-4',
+};
+const headerPhotoGridClass = HEADER_PHOTO_GRID_CLASS[headerPhotos.length] ?? 'grid-cols-2';
+
+const mapPlaces = [...restaurants, ...cafesDesserts, ...stores, ...attractions]
+  .filter((place) => place.lat != null && place.lng != null)
+  .map((place) => ({
+    name: place.name,
+    lat: place.lat!,
+    lng: place.lng!,
+    category: place.category,
+    blurb: place.bucketList ? place.reason : place.description,
+    photos: (place.photos ?? []).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`),
+    neighborhoodSlug: neighborhood.id,
+  }));
 ---
 
 <Layout title={`${name} — Boston, on foot`} description={tagline}>
   {
     headerPhotos.length > 0 && (
-      <div class="grid gap-1" style={`grid-template-columns: repeat(${headerPhotos.length}, 1fr);`}>
+      <div class={`grid gap-1 ${headerPhotoGridClass}`}>
         {headerPhotos.map((src) => (
-          <img src={src} alt={name} loading="lazy" class="w-full h-56 sm:h-72 object-cover" />
+          <img src={src} alt={name} loading="lazy" class="w-full h-40 sm:h-56 md:h-72 object-cover" />
         ))}
       </div>
     )
@@ -104,6 +130,21 @@ const mapPlaces = [
         </div>
       ) : (
         <EmptyState label="No cafe or dessert picks here yet — check back soon." accent={color} />
+      )
+    }
+  </section>
+
+  <section class="max-w-3xl mx-auto px-6 pb-12">
+    <h2 class="text-2xl font-semibold mb-4">Stores</h2>
+    {
+      stores.length > 0 ? (
+        <div class="grid sm:grid-cols-2 gap-4">
+          {stores.map((place) => (
+            <PlaceCard place={place} accent={color} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState label="No store picks here yet — check back soon." accent={color} />
       )
     }
   </section>

@@ -4,10 +4,3 @@ description: >
   Dense with restaurants and bakeries, right at the edge of the
   Theater District and South End.
 color: "#8C2F39"
-restaurants:
-  - name: Nan Xiang Express
-  - name: Waku Waku
-  - name: Tora
-  - name: Hunan Cuisine
-cafesDesserts: []
-attractions: []

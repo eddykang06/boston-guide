@@ -1,19 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
-
-const place = z.object({
-  name: z.string(),
-  description: z.string().default(''),
-  address: z.string().optional(),
-  lat: z.number().optional(),
-  lng: z.number().optional(),
-  rating: z.number().min(0).max(5).optional(),
-  photos: z.array(z.string()).max(2).default([]),
-  tags: z.array(z.string()).default([]),
-  url: z.string().url().optional(),
-  bucketList: z.boolean().default(false),
-  reason: z.string().optional(),
-});
+import { placesLoader } from './lib/placesLoader';
 
 const neighborhoods = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/neighborhoods' }),
@@ -23,10 +10,28 @@ const neighborhoods = defineCollection({
     description: z.string(),
     color: z.string(),
     photos: z.array(z.string()).max(4).default([]),
-    restaurants: z.array(place).default([]),
-    cafesDesserts: z.array(place).default([]),
-    attractions: z.array(place).default([]),
   }),
 });
 
-export const collections = { neighborhoods };
+const places = defineCollection({
+  loader: placesLoader('./src/content/places.yaml'),
+  schema: z.object({
+    name: z.string(),
+    category: z.enum(['restaurant', 'cafeDessert', 'store', 'attraction']),
+    description: z.string().default(''),
+    address: z.string().optional(),
+    lat: z.number().optional(),
+    lng: z.number().optional(),
+    // Manual override for the neighborhood slug. Only needed when there's no
+    // address/coordinates to auto-detect a neighborhood from.
+    neighborhood: z.string().optional(),
+    rating: z.number().min(0).max(5).optional(),
+    photos: z.array(z.string()).max(2).default([]),
+    tags: z.array(z.string()).default([]),
+    url: z.string().url().optional(),
+    bucketList: z.boolean().default(false),
+    reason: z.string().optional(),
+  }),
+});
+
+export const collections = { neighborhoods, places };

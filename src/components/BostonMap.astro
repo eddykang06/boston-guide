@@ -1,5 +1,12 @@
 ---
 import neighborhoods from '../data/neighborhoods-geo.json';
+import type { PlaceMarkerData } from '../lib/mapMarkers';
+
+interface Props {
+  places?: (PlaceMarkerData & { color: string })[];
+}
+
+const { places = [] } = Astro.props;
 
 const REGIONS = [
   {
@@ -35,10 +42,12 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
 </div>
 
 <script type="application/json" id="neighborhoods-data" is:inline set:html={JSON.stringify(neighborhoods)} />
+<script type="application/json" id="places-data" is:inline set:html={JSON.stringify(places)} />
 
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import { createPlaceMarker, createMapLegend, setupLocateFeature, type PlaceMarkerData } from '../lib/mapMarkers';
 
   interface Area {
     slug: string;
@@ -50,6 +59,9 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
   const dataEl = document.getElementById('neighborhoods-data')!;
   const areas: Area[] = JSON.parse(dataEl.textContent!);
 
+  const placesDataEl = document.getElementById('places-data')!;
+  const places: (PlaceMarkerData & { color: string })[] = JSON.parse(placesDataEl.textContent!);
+
   const mapEl = document.getElementById('boston-map')!;
   const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true, minZoom: 11 });
 
@@ -60,71 +72,18 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
     maxZoom: 19,
   }).addTo(map);
 
-  let locationMarker: L.CircleMarker | null = null;
-  let accuracyRing: L.CircleMarker | null = null;
+  const { locate } = setupLocateFeature(map, { recenter: true });
 
-  function locate(onSettled?: () => void) {
-    if (!navigator.geolocation) {
-      onSettled?.();
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) => {
-        const latLng: L.LatLngTuple = [coords.latitude, coords.longitude];
-
-        if (locationMarker && accuracyRing) {
-          locationMarker.setLatLng(latLng);
-          accuracyRing.setLatLng(latLng);
-        } else {
-          // Fixed pixel radius (not L.circle's meter-based radius) so this ring
-          // stays the same visual size at any zoom level, keeping the user's
-          // position easy to spot relative to every neighborhood on the map.
-          accuracyRing = L.circleMarker(latLng, {
-            radius: 16,
-            color: '#2563eb',
-            weight: 1,
-            fillColor: '#2563eb',
-            fillOpacity: 0.15,
-          }).addTo(map);
-          locationMarker = L.circleMarker(latLng, {
-            radius: 8,
-            color: '#fff',
-            weight: 2,
-            fillColor: '#2563eb',
-            fillOpacity: 1,
-          }).addTo(map);
-        }
-
-        map.setView(latLng, Math.max(map.getZoom(), 15));
-        onSettled?.();
-      },
-      () => onSettled?.(),
-    );
-  }
-
-  const LocateControl = L.Control.extend({
-    options: { position: 'topright' },
+  const LegendControl = L.Control.extend({
+    options: { position: 'bottomleft' },
     onAdd() {
-      const button = L.DomUtil.create('button', 'locate-control');
-      button.type = 'button';
-      button.title = 'Show my location';
-      button.setAttribute('aria-label', 'Show my location');
-      button.textContent = '⌖';
-      L.DomEvent.disableClickPropagation(button);
-
-      button.addEventListener('click', () => {
-        button.disabled = true;
-        locate(() => {
-          button.disabled = false;
-        });
-      });
-
-      return button;
+      const legend = createMapLegend('var(--color-brand)');
+      L.DomEvent.disableClickPropagation(legend);
+      return legend;
     },
   });
 
-  map.addControl(new LocateControl());
+  map.addControl(new LegendControl());
 
   // Prompt for location automatically on load so visitors immediately see
   // where they are relative to every neighborhood, without needing to click.
@@ -157,6 +116,10 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
 
   const group = L.featureGroup(layers);
   map.fitBounds(group.getBounds(), { padding: [16, 16] });
+
+  places.forEach((place) => {
+    createPlaceMarker(place, place.color).addTo(map);
+  });
 </script>
 
 <nav class="area-index" aria-label="Browse all neighborhoods">
@@ -197,29 +160,6 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
     background: var(--color-paper);
   }
 
-  :global(.locate-control) {
-    width: 34px;
-    height: 34px;
-    border: 2px solid rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-size: 1.1rem;
-    line-height: 1;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  }
-
-  :global(.locate-control:hover) {
-    background: var(--color-brand);
-    color: #fff;
-  }
-
-  :global(.locate-control:disabled) {
-    opacity: 0.6;
-    cursor: wait;
-  }
-
   :global(.area-tooltip) {
     font-family: var(--font-body);
     font-size: 0.75rem;
@@ -237,7 +177,7 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
   }
 
   .area-index-group h3 {
-    font-size: 0.7rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-muted);
@@ -248,14 +188,14 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
   .area-index-group ul {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.4rem;
   }
 
   .area-index-group a {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: 1rem;
     text-decoration: none;
     transition: color 150ms ease;
   }
@@ -265,8 +205,8 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
   }
 
   .dot {
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.6rem;
+    height: 0.6rem;
     border-radius: 999px;
     flex-shrink: 0;
   }
