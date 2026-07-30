@@ -639,7 +639,8 @@
   photos:
     - /photos/museum-1.jpg
     - /photos/museum-2.jpg
-  description: MASSIVE art museum that covers all eras and cultures. Could spend all day here!
+  description: MASSIVE art museum that covers all eras and cultures. Could spend
+    all day here!
   tags:
     - museum
     - art
@@ -666,7 +667,8 @@
   photos:
     - /photos/boston-public-library-1.jpg
     - /photos/boston-public-library-2.jpg
-  description: Boston's historic library. The main reading room is beautiful and has an outdoor courtyard.
+  description: Boston's historic library. The main reading room is beautiful and
+    has an outdoor courtyard.
   tags:
     - library
     - historic
@@ -693,7 +695,8 @@
   photos:
     - /photos/lan-1.jpg
     - /photos/lan-2.jpg
-  description: Authentic, hand-pulled Chinese noodles with custom spice and noodle thickness!
+  description: Authentic, hand-pulled Chinese noodles with custom spice and noodle
+    thickness!
   tags:
     - chinese
 
@@ -762,7 +765,7 @@
   photos:
     - /photos/revere-1.jpg
     - /photos/revere-2.jpg
-  description: A long beach 
+  description: A long beach
 
 - name: Burg and Shaw
   category: restaurant
@@ -962,68 +965,125 @@
   photos:
     - /photos/paddle-1.jpg
     - /photos/paddle-2.jpg
+  lat: 42.3666808
+  lng: -71.1336552
 
 - name: Caffe Bene
+  category: cafeDessert
   photos:
     - /photos/caffe-1.jpg
     - /photos/caffe-2.jpg
+  address: 333 Massachusetts Avenue, Boston, MA 02115
+  lat: 42.3423715
+  lng: -71.0848027
+  url: https://caffebenema.com/
 
 - name: Newbury Street
+  category: attraction
   photos:
     - /photos/newbury-1.jpg
     - /photos/newbury-2.jpg
+  address: Boston, MA 02116
+  lat: 42.3505265
+  lng: -71.0783948
 
 - name: The Lawn on D
+  category: attraction
   photos:
     - /photos/lawn-1.jpg
     - /photos/lawn-2.jpg
+  address: Boston, MA
+  lat: 42.3445607
+  lng: -71.0449452
+  url: https://www.signatureboston.com/lawn-on-d
 
 - name: Christian Science Plaza
+  category: attraction
   photos:
     - /photos/christian-1.jpg
     - /photos/christian-2.jpg
+  address: Christian Science Plaza, Boston, MA 02199
+  lat: 42.3444574
+  lng: -71.0833719
 
 - name: Pammy's
+  category: restaurant
   photos:
     - /photos/pammys-1.jpg
     - /photos/pammys-2.jpg
+  address: 928 Massachusetts Avenue, Cambridge, MA 02139
+  lat: 42.3684329
+  lng: -71.1091866
+  url: https://www.pammyscambridge.com/
 
 - name: Waypoint
+  category: restaurant
   photos:
     - /photos/waypoint-1.jpg
     - /photos/waypoint-2.jpg
+  address: 1030 Massachusetts Avenue, Cambridge, MA 02138
+  lat: 42.3695287
+  lng: -71.1121903
+  url: https://www.waypointharvard.com/
 
 - name: Phin Coffe House
+  category: cafeDessert
   photos:
     - /photos/phin-1.jpg
     - /photos/phin-2.jpg
 
 - name: Tao's
+  category: restaurant
   photos:
     - /photos/taos-1.jpg
     - /photos/taos-2.jpg
+  address: 35 Harrison Avenue, Boston, MA 02111
+  lat: 42.3515801
+  lng: -71.0613316
+  url: https://taosbeauty.com/
 
 - name: Eastern Edge
+  category: restaurant
   photos:
     - /photos/eastern-1.jpg
     - /photos/eastern-2.jpg
 
 - name: Ma Maison
+  category: restaurant
   photos:
     - /photos/ma-1.jpg
     - /photos/ma-2.jpg
+  address: 272 Cambridge Street, Boston, MA 02114
+  lat: 42.3609889
+  lng: -71.0679602
+  url: https://www.mamaisonboston.com/
 
 - name: Dali's
+  category: restaurant
   photos:
     - /photos/dalis-1.jpg
     - /photos/dalis-2.jpg
+  address: 415 Washington Street, Somerville, MA 02143
+  lat: 42.3783568
+  lng: -71.1067196
+  url: https://dalirestaurant.com/
 
 - name: Machu Picchu
+  category: restaurant
   photos:
     - /photos/machu-1.jpg
     - /photos/machu-2.jpg
+  address: 307 Somerville Avenue, Somerville, MA 02143
+  lat: 42.3804502
+  lng: -71.0973366
+  url: https://machupicchuboston.com/
 
 - name: Gufo
+  category: restaurant
   photos:
     - /photos/gufo-1.jpg
     - /photos/gufo-2.jpg
+  address: 660 Cambridge Street, Cambridge, MA 02141
+  lat: 42.3719029
+  lng: -71.0875864
+  url: https://gufocambridge.com/
