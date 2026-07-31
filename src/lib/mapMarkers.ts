@@ -253,14 +253,28 @@ export function setupLocateFeature(map: L.Map, { recenter }: { recenter: boolean
   // on load meant mobile visitors often never saw a prompt at all. Firing it
   // on the first genuine interaction instead still feels immediate but
   // reliably triggers the prompt everywhere.
+  //
+  // Two things matter for that gesture to actually count on mobile:
+  //  - it has to be `click`/`keydown`, not `touchstart`/`pointerdown`. Those
+  //    fire the instant a finger touches the screen, before the browser
+  //    knows it's a tap rather than the start of a scroll or map drag, and
+  //    engines like iOS Safari don't credit that moment as "real" user
+  //    activation for permission-gated APIs - only the completed gesture is.
+  //  - it has to be registered on the capture phase. Leaflet's own controls
+  //    (zoom, attribution, and our own legend/locate buttons) call
+  //    `stopPropagation` on their container so map clicks don't leak through
+  //    to the page underneath, which would otherwise stop a bubble-phase
+  //    listener on `document` from ever seeing a tap that lands on them.
+  //    Capture-phase listeners run top-down before any of that, so they
+  //    fire regardless of what the target does afterward.
   let hasAutoRequested = false;
   function requestLocationOnce() {
     if (hasAutoRequested) return;
     hasAutoRequested = true;
     locate(collapseLocateLabel);
   }
-  for (const eventName of ['pointerdown', 'touchstart', 'keydown']) {
-    document.addEventListener(eventName, requestLocationOnce, { once: true, passive: true });
+  for (const eventName of ['click', 'keydown']) {
+    document.addEventListener(eventName, requestLocationOnce, { once: true, capture: true });
   }
 
   return { locate: () => locate() };
