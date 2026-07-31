@@ -1,23 +1,43 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BostonMap from '../components/BostonMap.astro';
+import PlaceSearch from '../components/PlaceSearch.astro';
 import neighborhoodsGeo from '../data/neighborhoods-geo.json';
 import { getResolvedPlaces } from '../lib/places';
 
 const colorBySlug = new Map(neighborhoodsGeo.map((n) => [n.slug, n.color]));
 
-const places = (await getResolvedPlaces())
-  .filter((place) => place.lat != null && place.lng != null)
-  .map((place) => ({
-    name: place.name,
-    lat: place.lat!,
-    lng: place.lng!,
-    category: place.category,
-    blurb: place.bucketList ? place.reason : place.description,
-    photos: (place.photos ?? []).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`),
-    color: colorBySlug.get(place.neighborhoodSlug) ?? '#7a2e2e',
-    neighborhoodSlug: place.neighborhoodSlug,
-  }));
+const resolvedPlaces = (await getResolvedPlaces()).filter((place) => place.lat != null && place.lng != null);
+
+const mapPlaces = resolvedPlaces.map((place) => ({
+  name: place.name,
+  lat: place.lat!,
+  lng: place.lng!,
+  category: place.category,
+  blurb: place.bucketList ? place.reason : place.description,
+  bucketList: place.bucketList,
+  photos: (place.photos ?? []).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`),
+  color: colorBySlug.get(place.neighborhoodSlug) ?? '#7a2e2e',
+  neighborhoodSlug: place.neighborhoodSlug,
+}));
+
+const searchPlaces = resolvedPlaces.map((place) => ({
+  name: place.name,
+  category: place.category,
+  description: place.description,
+  address: place.address,
+  rating: place.rating,
+  // Not BASE_URL-prefixed here: PlaceCard.astro does its own prefixing
+  // internally, same as every other place it's used.
+  photos: place.photos,
+  tags: place.tags,
+  url: place.url,
+  bucketList: place.bucketList,
+  reason: place.reason,
+  lat: place.lat!,
+  lng: place.lng!,
+  accent: colorBySlug.get(place.neighborhoodSlug) ?? '#7a2e2e',
+}));
 ---
 
 <Layout title="Boston, on foot — an interactive neighborhood guide">
@@ -28,7 +48,11 @@ const places = (await getResolvedPlaces())
     </p>
   </section>
 
+  <section class="max-w-7xl mx-auto px-6 pb-10">
+    <BostonMap places={mapPlaces} />
+  </section>
+
   <section class="max-w-7xl mx-auto px-6 pb-16">
-    <BostonMap places={places} />
+    <PlaceSearch places={searchPlaces} />
   </section>
 </Layout>

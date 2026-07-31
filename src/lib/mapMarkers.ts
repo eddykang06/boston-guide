@@ -1,6 +1,8 @@
 import L from 'leaflet';
+import { setUserLocation } from './userLocation';
+import { CATEGORY_ORDER, categoryLabel, type PlaceCategory } from './placeCategories';
 
-export type PlaceCategory = 'restaurant' | 'cafeDessert' | 'store' | 'attraction';
+export { CATEGORY_ORDER, categoryLabel, type PlaceCategory };
 
 // Simple single-color glyphs (drawn for a 24x24 box) — kept intentionally
 // minimal so they stay legible at marker size on both maps.
@@ -29,20 +31,6 @@ const CATEGORY_ICON_GLYPH: Record<PlaceCategory, string> = {
   attraction: `
     <path fill="white" d="M12,3.5 L13.998,9.249 L20.084,9.373 L15.234,13.051 L16.996,18.877 L12,15.4 L7.004,18.877 L8.766,13.051 L3.916,9.373 L10.002,9.249 Z"/>`,
 };
-
-const CATEGORY_LABEL: Record<PlaceCategory, string> = {
-  restaurant: 'Restaurant',
-  cafeDessert: 'Cafe/Dessert',
-  store: 'Store',
-  attraction: 'Attraction',
-};
-
-/** Display order shared by every legend. */
-export const CATEGORY_ORDER: PlaceCategory[] = ['restaurant', 'cafeDessert', 'store', 'attraction'];
-
-export function categoryLabel(category: PlaceCategory): string {
-  return CATEGORY_LABEL[category];
-}
 
 /** The same colored-circle-plus-glyph badge used for both marker icons and legend rows. */
 function categoryIconSvg(category: PlaceCategory, color: string, size = 28): string {
@@ -99,6 +87,7 @@ export interface PlaceMarkerData {
   category: PlaceCategory;
   blurb?: string;
   photos?: string[];
+  bucketList?: boolean;
   /** Neighborhood slug to navigate to when this marker is clicked. */
   neighborhoodSlug?: string;
 }
@@ -130,6 +119,13 @@ export function createPlacePreview(place: PlaceMarkerData): HTMLElement {
   title.className = 'place-preview-title';
   title.textContent = place.name;
   body.appendChild(title);
+
+  if (place.bucketList) {
+    const bucketList = document.createElement('div');
+    bucketList.className = 'place-preview-bucket-list';
+    bucketList.textContent = '🔖 Bucket list';
+    body.appendChild(bucketList);
+  }
 
   const category = document.createElement('div');
   category.className = 'place-preview-category';
@@ -168,6 +164,7 @@ export function setupLocateFeature(map: L.Map, { recenter }: { recenter: boolean
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
         const latLng: L.LatLngTuple = [coords.latitude, coords.longitude];
+        setUserLocation({ lat: coords.latitude, lng: coords.longitude });
 
         if (locationMarker && accuracyRing) {
           locationMarker.setLatLng(latLng);

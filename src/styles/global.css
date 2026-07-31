@@ -187,6 +187,17 @@ a {
   line-height: 1.3;
 }
 
+.place-preview-bucket-list {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  border: 1px dashed var(--color-brand);
+  color: var(--color-brand);
+}
+
 .place-preview-category {
   margin-top: 0.1rem;
   font-size: 0.68rem;

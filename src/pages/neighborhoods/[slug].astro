@@ -67,6 +67,7 @@ const mapPlaces = [...restaurants, ...cafesDesserts, ...stores, ...attractions]
     lng: place.lng!,
     category: place.category,
     blurb: place.bucketList ? place.reason : place.description,
+    bucketList: place.bucketList,
     photos: (place.photos ?? []).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`),
     neighborhoodSlug: neighborhood.id,
   }));

@@ -1,0 +1,323 @@
+---
+import PlaceCard from './PlaceCard.astro';
+import { CATEGORY_ORDER, categoryLabel, type PlaceCategory } from '../lib/placeCategories';
+
+export interface SearchPlace {
+  name: string;
+  category: PlaceCategory;
+  description?: string;
+  address?: string;
+  rating?: number;
+  photos?: string[];
+  tags?: string[];
+  url?: string;
+  bucketList: boolean;
+  reason?: string;
+  lat: number;
+  lng: number;
+  accent: string;
+}
+
+interface Props {
+  places: SearchPlace[];
+}
+
+const { places } = Astro.props;
+
+function searchBlob(place: SearchPlace): string {
+  return [place.name, place.description, place.reason, ...(place.tags ?? [])]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+}
+---
+
+<section>
+  <h2 class="text-2xl font-semibold mb-1">Search all places</h2>
+  <p class="text-sm text-[var(--color-muted)] mb-4">
+    Filter by type, bucket list, or distance from you.
+  </p>
+
+  <div class="search-controls">
+    <input type="text" id="search-text" placeholder="Search by name, tag, or description…" aria-label="Search by name, tag, or description" />
+
+    <select id="search-category" class="search-select" aria-label="Filter by type">
+      <option value="">All types</option>
+      {CATEGORY_ORDER.map((category) => <option value={category}>{categoryLabel(category)}</option>)}
+    </select>
+
+    <label class="search-toggle">
+      <input type="checkbox" id="search-bucket-list" />
+      <span>🔖 Bucket list only</span>
+    </label>
+
+    <select
+      id="search-distance"
+      class="search-select"
+      aria-label="Filter by distance from you"
+      disabled
+      title="Share your location to filter by distance"
+    >
+      <option value="">Any distance</option>
+      <option value="0.5">Within 0.5 mi</option>
+      <option value="1">Within 1 mi</option>
+      <option value="2">Within 2 mi</option>
+      <option value="5">Within 5 mi</option>
+    </select>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 mt-5 mb-4">
+    <p id="search-summary" class="text-sm text-[var(--color-muted)]" aria-live="polite">
+      Showing <strong id="search-count">{places.length}</strong> of {places.length} places
+    </p>
+    <div class="flex items-center gap-2 flex-wrap">
+      <label for="search-sort" class="text-sm text-[var(--color-muted)]">Sort:</label>
+      <select id="search-sort" class="search-select" aria-label="Sort results" disabled title="Share your location to sort by distance">
+        <option value="">Default</option>
+        <option value="distance">Nearest first</option>
+      </select>
+      <button type="button" id="search-reset" class="search-reset">Reset filters</button>
+    </div>
+  </div>
+
+  <div id="search-results" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {
+      places.map((place) => (
+        <div
+          class="search-result"
+          data-category={place.category}
+          data-bucket-list={String(place.bucketList)}
+          data-lat={place.lat}
+          data-lng={place.lng}
+          data-search={searchBlob(place)}
+        >
+          <PlaceCard place={place} accent={place.accent} />
+        </div>
+      ))
+    }
+  </div>
+
+  <div id="search-empty" class="search-empty" hidden>
+    <p>No places match your filters.</p>
+    <button type="button" id="search-empty-reset" class="search-reset">Reset filters</button>
+  </div>
+</section>
+
+<script>
+  import { haversineMiles } from '../lib/geo';
+  import { onUserLocation } from '../lib/userLocation';
+
+  interface ResultMeta {
+    el: HTMLElement;
+    category: string;
+    bucketList: boolean;
+    lat: number;
+    lng: number;
+    search: string;
+  }
+
+  const textInput = document.getElementById('search-text') as HTMLInputElement;
+  const categorySelect = document.getElementById('search-category') as HTMLSelectElement;
+  const bucketListCheckbox = document.getElementById('search-bucket-list') as HTMLInputElement;
+  const distanceSelect = document.getElementById('search-distance') as HTMLSelectElement;
+  const sortSelect = document.getElementById('search-sort') as HTMLSelectElement;
+  const resetButtons = document.querySelectorAll<HTMLButtonElement>('#search-reset, #search-empty-reset');
+  const countEl = document.getElementById('search-count')!;
+  const emptyEl = document.getElementById('search-empty') as HTMLElement;
+
+  const results: ResultMeta[] = Array.from(document.querySelectorAll<HTMLElement>('.search-result')).map((el) => ({
+    el,
+    category: el.dataset.category ?? '',
+    bucketList: el.dataset.bucketList === 'true',
+    lat: Number(el.dataset.lat),
+    lng: Number(el.dataset.lng),
+    search: el.dataset.search ?? '',
+  }));
+
+  let userLocation: { lat: number; lng: number } | null = null;
+
+  onUserLocation((location) => {
+    userLocation = location;
+    distanceSelect.disabled = false;
+    distanceSelect.title = '';
+    sortSelect.disabled = false;
+    sortSelect.title = '';
+    applyFilters();
+  });
+
+  function applyFilters(): void {
+    const text = textInput.value.trim().toLowerCase();
+    const category = categorySelect.value;
+    const bucketListOnly = bucketListCheckbox.checked;
+    const maxDistance = userLocation ? Number(distanceSelect.value) || null : null;
+    const sortByDistance = userLocation != null && sortSelect.value === 'distance';
+
+    let visible = 0;
+
+    for (const result of results) {
+      const distance = userLocation ? haversineMiles(userLocation.lat, userLocation.lng, result.lat, result.lng) : null;
+
+      const matchesText = text === '' || result.search.includes(text);
+      const matchesCategory = category === '' || result.category === category;
+      const matchesBucketList = !bucketListOnly || result.bucketList;
+      const matchesDistance = maxDistance == null || distance == null || distance <= maxDistance;
+
+      const matches = matchesText && matchesCategory && matchesBucketList && matchesDistance;
+      result.el.hidden = !matches;
+      // CSS `order` must be an integer, so distance (miles) is scaled to
+      // thousandths - plenty of resolution (~5ft) for sorting purposes.
+      // Clearing it (rather than a numeric 0) lets every card fall back to
+      // its natural DOM order when sorting isn't active.
+      result.el.style.order = sortByDistance && distance != null ? String(Math.round(distance * 1000)) : '';
+      if (matches) visible++;
+    }
+
+    countEl.textContent = String(visible);
+    emptyEl.hidden = visible > 0;
+  }
+
+  textInput.addEventListener('input', applyFilters);
+  categorySelect.addEventListener('change', applyFilters);
+  bucketListCheckbox.addEventListener('change', applyFilters);
+  distanceSelect.addEventListener('change', applyFilters);
+  sortSelect.addEventListener('change', applyFilters);
+
+  resetButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      textInput.value = '';
+      categorySelect.value = '';
+      bucketListCheckbox.checked = false;
+      distanceSelect.value = '';
+      sortSelect.value = '';
+      applyFilters();
+    });
+  });
+
+  // Reconciles against any value a browser restored on back/forward
+  // navigation (form fields can survive a reload even though the
+  // server-rendered markup assumes every filter starts empty).
+  applyFilters();
+</script>
+
+<style>
+  .search-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .search-controls input[type='text'],
+  .search-select {
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-raised);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    min-height: 2.5rem;
+  }
+
+  .search-controls input[type='text'] {
+    flex: 1 1 220px;
+    min-width: 0;
+  }
+
+  .search-select {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+
+  .search-select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .search-controls input[type='text']:focus-visible,
+  .search-select:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 1px;
+  }
+
+  .search-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-raised);
+    font-size: 0.85rem;
+    line-height: 1;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease,
+      background 150ms ease;
+  }
+
+  .search-toggle input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .search-toggle:has(input:checked) {
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    background: var(--color-brand-soft);
+  }
+
+  .search-toggle:has(input:focus-visible) {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  .search-reset {
+    border: 1px solid var(--color-line);
+    background: transparent;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .search-reset:hover {
+    color: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+
+  .search-reset:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 1px;
+  }
+
+  .search-empty:not([hidden]) {
+    display: flex;
+  }
+
+  .search-empty {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px dashed var(--color-line);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+</style>

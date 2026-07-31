@@ -64,6 +64,17 @@ function distanceToGeometry(lng: number, lat: number, geometry: GeoJSON.Geometry
   return rings.reduce((min, ring) => Math.min(min, distanceToRing(lng, lat, ring)), Infinity);
 }
 
+const EARTH_RADIUS_MILES = 3958.8;
+
+/** Great-circle distance between two lat/lng points, in miles. */
+export function haversineMiles(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return EARTH_RADIUS_MILES * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 /**
  * Finds which neighborhood a coordinate falls within. If the point doesn't land
  * inside any drawn boundary (addresses geocode slightly outside our hand-drawn,

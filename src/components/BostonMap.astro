@@ -7,38 +7,6 @@ interface Props {
 }
 
 const { places = [] } = Astro.props;
-
-const REGIONS = [
-  {
-    label: 'Cambridge',
-    slugs: [
-      'harvard-square', 'agassiz', 'kendall-mit', 'central-square', 'inman-square', 'porter-square',
-      'cambridgeport', 'east-cambridge', 'mid-cambridge', 'riverside', 'west-cambridge',
-      'baldwin',
-    ],
-  },
-  {
-    label: 'Somerville',
-    slugs: ['davis-square', 'ball-square', 'union-square', 'spring-hill', 'east-somerville'],
-  },
-  {
-    label: 'Allston/Brighton',
-    slugs: ['allston', 'brighton'],
-  },
-  {
-    label: 'North Brookline',
-    slugs: ['brookline'],
-  },
-  {
-    label: 'Boston',
-    slugs: [
-      'downtown', 'chinatown', 'back-bay', 'beacon-hill', 'west-end', 'north-end', 'south-end',
-      'fenway-kenmore', 'longwood', 'south-boston', 'seaport', 'charlestown',
-    ],
-  },
-];
-
-const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
 ---
 
 <div class="map-shell">
@@ -126,29 +94,6 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
   });
 </script>
 
-<nav class="area-index" aria-label="Browse all neighborhoods">
-  {
-    REGIONS.map((region) => (
-      <div class="area-index-group">
-        <h3>{region.label}</h3>
-        <ul>
-          {region.slugs.map((slug) => {
-            const n = bySlug[slug];
-            return (
-              <li>
-                <a href={`${import.meta.env.BASE_URL}neighborhoods/${slug}/`}>
-                  <span class="dot" style={`background:${n.color};`} />
-                  {n.name}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    ))
-  }
-</nav>
-
 <style>
   .map-shell {
     border-radius: 0.75rem;
@@ -171,47 +116,5 @@ const bySlug = Object.fromEntries(neighborhoods.map((n) => [n.slug, n]));
     padding: 0.15rem 0.5rem;
     border: none;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  }
-
-  .area-index {
-    margin-top: 2rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1.5rem 2rem;
-  }
-
-  .area-index-group h3 {
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--color-muted);
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-  }
-
-  .area-index-group ul {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  .area-index-group a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1rem;
-    text-decoration: none;
-    transition: color 150ms ease;
-  }
-
-  .area-index-group a:hover {
-    color: var(--color-brand);
-  }
-
-  .dot {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 999px;
-    flex-shrink: 0;
   }
 </style>

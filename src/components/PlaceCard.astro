@@ -9,6 +9,8 @@ interface Place {
   url?: string;
   bucketList?: boolean;
   reason?: string;
+  lat?: number;
+  lng?: number;
 }
 
 interface Props {
@@ -42,10 +44,26 @@ const blurb = place.bucketList ? place.reason : place.description;
     <div class="flex items-start justify-between gap-3">
       <h3 class="text-lg font-semibold">{place.name}</h3>
       {
-        place.rating != null && (
-          <span class="text-sm font-semibold whitespace-nowrap shrink-0" style={`color:${accent};`}>
-            ★ {place.rating.toFixed(1)}
-          </span>
+        (place.rating != null || (place.lat != null && place.lng != null)) && (
+          <div class="flex flex-col items-end gap-0.5 shrink-0">
+            {
+              place.rating != null && (
+                <span class="text-sm font-semibold whitespace-nowrap" style={`color:${accent};`}>
+                  ★ {place.rating.toFixed(1)}
+                </span>
+              )
+            }
+            {
+              place.lat != null && place.lng != null && (
+                <span
+                  class="place-distance text-xs text-[var(--color-muted)] whitespace-nowrap"
+                  data-lat={place.lat}
+                  data-lng={place.lng}
+                  hidden
+                />
+              )
+            }
+          </div>
         )
       }
     </div>
@@ -103,3 +121,25 @@ const blurb = place.bucketList ? place.reason : place.description;
     }
   </div>
 </article>
+
+<script>
+  // Astro dedupes this script across every PlaceCard instance on a page, so
+  // this runs once total, not once per card - see
+  // https://docs.astro.build/en/guides/client-side-scripts/#script-processing
+  import { haversineMiles } from '../lib/geo';
+  import { onUserLocation } from '../lib/userLocation';
+
+  function formatDistance(miles: number): string {
+    return miles < 0.1 ? '< 0.1 mi away' : `${miles.toFixed(1)} mi away`;
+  }
+
+  onUserLocation((location) => {
+    document.querySelectorAll<HTMLElement>('.place-distance').forEach((el) => {
+      const lat = Number(el.dataset.lat);
+      const lng = Number(el.dataset.lng);
+      if (Number.isNaN(lat) || Number.isNaN(lng)) return;
+      el.textContent = formatDistance(haversineMiles(location.lat, location.lng, lat, lng));
+      el.hidden = false;
+    });
+  });
+</script>
