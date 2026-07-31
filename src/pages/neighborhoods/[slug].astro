@@ -59,6 +59,13 @@ const HEADER_PHOTO_GRID_CLASS: Record<number, string> = {
 };
 const headerPhotoGridClass = HEADER_PHOTO_GRID_CLASS[headerPhotos.length] ?? 'grid-cols-2';
 
+const sections = [
+  { key: 'restaurants', title: 'Restaurants', places: restaurants },
+  { key: 'cafesDesserts', title: 'Cafes/desserts', places: cafesDesserts },
+  { key: 'stores', title: 'Stores', places: stores },
+  { key: 'attractions', title: 'Attractions', places: attractions },
+].filter((section) => section.places.length > 0);
+
 const mapPlaces = [...restaurants, ...cafesDesserts, ...stores, ...attractions]
   .filter((place) => place.lat != null && place.lng != null)
   .map((place) => ({
@@ -105,63 +112,22 @@ const mapPlaces = [...restaurants, ...cafesDesserts, ...stores, ...attractions]
     <NeighborhoodMap geometry={geometry} color={color} places={mapPlaces} />
   </section>
 
-  <section class="max-w-3xl mx-auto px-6 pb-12">
-    <h2 class="text-2xl font-semibold mb-4">Restaurants</h2>
-    {
-      restaurants.length > 0 ? (
-        <div class="grid sm:grid-cols-2 gap-4">
-          {restaurants.map((place) => (
-            <PlaceCard place={place} accent={color} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState label="No restaurant picks here yet — check back soon." accent={color} />
-      )
-    }
-  </section>
-
-  <section class="max-w-3xl mx-auto px-6 pb-12">
-    <h2 class="text-2xl font-semibold mb-4">Cafes/desserts</h2>
-    {
-      cafesDesserts.length > 0 ? (
-        <div class="grid sm:grid-cols-2 gap-4">
-          {cafesDesserts.map((place) => (
-            <PlaceCard place={place} accent={color} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState label="No cafe or dessert picks here yet — check back soon." accent={color} />
-      )
-    }
-  </section>
-
-  <section class="max-w-3xl mx-auto px-6 pb-12">
-    <h2 class="text-2xl font-semibold mb-4">Stores</h2>
-    {
-      stores.length > 0 ? (
-        <div class="grid sm:grid-cols-2 gap-4">
-          {stores.map((place) => (
-            <PlaceCard place={place} accent={color} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState label="No store picks here yet — check back soon." accent={color} />
-      )
-    }
-  </section>
-
-  <section class="max-w-3xl mx-auto px-6 pb-20">
-    <h2 class="text-2xl font-semibold mb-4">Attractions</h2>
-    {
-      attractions.length > 0 ? (
-        <div class="grid sm:grid-cols-2 gap-4">
-          {attractions.map((place) => (
-            <PlaceCard place={place} accent={color} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState label="No attractions logged here yet — check back soon." accent={color} />
-      )
-    }
-  </section>
+  {
+    sections.length > 0 ? (
+      sections.map((section, index) => (
+        <section class={`max-w-3xl mx-auto px-6 ${index === sections.length - 1 ? 'pb-20' : 'pb-12'}`}>
+          <h2 class="text-2xl font-semibold mb-4">{section.title}</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            {section.places.map((place) => (
+              <PlaceCard place={place} accent={color} />
+            ))}
+          </div>
+        </section>
+      ))
+    ) : (
+      <section class="max-w-3xl mx-auto px-6 pb-20">
+        <EmptyState label="No spots logged in this neighborhood yet — check back soon." accent={color} />
+      </section>
+    )
+  }
 </Layout>

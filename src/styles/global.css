@@ -91,8 +91,13 @@ a {
 }
 
 .locate-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   width: 44px;
   height: 44px;
+  padding: 0;
   border: 2px solid rgba(0, 0, 0, 0.2);
   border-radius: 4px;
   background: var(--color-paper);
@@ -101,6 +106,23 @@ a {
   line-height: 1;
   cursor: pointer;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  transition: width 150ms ease, padding 150ms ease;
+}
+
+.locate-control--labeled {
+  width: auto;
+  padding: 0 0.75rem 0 0.6rem;
+}
+
+.locate-control-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+}
+
+.locate-control:not(.locate-control--labeled) .locate-control-label {
+  display: none;
 }
 
 .locate-control:hover {

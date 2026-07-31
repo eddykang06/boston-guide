@@ -203,28 +203,65 @@ export function setupLocateFeature(map: L.Map, { recenter }: { recenter: boolean
     );
   }
 
+  // "⌖" alone doesn't explain itself on a first visit, and a mouseover title
+  // never shows on a touch device anyway - so the button starts with a
+  // "Locate me" label and collapses to the icon alone (its title tooltip
+  // still covers desktop hover) once its purpose has been demonstrated, i.e.
+  // right after the first time a location lookup settles.
+  let locateButtonEl: HTMLButtonElement | null = null;
+  function collapseLocateLabel() {
+    locateButtonEl?.classList.remove('locate-control--labeled');
+  }
+
   const LocateControl = L.Control.extend({
     options: { position: 'topright' },
     onAdd() {
-      const button = L.DomUtil.create('button', 'locate-control');
+      const button = L.DomUtil.create('button', 'locate-control locate-control--labeled');
       button.type = 'button';
       button.title = 'Show my location';
       button.setAttribute('aria-label', 'Show my location');
-      button.textContent = '⌖';
+
+      const icon = document.createElement('span');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '⌖';
+      const label = document.createElement('span');
+      label.className = 'locate-control-label';
+      label.textContent = 'Locate me';
+      button.append(icon, label);
+
       L.DomEvent.disableClickPropagation(button);
 
       button.addEventListener('click', () => {
         button.disabled = true;
         locate(() => {
           button.disabled = false;
+          collapseLocateLabel();
         });
       });
 
+      locateButtonEl = button;
       return button;
     },
   });
 
   map.addControl(new LocateControl());
+
+  // Browsers increasingly refuse to show a geolocation permission prompt for
+  // a request that isn't tied to a real user gesture - iOS Safari silently
+  // ignores it, and Chrome's "quiet permissions" heuristic suppresses the
+  // prompt UI for low-engagement sites - so calling locate() unconditionally
+  // on load meant mobile visitors often never saw a prompt at all. Firing it
+  // on the first genuine interaction instead still feels immediate but
+  // reliably triggers the prompt everywhere.
+  let hasAutoRequested = false;
+  function requestLocationOnce() {
+    if (hasAutoRequested) return;
+    hasAutoRequested = true;
+    locate(collapseLocateLabel);
+  }
+  for (const eventName of ['pointerdown', 'touchstart', 'keydown']) {
+    document.addEventListener(eventName, requestLocationOnce, { once: true, passive: true });
+  }
 
   return { locate: () => locate() };
 }

@@ -86,8 +86,7 @@ const { geometry, color, places } = Astro.props;
   // recenter: false — this map's view is framed on the neighborhood's own
   // places; panning to the visitor's location would pull the neighborhood
   // itself out of view if they're not physically there.
-  const { locate } = setupLocateFeature(map, { recenter: false });
-  locate();
+  setupLocateFeature(map, { recenter: false });
 </script>
 
 <style>
