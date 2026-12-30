@@ -1,43 +1,39 @@
-# Astro Starter Kit: Minimal
+# Boston Guide
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+An interactive map and searchable guide to Boston restaurants, cafes, desserts and attractions, grouped by neighborhood. Live at <https://eddykang06.github.io/boston-guide/>.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## How it works
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+places.yaml ──► loader ──► neighborhoods ──► static site
+(name, category)  geocodes     matched against     map, search
+                  & fills in   neighborhood        and place cards
+                  the rest     boundaries
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Each place needs only a `name` and a `category` in `src/content/places.yaml`. On `pnpm dev` or `pnpm build`, the loader looks up its address, link and coordinates, assigns a neighborhood from `src/data/neighborhoods-geo.json`, and writes the results back to the file.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Layout
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Path                      | What it is for                                       |
+| :------------------------ | :--------------------------------------------------- |
+| `src/content/`            | `places.yaml`, the single list of places             |
+| `src/data/`               | Neighborhood boundaries (GeoJSON-style)              |
+| `src/lib/`                | Place loading, geocoding, neighborhood matching      |
+| `src/components/`         | Map, search and place card components                |
+| `src/pages/`, `src/layouts/` | Site page and shared layout                       |
+| `src/styles/`             | Global styles                                        |
+| `public/`                 | Static assets, including place photos in `photos/`   |
 
-## 🧞 Commands
+## Quick start
 
-All commands are run from the root of the project, from a terminal:
+Requires Node 22.12 or newer and pnpm 10.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+```sh
+git clone https://github.com/eddykang06/boston-guide.git
+cd boston-guide
+pnpm install
+pnpm dev
+```
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Open <http://localhost:4321/boston-guide/>. Build a production site into `dist/` with `pnpm build` and preview it with `pnpm preview`.
