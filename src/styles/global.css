@@ -1,8 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
 
 :root {
-  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
   --paper: #fff;
   --ink: #111827;
   --muted: #6b7280;
@@ -19,10 +19,9 @@
 html {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 16px;
+  font-family: var(--font-serif);
+  font-size: 17px;
   line-height: 1.5;
-  letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -62,10 +61,10 @@ button {
 
 .intro h1 {
   margin: 0;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .intro p {
@@ -114,12 +113,12 @@ button {
   align-items: center;
   gap: 0.35rem;
   min-height: 40px;
-  padding: 0 0.75rem;
+  padding: 0 0.6rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: transparent;
   white-space: nowrap;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
 }
 
 .chip svg {
@@ -209,7 +208,7 @@ button {
 }
 
 .leaflet-container {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
 }
 
 /* Leaflet positions the marker element with a transform, so the pin is an inner span free to scale. */
@@ -248,7 +247,7 @@ button {
 }
 
 .leaflet-tooltip.area-tip {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--line);
