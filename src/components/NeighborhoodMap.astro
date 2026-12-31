@@ -42,10 +42,9 @@ const { geometry, color, places } = Astro.props;
   const mapEl = document.getElementById('neighborhood-map')!;
   const map = L.map(mapEl, { scrollWheelZoom: false, zoomControl: true });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution:
-      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-    subdomains: 'abcd',
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 19,
   }).addTo(map);
 
@@ -90,6 +89,11 @@ const { geometry, color, places } = Astro.props;
 </script>
 
 <style>
+  /* Mute OSM's saturated tiles toward the paper palette. */
+  :global(.leaflet-tile-pane) {
+    filter: grayscale(1) sepia(0.25) brightness(1.03);
+  }
+
   .map-shell {
     border-radius: 0.75rem;
     overflow: hidden;
