@@ -9,7 +9,6 @@ const neighborhoods = defineCollection({
     tagline: z.string(),
     description: z.string(),
     color: z.string(),
-    photos: z.array(z.string()).max(4).default([]),
   }),
 });
 
@@ -25,7 +24,6 @@ const places = defineCollection({
     // Manual override for the neighborhood slug. Only needed when there's no
     // address/coordinates to auto-detect a neighborhood from.
     neighborhood: z.string().optional(),
-    rating: z.number().min(0).max(5).optional(),
     photos: z.array(z.string()).max(2).default([]),
     tags: z.array(z.string()).default([]),
     url: z.string().url().optional(),

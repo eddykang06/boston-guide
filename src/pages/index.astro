@@ -1,58 +1,161 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import BostonMap from '../components/BostonMap.astro';
-import PlaceSearch from '../components/PlaceSearch.astro';
 import neighborhoodsGeo from '../data/neighborhoods-geo.json';
 import { getResolvedPlaces } from '../lib/places';
+import { categoryLabel, type PlaceCategory } from '../lib/placeCategories';
 
-const colorBySlug = new Map(neighborhoodsGeo.map((n) => [n.slug, n.color]));
+const photoModules = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const photoByName = new Map(Object.entries(photoModules).map(([path, mod]) => [path.split('/').pop()!, mod.default]));
 
-const resolvedPlaces = (await getResolvedPlaces()).filter((place) => place.lat != null && place.lng != null);
+const neighborhoods = await getCollection('neighborhoods');
+const geoBySlug = new Map(neighborhoodsGeo.map((n) => [n.slug, n]));
+const areas = neighborhoods
+  .map((n) => ({ slug: n.id, name: n.data.name, tagline: n.data.tagline, color: geoBySlug.get(n.id)?.color ?? n.data.color, geometry: geoBySlug.get(n.id)?.geometry }))
+  .filter((a) => a.geometry);
 
-const mapPlaces = resolvedPlaces.map((place) => ({
-  name: place.name,
-  lat: place.lat!,
-  lng: place.lng!,
-  category: place.category,
-  blurb: place.bucketList ? place.reason : place.description,
-  bucketList: place.bucketList,
-  photos: (place.photos ?? []).map((src) => `${import.meta.env.BASE_URL}${src.replace(/^\//, '')}`),
-  color: colorBySlug.get(place.neighborhoodSlug) ?? '#7a2e2e',
-  neighborhoodSlug: place.neighborhoodSlug,
-}));
+const places = (await getResolvedPlaces()).filter((p) => p.lat != null && p.lng != null);
 
-const searchPlaces = resolvedPlaces.map((place) => ({
-  name: place.name,
-  category: place.category,
-  description: place.description,
-  address: place.address,
-  rating: place.rating,
-  // Not BASE_URL-prefixed here: PlaceCard.astro does its own prefixing
-  // internally, same as every other place it's used.
-  photos: place.photos,
-  tags: place.tags,
-  url: place.url,
-  bucketList: place.bucketList,
-  reason: place.reason,
-  lat: place.lat!,
-  lng: place.lng!,
-  accent: colorBySlug.get(place.neighborhoodSlug) ?? '#7a2e2e',
-}));
+const groups = areas
+  .map((area) => ({
+    area,
+    places: places
+      .filter((p) => p.neighborhoodSlug === area.slug)
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((p) => ({
+        ...p,
+        blurb: (p.bucketList ? p.reason : p.description) ?? '',
+        photos: p.photos.map((f) => photoByName.get(f)).filter((m): m is ImageMetadata => !!m),
+      })),
+  }))
+  .filter((g) => g.places.length > 0)
+  .sort((a, b) => a.area.name.localeCompare(b.area.name));
+
+let order = 0;
+const mapData = groups.flatMap((g) =>
+  g.places.map((p) => ({ slug: p.id, name: p.name, lat: p.lat!, lng: p.lng!, cat: p.category, bucket: p.bucketList, area: g.area.slug })),
+);
+const counts = Object.fromEntries(groups.map((g) => [g.area.slug, g.places.length]));
+const areaData = areas.map((a) => ({ ...a, count: counts[a.slug] ?? 0 }));
+
+const chips: { key: string; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'restaurant', label: 'Restaurants' },
+  { key: 'cafeDessert', label: 'Cafes & desserts' },
+  { key: 'store', label: 'Stores' },
+  { key: 'attraction', label: 'Attractions' },
+  { key: 'bucket', label: 'Bucket list' },
+];
+
+const directionsUrl = (name: string, address?: string) =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address ? `${name}, ${address}` : name)}`;
 ---
 
-<Layout title="Boston, on foot — an interactive neighborhood guide">
-  <section class="max-w-7xl mx-auto px-6 pt-10 pb-6">
-    <h1 class="text-2xl font-semibold mb-2">Find a neighborhood!</h1>
-    <p class="text-[var(--color-muted)] max-w-2xl">
-      This is a collection of some of my favorite spots across the greater Boston area, as well as some spots on my bucket list. Click on a neighborhod or use the search bar under the map to get started!
-    </p>
-  </section>
+<Layout title="Eddy's guide to Boston">
+  <div class="app" data-view="list">
+    <div class="side">
+      <header class="intro">
+        <h1>Eddy's guide to Boston</h1>
+        <p>{mapData.length} places around Boston and Cambridge, from favorites to a bucket list.</p>
+      </header>
 
-  <section class="max-w-7xl mx-auto px-6 pb-10">
-    <BostonMap places={mapPlaces} />
-  </section>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off" />
+        <div class="chips" id="chips" role="group" aria-label="Filter places">
+          {chips.map((c) => <button type="button" class="chip" data-cat={c.key} aria-pressed={c.key === 'all'}>{c.label}</button>)}
+          <button type="button" class="chip" id="near" aria-pressed="false">Near me</button>
+        </div>
+        <div class="toggle" role="group" aria-label="View">
+          <button type="button" data-view-btn="list" aria-pressed="true">List</button>
+          <button type="button" data-view-btn="map" aria-pressed="false">Map</button>
+        </div>
+        <p id="status" class="status" role="status" hidden></p>
+      </div>
 
-  <section class="max-w-7xl mx-auto px-6 pb-16">
-    <PlaceSearch places={searchPlaces} />
-  </section>
+      <div id="areabar" class="areabar" hidden>
+        <button type="button" id="area-clear">← All neighborhoods</button>
+        <h2 id="area-name"></h2>
+        <p id="area-tagline"></p>
+      </div>
+
+      <div class="list" id="list">
+        {
+          groups.map((g) => (
+            <section class="group" data-area={g.area.slug}>
+              <h2 class="group-head">
+                <button type="button" data-area-btn={g.area.slug} title={`Show only ${g.area.name}`}>
+                  <span>{g.area.name}</span>
+                  <span class="count">{g.places.length}</span>
+                </button>
+              </h2>
+              <ul>
+                {g.places.map((p) => {
+                  const search = [p.name, p.blurb, categoryLabel(p.category as PlaceCategory), p.tags.join(' '), g.area.name, p.address ?? ''].join(' ').toLowerCase();
+                  const index = order++;
+                  return (
+                    <li class="row" id={p.id} data-slug={p.id} data-i={index} data-search={search}>
+                      <button type="button" class="row-head" aria-expanded="false" aria-controls={`detail-${p.id}`}>
+                        {p.photos[0] ? (
+                          <Image src={p.photos[0]} alt="" width={112} height={112} format="webp" quality={70} loading="lazy" class="thumb" />
+                        ) : (
+                          <span class="thumb thumb-empty" aria-hidden="true" />
+                        )}
+                        <span class="row-text">
+                          <span class="row-name">
+                            <span>{p.name}</span>
+                            <span class="dist"></span>
+                          </span>
+                          <span class="row-cat">
+                            {categoryLabel(p.category as PlaceCategory)}
+                            {p.bucketList && ' · Bucket list'}
+                          </span>
+                          {p.blurb && <span class="row-blurb">{p.blurb}</span>}
+                        </span>
+                      </button>
+                      <div class="row-detail" id={`detail-${p.id}`} hidden>
+                        {p.photos.length > 0 && (
+                          <div class="photos" data-count={Math.min(p.photos.length, 2)}>
+                            {p.photos.slice(0, 2).map((src) => (
+                              <Image src={src} alt={p.name} width={640} height={480} format="webp" quality={72} loading="lazy" />
+                            ))}
+                          </div>
+                        )}
+                        {p.tags.length > 0 && (
+                          <ul class="tags">
+                            {p.tags.map((t) => <li>{t}</li>)}
+                          </ul>
+                        )}
+                        <div class="links">
+                          <a href={directionsUrl(p.name, p.address)} target="_blank" rel="noopener">Directions</a>
+                          {p.url && <a href={p.url} target="_blank" rel="noopener">Website</a>}
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))
+        }
+        <ul id="nearest" class="nearest" hidden></ul>
+        <p id="empty" class="empty" hidden>No places match. Try a different search or filter.</p>
+      </div>
+    </div>
+
+    <div class="mapcol">
+      <div id="map" aria-label="Map of places"></div>
+      <aside id="card" class="card" hidden aria-label="Place details">
+        <button type="button" id="card-close" class="card-close" aria-label="Close">×</button>
+        <div id="card-body"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/json" id="places-data" is:inline set:html={JSON.stringify(mapData)} />
+  <script type="application/json" id="areas-data" is:inline set:html={JSON.stringify(areaData)} />
+  <script>
+    import '../scripts/guide';
+  </script>
 </Layout>

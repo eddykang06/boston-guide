@@ -2,7 +2,7 @@
 # flat list. To add a new spot, the minimum is just a name and category:
 #
 #   - name: Some Place
-#     category: restaurant        # restaurant | cafeDessert | attraction
+#     category: restaurant        # restaurant | cafeDessert | store | attraction
 #
 # Save, and while `pnpm dev` is running (or on the next `pnpm build`), this
 # file gets rewritten automatically to fill in:
@@ -17,7 +17,7 @@
 #     category: restaurant
 #     description: A short blurb.
 #     tags: [tag-one, tag-two]
-#     photos: [/photos/some-place-1.jpg]
+#     photos: [some-place-1.jpg]   (files in src/assets/photos)
 #
 # If the name alone is too ambiguous to find automatically (chains especially),
 # the lookup leaves it alone and logs a warning — add `address` yourself in
@@ -33,8 +33,8 @@
     - hotpot
     - ayce
   photos:
-    - /photos/happy-lamb-1.jpg
-    - /photos/happy-lamb-2.jpg
+    - happy-lamb-1.jpg
+    - happy-lamb-2.jpg
   url: https://happylambhotpot.com/
   lat: 42.3528003
   lng: -71.1316912
@@ -47,8 +47,8 @@
     - foodcourt
     - asian
   photos:
-    - /photos/novo-1.jpg
-    - /photos/novo-2.jpg
+    - novo-1.jpg
+    - novo-2.jpg
   url: https://novomarketplace.com/
   lat: 42.3521282
   lng: -71.1310882
@@ -60,8 +60,8 @@
   tags:
     - hotpot
   photos:
-    - /photos/spring-shabu-1.jpg
-    - /photos/spring-shabu-2.jpg
+    - spring-shabu-1.jpg
+    - spring-shabu-2.jpg
   url: https://www.springshabu.com/
   lat: 42.3627464
   lng: -71.1359
@@ -74,8 +74,8 @@
     - chinese
     - dumplings
   photos:
-    - /photos/nan-xiang-1.jpg
-    - /photos/nan-xiang-2.jpg
+    - nan-xiang-1.jpg
+    - nan-xiang-2.jpg
   lat: 42.3514881
   lng: -71.0606747
   url: https://nanxiangexpress.com/
@@ -87,8 +87,8 @@
   tags:
     - ramen
   photos:
-    - /photos/waku-1.jpg
-    - /photos/waku-2.jpg
+    - waku-1.jpg
+    - waku-2.jpg
   lat: 42.3512289
   lng: -71.0604295
   url: https://www.wakuwakuramen.com/
@@ -100,8 +100,8 @@
   tags:
     - sushi
   photos:
-    - /photos/tora-1.jpg
-    - /photos/tora-2.jpg
+    - tora-1.jpg
+    - tora-2.jpg
   lat: 42.3508164
   lng: -71.0615987
   url: https://toraboston.com
@@ -113,8 +113,8 @@
   tags:
     - chinese
   photos:
-    - /photos/hunan-1.jpg
-    - /photos/hunan-2.jpg
+    - hunan-1.jpg
+    - hunan-2.jpg
   lat: 42.3513308
   lng: -71.0609509
   url: https://www.hunancuisineboston.com/
@@ -127,8 +127,8 @@
     - vintage
     - photobooth
   photos:
-    - /photos/diesel-1.jpg
-    - /photos/diesel-2.jpg
+    - diesel-1.jpg
+    - diesel-2.jpg
   lat: 42.3957125
   lng: -71.1219616
   url: https://www.diesel-cafe.com/
@@ -140,8 +140,8 @@
   tags:
     - teashop
   photos:
-    - /photos/memtea-1.jpg
-    - /photos/memtea-2.jpg
+    - memtea-1.jpg
+    - memtea-2.jpg
   neighborhood: davis-square
   url: https://memteaimports.com/
   lat: 42.3931639
@@ -154,8 +154,8 @@
   tags:
     - art
   photos:
-    - /photos/glass-1.jpg
-    - /photos/glass-2.jpg
+    - glass-1.jpg
+    - glass-2.jpg
   neighborhood: davis-square
   url: https://glassripples.com/
   lat: 42.3931
@@ -169,8 +169,8 @@
     - korean
     - fried chicken
   photos:
-    - /photos/bbq-1.jpg
-    - /photos/bbq-2.jpg
+    - bbq-1.jpg
+    - bbq-2.jpg
   lat: 42.3522299
   lng: -71.0643294
   url: https://bbqchicken.com/
@@ -185,8 +185,8 @@
     - thai
     - student-approved
   photos:
-    - /photos/nine-tastes-1.jpg
-    - /photos/nine-tastes-2.jpg
+    - nine-tastes-1.jpg
+    - nine-tastes-2.jpg
   url: https://www.9taste.com/
 
 - name: Joe's Pizza
@@ -199,8 +199,8 @@
     - pizza
     - student-approved
   photos:
-    - /photos/joes-2.jpg
-    - /photos/joes-1.jpg
+    - joes-2.jpg
+    - joes-1.jpg
   url: https://joespizzacambridge.com/
 
 - name: Pinocchio's Pizza
@@ -213,8 +213,8 @@
     - pizza
     - student-approved
   photos:
-    - /photos/nochs-1.jpg
-    - /photos/nochs-2.jpg
+    - nochs-1.jpg
+    - nochs-2.jpg
   url: https://pinocchiospizza.net/
 
 - name: Friendly Toast
@@ -226,8 +226,8 @@
   tags:
     - brunch
   photos:
-    - /photos/friendly-toast-1.jpg
-    - /photos/friendly-toast-2.jpg
+    - friendly-toast-1.jpg
+    - friendly-toast-2.jpg
   url: https://www.thefriendlytoast.com/
 
 - name: Le's
@@ -239,8 +239,8 @@
   tags:
     - vietnamese
   photos:
-    - /photos/les-1.jpg
-    - /photos/les-2.jpg
+    - les-1.jpg
+    - les-2.jpg
   url: https://www.grubhub.com/restaurant/les-vietnamese-cuisine-36-dunster-st-cambridge/269337
 
 - name: Boiling Crab
@@ -252,8 +252,8 @@
   tags:
     - cajun
   photos:
-    - /photos/boiling-crab-1.jpg
-    - /photos/boiling-crab-2.jpg
+    - boiling-crab-1.jpg
+    - boiling-crab-2.jpg
   url: https://theboilingcrab.com/
 
 - name: Tasty Burger
@@ -262,8 +262,8 @@
   tags:
     - burger
   photos:
-    - /photos/tasty-1.jpg
-    - /photos/tasty-2.jpg
+    - tasty-1.jpg
+    - tasty-2.jpg
   address: Mount Auburn Street, Cambridge, MA 02163
   lat: 42.3725971
   lng: -71.1199019
@@ -276,8 +276,8 @@
     - pizza
     - pasta
   photos:
-    - /photos/source-1.jpg
-    - /photos/source-2.jpg
+    - source-1.jpg
+    - source-2.jpg
   address: Church Street, Cambridge, MA 02318
   lat: 42.374526
   lng: -71.1200301
@@ -294,8 +294,8 @@
     - bagels
     - breakfast
   photos:
-    - /photos/black-sheep-1.jpg
-    - /photos/black-sheep-2.jpg
+    - black-sheep-1.jpg
+    - black-sheep-2.jpg
 
 - name: J.P. Licks
   category: cafeDessert
@@ -307,8 +307,8 @@
   tags:
     - ice cream
   photos:
-    - /photos/jp-1.jpg
-    - /photos/jp-2.jpg
+    - jp-1.jpg
+    - jp-2.jpg
 
 - name: Yume Wo Katare
   category: restaurant
@@ -321,8 +321,8 @@
   tags:
     - ramen
   photos:
-    - /photos/yume-1.jpg
-    - /photos/yume-2.jpg
+    - yume-1.jpg
+    - yume-2.jpg
 
 - name: Boston Common
   category: attraction
@@ -331,8 +331,8 @@
   lng: -71.066071
   url: http://www.cityofboston.gov/freedomtrail/bostoncommon.asp
   photos:
-    - /photos/boston-1.jpg
-    - /photos/boston-2.jpg
+    - boston-1.jpg
+    - boston-2.jpg
   description: Peaceful park in the middle of downtown.
   tags:
     - park
@@ -344,8 +344,8 @@
   lng: -71.0700402
   url: https://friendsofthepublicgarden.org/our-parks/the-garden/
   photos:
-    - /photos/boston-public-1.jpg
-    - /photos/boston-public-2.jpg
+    - boston-public-1.jpg
+    - boston-public-2.jpg
   description: Beautiful trees, pond-side view, and flowers.
   tags:
     - park
@@ -357,8 +357,8 @@
   lng: -71.1163631
   url: https://www.harvard.com/
   photos:
-    - /photos/harvard-1.jpg
-    - /photos/harvard-2.jpg
+    - harvard-1.jpg
+    - harvard-2.jpg
   description: Nice, cute bookstore next to Harvard. Basement used book section is
     my favorite.
   tags:
@@ -371,8 +371,8 @@
   lng: -71.0579303
   url: https://commonwealthbooks.blackwidowpress.com/
   photos:
-    - /photos/commonwealth-1.jpg
-    - /photos/commonwealth-2.jpg
+    - commonwealth-1.jpg
+    - commonwealth-2.jpg
   description: Small used bookstore hidden in downtown Boston.
   tags:
     - bookstore
@@ -384,8 +384,8 @@
   lng: -71.0618838
   url: https://www.growlgrowl.com/
   photos:
-    - /photos/growl-1.jpg
-    - /photos/growl-2.jpg
+    - growl-1.jpg
+    - growl-2.jpg
   description: The best malatang/individual hot pot in Boston (always get spicy
     sichuan broth).
   tags:
@@ -398,8 +398,8 @@
   lat: 42.35523
   lng: -71.0609758
   photos:
-    - /photos/teso-1.jpg
-    - /photos/teso-2.jpg
+    - teso-1.jpg
+    - teso-2.jpg
   description: HUGE asian store with snacks, toys, blind boxes, makeup, etc!
   tags:
     - department store
@@ -410,8 +410,8 @@
   lat: 42.3532266
   lng: -71.0640876
   photos:
-    - /photos/amc-1.jpg
-    - /photos/amc-2.jpg
+    - amc-1.jpg
+    - amc-2.jpg
   description: Your classic AMC theater.
   tags:
     - movie theater
@@ -423,8 +423,8 @@
   lng: -71.060095
   url: https://caffenero.com/
   photos:
-    - /photos/cafe-1.jpg
-    - /photos/cafe-2.jpg
+    - cafe-1.jpg
+    - cafe-2.jpg
   description: Nice, aesthetic cafe in the middle of downtown. Studied here a lot!
   tags:
     - cafe
@@ -435,8 +435,8 @@
   lat: 42.3632657
   lng: -71.0547881
   photos:
-    - /photos/modern-1.jpg
-    - /photos/modern-2.jpg
+    - modern-1.jpg
+    - modern-2.jpg
   url: https://modernpastry.com/
   description: Family-owned, classic italian pastries (beware long line).
   tags:
@@ -449,8 +449,8 @@
   lat: 42.3638729
   lng: -71.0541727
   photos:
-    - /photos/carmelinas-1.jpg
-    - /photos/carmelinas-2.jpg
+    - carmelinas-1.jpg
+    - carmelinas-2.jpg
   url: https://www.carmelinasboston.com/
   description: Modern Italian place with a nice street-side view.
   tags:
@@ -462,8 +462,8 @@
   lat: 42.3649864
   lng: -71.0534128
   photos:
-    - /photos/cantina-1.jpg
-    - /photos/cantina-2.jpg
+    - cantina-1.jpg
+    - cantina-2.jpg
   url: https://www.cantinaitaliana.com/
   description: Authentic, traditional Italian. Bread is fantastic.
   tags:
@@ -475,8 +475,8 @@
   lat: 42.3637378
   lng: -71.0536827
   photos:
-    - /photos/paul-1.jpg
-    - /photos/paul-2.jpg
+    - paul-1.jpg
+    - paul-2.jpg
   url: https://www.paulreverehouse.org/
   description: Paul Revere's old house! Fun historical location to quickly stop by.
   tags:
@@ -488,8 +488,8 @@
   lat: 42.3576199
   lng: -71.0688367
   photos:
-    - /photos/acorn-1.jpg
-    - /photos/acorn-2.jpg
+    - acorn-1.jpg
+    - acorn-2.jpg
   description: Famous photo location with colonial-style red brick homes.
   tags:
     - historic
@@ -500,8 +500,8 @@
   lat: 42.3602076
   lng: -71.0549128
   photos:
-    - /photos/quincy-1.jpg
-    - /photos/quincy-2.jpg
+    - quincy-1.jpg
+    - quincy-2.jpg
   url: https://www.quincy-market.com/
   description: Historic market with a diverse food hall, street performers, and a
     surrounding shopping area.
@@ -516,8 +516,8 @@
   lng: -71.0491841
   url: https://www.neaq.org/
   photos:
-    - /photos/new-1.jpg
-    - /photos/new-2.jpg
+    - new-1.jpg
+    - new-2.jpg
   bucketList: true
   reason: Never had a chance to go but maybe one day! It is a little expensive.
 
@@ -527,8 +527,8 @@
   lat: 42.3603164
   lng: -71.048073
   photos:
-    - /photos/long-1.jpg
-    - /photos/long-2.jpg
+    - long-1.jpg
+    - long-2.jpg
   description: Wharf where many of the tour boats and smaller boats take off.
     Beautiful view of the harbor.
   tags:
@@ -537,8 +537,8 @@
 - name: Boston Whale Watching
   category: attraction
   photos:
-    - /photos/boston-whale-1.jpg
-    - /photos/boston-whale-2.jpg
+    - boston-whale-1.jpg
+    - boston-whale-2.jpg
   url: https://www.cityexperiences.com/boston/city-cruises/whale-watch/
   address: Long Wharf, Boston, MA 02110
   descrsiption: 3-4 hour boat ride to the south with a beautiful view and
@@ -557,8 +557,8 @@
   lng: -71.0804586
   url: https://assemblyrow.com/
   photos:
-    - /photos/assembly-1.jpg
-    - /photos/assembly-2.jpg
+    - assembly-1.jpg
+    - assembly-2.jpg
   tags:
     - shopping
 
@@ -569,8 +569,8 @@
   lng: -71.0980175
   url: https://www.bowmarketsomerville.com/
   photos:
-    - /photos/bow-1.jpg
-    - /photos/bow-2.jpg
+    - bow-1.jpg
+    - bow-2.jpg
   description: A fun group of local boutiques, cafes, and art shops around a courtyard.
   tags:
     - shopping
@@ -583,8 +583,8 @@
   lng: -71.0833182
   url: https://www.prbboulangerie.com/
   photos:
-    - /photos/prb-1.jpg
-    - /photos/prb-2.jpg
+    - prb-1.jpg
+    - prb-2.jpg
   bucketList: true
   reason: French bakery that  I've passed by and it looks super aesthetic and fun.
   tags:
@@ -597,8 +597,8 @@
   lat: 42.3695947
   lng: -71.0770268
   photos:
-    - /photos/bom-1.jpg
-    - /photos/bom-2.jpg
+    - bom-1.jpg
+    - bom-2.jpg
   reason: Brazilian-inspired healthy cafe. Heard great things about it.
   tags:
     - breakfast
@@ -610,8 +610,8 @@
   lng: -71.1011137
   url: https://www.sweetcheeksq.com/
   photos:
-    - /photos/sweet-1.jpg
-    - /photos/sweet-2.jpg
+    - sweet-1.jpg
+    - sweet-2.jpg
   description: American barbecue with super tender brisket and a fantastic barbecue sauce.
   tags:
     - barbecue
@@ -623,8 +623,8 @@
   lng: -71.0991538
   url: https://www.gardnermuseum.org/
   photos:
-    - /photos/isabella-1.jpg
-    - /photos/isabella-2.jpg
+    - isabella-1.jpg
+    - isabella-2.jpg
   description: A beautiful, historic home filled with diverse artwork and a
     beautiful garden.
   tags:
@@ -638,8 +638,8 @@
   lng: -71.093897
   url: https://www.mfa.org/
   photos:
-    - /photos/museum-1.jpg
-    - /photos/museum-2.jpg
+    - museum-1.jpg
+    - museum-2.jpg
   description: MASSIVE art museum that covers all eras and cultures. Could spend
     all day here!
   tags:
@@ -653,8 +653,8 @@
   lng: -71.081655
   url: https://www.prudentialcenter.com/
   photos:
-    - /photos/prudential-1.jpg
-    - /photos/prudential-2.jpg
+    - prudential-1.jpg
+    - prudential-2.jpg
   description: A high-end shopping mall with really nice stores and restaurants.
   tags:
     - high-end
@@ -666,8 +666,8 @@
   lng: -71.0786547
   url: https://bpl.org/
   photos:
-    - /photos/boston-public-library-1.jpg
-    - /photos/boston-public-library-2.jpg
+    - boston-public-library-1.jpg
+    - boston-public-library-2.jpg
   description: Boston's historic library. The main reading room is beautiful and
     has an outdoor courtyard.
   tags:
@@ -680,8 +680,8 @@
   lat: 42.3372832
   lng: -71.0112739
   photos:
-    - /photos/castle-1.jpg
-    - /photos/castle-2.jpg
+    - castle-1.jpg
+    - castle-2.jpg
   description: A peninsula in south Boston with a historic fort and sprawling beach view.
   tags:
     - beach
@@ -694,8 +694,8 @@
   lng: -71.121229
   url: https://www.lan-feast.com
   photos:
-    - /photos/lan-1.jpg
-    - /photos/lan-2.jpg
+    - lan-1.jpg
+    - lan-2.jpg
   description: Authentic, hand-pulled Chinese noodles with custom spice and noodle
     thickness!
   tags:
@@ -708,8 +708,8 @@
   lng: -71.1224304
   url: https://www.maruichius.net/
   photos:
-    - /photos/maruichi-1.jpg
-    - /photos/maruichi-2.jpg
+    - maruichi-1.jpg
+    - maruichi-2.jpg
   description: Grocery market with authentic Japanese food products.
   tags:
     - japanese
@@ -721,8 +721,8 @@
   lng: -71.107795
   url: https://www.japonaisebakery.com/
   photos:
-    - /photos/japonaise-1.jpg
-    - /photos/japonaise-2.jpg
+    - japonaise-1.jpg
+    - japonaise-2.jpg
   bucketList: true
   reason: Japanese bakery with cute pastries. I've seen it all over instagram!
   tags:
@@ -736,8 +736,8 @@
   lng: -71.0555158
   url: https://www.nps.gov/bost/learn/historyculture/cny.htm
   photos:
-    - /photos/uss-1.jpg
-    - /photos/uss-2.jpg
+    - uss-1.jpg
+    - uss-2.jpg
   description: The USS Constitution ship and musem. A great historic, patriotic visit!
   tags:
     - historic
@@ -750,8 +750,8 @@
   lng: -71.0607673
   url: https://www.nps.gov/bost/learn/historyculture/bhm.htm
   photos:
-    - /photos/bunker-1.jpg
-    - /photos/bunker-2.jpg
+    - bunker-1.jpg
+    - bunker-2.jpg
   bucketList: true
   reason: A historic Revolutionary War monument. Would love to visit someday.
   tags:
@@ -764,8 +764,8 @@
   lat: 42.4187939
   lng: -70.9864183
   photos:
-    - /photos/revere-1.jpg
-    - /photos/revere-2.jpg
+    - revere-1.jpg
+    - revere-2.jpg
   description: Calm, long beach at the north edge of Boston.
   tags:
     - beach
@@ -777,8 +777,8 @@
   lng: -71.1207789
   url: https://maharajaboston.com/
   photos:
-    - /photos/maharaja-1.jpg
-    - /photos/maharaja-2.jpg
+    - maharaja-1.jpg
+    - maharaja-2.jpg
   bucketList: true
   reason: I've heard it's one of the best Indian buffets!
   tags:
@@ -792,8 +792,8 @@
   lng: -71.0429628
   url: https://www.icaboston.org/
   photos:
-    - /photos/institute-1.jpg
-    - /photos/institute-2.jpg
+    - institute-1.jpg
+    - institute-2.jpg
   description: Super cool, modern museum with eye-catching exhibits. Waterfront
     view is nice.
   tags:
@@ -806,8 +806,8 @@
   lat: 42.3546576
   lng: -71.0471783
   photos:
-    - /photos/fan-1.jpg
-    - /photos/fan-2.jpg
+    - fan-1.jpg
+    - fan-2.jpg
   description: One of the best views of Boston harbor. A really beautiful sunset
     walking spot.
   tags:
@@ -823,8 +823,8 @@
     - market
   address: Blackstone St, Boston MA
   photos:
-    - /photos/haymarket-1.jpg
-    - /photos/haymarket-2.jpg
+    - haymarket-1.jpg
+    - haymarket-2.jpg
   url: https://www.haymarketboston.org/
   lat: 42.3615067
   lng: -71.0561757
@@ -832,8 +832,8 @@
 - name: Dumpling House
   category: restaurant
   photos:
-    - /photos/dumpling-1.jpg
-    - /photos/dumpling-2.jpg
+    - dumpling-1.jpg
+    - dumpling-2.jpg
   address: 950 Massachusetts Ave, Cambridge, MA 02139
   description: Great, affordable local Chinese place.
   url: https://www.dumplinghousema.com/
@@ -850,8 +850,8 @@
   lng: -71.0811833
   url: https://www.pressedcafe.com/
   photos:
-    - /photos/pressed-1.jpg
-    - /photos/pressed-2.jpg
+    - pressed-1.jpg
+    - pressed-2.jpg
   description: Mediterranean-fusion cafe with a HUGE menu! The shakshuka is amazing.
   tags:
     - mediterranean
@@ -862,8 +862,8 @@
   lat: 42.3734706
   lng: -71.120511
   photos:
-    - /photos/felipes-1.jpg
-    - /photos/felipes-2.jpg
+    - felipes-1.jpg
+    - felipes-2.jpg
   description: Tacos, quesadillas, and bowls! A popular student spot open until 2 am.
   tags:
     - mexican
@@ -876,8 +876,8 @@
   lat: 42.3622805
   lng: -71.0556796
   photos:
-    - /photos/north-1.jpg
-    - /photos/north-2.jpg
+    - north-1.jpg
+    - north-2.jpg
   description: A modern, clean park with fountains and swings!
   tags:
     - park
@@ -886,8 +886,8 @@
   category: cafeDessert
   address: 3 Arrow St, Cambridge, MA 02138
   photos:
-    - /photos/berryline-1.jpg
-    - /photos/berryline-2.jpg
+    - berryline-1.jpg
+    - berryline-2.jpg
   url: https://berryline.com/
   tags:
     - frozen yogurt
@@ -900,8 +900,8 @@
   category: cafeDessert
   neighborhood: harvard-square
   photos:
-    - /photos/tatte-1.jpg
-    - /photos/tatte-2.jpg
+    - tatte-1.jpg
+    - tatte-2.jpg
   address: 1288 Massachusetts Ave, Cambridge, MA 02138
   url: https://tattebakery.com/
   tags:
@@ -915,8 +915,8 @@
 - name: Harvard Art Museums
   category: attraction
   photos:
-    - /photos/harvard-art-1.jpg
-    - /photos/harvard-art-2.jpg
+    - harvard-art-1.jpg
+    - harvard-art-2.jpg
   address: 32 Quincy St, Cambridge, MA 02138
   url: https://harvardartmuseums.org/
   description: An amazing selection of ancient and contemporary art that can't be missed!
@@ -929,8 +929,8 @@
 - name: Harvard Natural History Museum
   category: attraction
   photos:
-    - /photos/harvard-natural-1.jpg
-    - /photos/harvard-natural-2.jpg
+    - harvard-natural-1.jpg
+    - harvard-natural-2.jpg
   address: 26 Oxford St, Cambridge, MA 02138
   url: https://www.hmnh.harvard.edu/
   description: Super fun museum with dinosaurs, glass flowers (my favorite), and
@@ -944,8 +944,8 @@
   category: restaurant
   neighborhood: kendall-mit
   photos:
-    - /photos/area-1.jpg
-    - /photos/area-2.jpg
+    - area-1.jpg
+    - area-2.jpg
   address: 500 Technology Square, Cambridge, MA 02139
   url: https://www.areafour.com/
   description: One of the best high-end pizza places I've ever been to. Insane garlic knots.
@@ -958,8 +958,8 @@
   category: restaurant
   neighborhood: porter-square
   photos:
-    - /photos/black-1.jpg
-    - /photos/black-2.jpg
+    - black-1.jpg
+    - black-2.jpg
   address: 1790 Massachusetts Ave, Cambridge, MA 02140
   url: https://www.blackrubycambridge.com/
   description: Super cool Thai-American fusion with great burgers and pasta.
@@ -973,8 +973,8 @@
   category: restaurant
   neighborhood: porter-square
   photos:
-    - /photos/yume-ga-1.jpg
-    - /photos/yume-ga-2.jpg
+    - yume-ga-1.jpg
+    - yume-ga-2.jpg
   address: 1815 Massachusetts Ave, Cambridge, MA 02140
   url: https://www.yumegaarukara.com/
   description: Best udon I've ever had. Super authentic and refreshing.
@@ -987,8 +987,8 @@
 - name: Elephantine Bakery
   category: cafeDessert
   photos:
-    - /photos/elephantine-1.jpg
-    - /photos/elephantine-2.jpg
+    - elephantine-1.jpg
+    - elephantine-2.jpg
   address: 332 Congress St, Boston, MA 02210
   url: https://www.elephantinebakery.com/
   description: Super cool, fancy/old-timey bakery that I've always wanted to go to.
@@ -1001,8 +1001,8 @@
   category: restaurant
   neighborhood: porter-square
   photos:
-    - /photos/abbey-1.jpg
-    - /photos/abbey-2.jpg
+    - abbey-1.jpg
+    - abbey-2.jpg
   address: 1755 Massachusetts Ave, Cambridge, MA 02140
   url: https://abbeyonlinestore.com/
   description: Higher-end American classics. Amazing grilled cheese and tomato.
@@ -1015,8 +1015,8 @@
   category: cafeDessert
   neighborhood: porter-square
   photos:
-    - /photos/bagelsaurus-1.jpg
-    - /photos/bagelsaurus-2.jpg
+    - bagelsaurus-1.jpg
+    - bagelsaurus-2.jpg
   address: 1796 Massachusetts Ave, Cambridge, MA 02140
   url: https://www.bagelsaurus.com/
   description: Super fresh, in-house bagel sandwiches with generous filling.
@@ -1030,8 +1030,8 @@
   category: cafeDessert
   neighborhood: porter-square
   photos:
-    - /photos/honeycomb-1.jpg
-    - /photos/honeycomb-2.jpg
+    - honeycomb-1.jpg
+    - honeycomb-2.jpg
   address: 1702 Massachusetts Ave, Cambridge, MA 02138
   url: https://www.honeycombcreamery.com/
   description: Local ice cream shop with tons of unique flavors.
@@ -1047,8 +1047,8 @@
   lng: -71.1199932
   url: https://sugarspices.com/
   photos:
-    - /photos/sugar-1.jpg
-    - /photos/sugar-2.jpg
+    - sugar-1.jpg
+    - sugar-2.jpg
   bucketList: True
   reason: Friends have told me it's the best Thai place in Boston.
   tags:
@@ -1062,8 +1062,8 @@
   lat: 42.3619754
   lng: -71.0864154
   photos:
-    - /photos/mit-1.jpg
-    - /photos/mit-2.jpg
+    - mit-1.jpg
+    - mit-2.jpg
   tags:
     - museum
   url: https://mitmuseum.mit.edu/
@@ -1074,8 +1074,8 @@
   lat: 42.3766751
   lng: -71.1209997
   photos:
-    - /photos/cambridge-1.jpg
-    - /photos/cambridge-2.jpg
+    - cambridge-1.jpg
+    - cambridge-2.jpg
   description: A great public park with lots of green space. Popular grass
     vollyeball spot in the summer.
   tags:
@@ -1086,8 +1086,8 @@
   address: 1071 Soldiers Fld Rd, Boston, MA 02134
   neighborhood: allston
   photos:
-    - /photos/paddle-1.jpg
-    - /photos/paddle-2.jpg
+    - paddle-1.jpg
+    - paddle-2.jpg
   lat: 42.3666808
   lng: -71.1336552
   description: Kayak and canoe rental on the Charles River!
@@ -1098,8 +1098,8 @@
 - name: Caffe Bene
   category: cafeDessert
   photos:
-    - /photos/caffe-1.jpg
-    - /photos/caffe-2.jpg
+    - caffe-1.jpg
+    - caffe-2.jpg
   address: 333 Massachusetts Avenue, Boston, MA 02115
   lat: 42.3423715
   lng: -71.0848027
@@ -1111,8 +1111,8 @@
 - name: Newbury Street
   category: store
   photos:
-    - /photos/newbury-1.jpg
-    - /photos/newbury-2.jpg
+    - newbury-1.jpg
+    - newbury-2.jpg
   address: Boston, MA 02116
   lat: 42.3505265
   lng: -71.0783948
@@ -1125,8 +1125,8 @@
 - name: The Lawn on D
   category: attraction
   photos:
-    - /photos/lawn-1.jpg
-    - /photos/lawn-2.jpg
+    - lawn-1.jpg
+    - lawn-2.jpg
   address: Boston, MA
   lat: 42.3445607
   lng: -71.0449452
@@ -1137,8 +1137,8 @@
 - name: Christian Science Plaza
   category: attraction
   photos:
-    - /photos/christian-1.jpg
-    - /photos/christian-2.jpg
+    - christian-1.jpg
+    - christian-2.jpg
   address: Christian Science Plaza, Boston, MA 02199
   lat: 42.3444574
   lng: -71.0833719
@@ -1148,8 +1148,8 @@
 - name: Pammy's
   category: restaurant
   photos:
-    - /photos/pammys-1.jpg
-    - /photos/pammys-2.jpg
+    - pammys-1.jpg
+    - pammys-2.jpg
   address: 928 Massachusetts Avenue, Cambridge, MA 02139
   lat: 42.3684329
   lng: -71.1091866
@@ -1161,8 +1161,8 @@
 - name: Waypoint
   category: restaurant
   photos:
-    - /photos/waypoint-1.jpg
-    - /photos/waypoint-2.jpg
+    - waypoint-1.jpg
+    - waypoint-2.jpg
   address: 1030 Massachusetts Avenue, Cambridge, MA 02138
   lat: 42.3695287
   lng: -71.1121903
@@ -1173,8 +1173,8 @@
 - name: Phin Coffee House
   category: cafeDessert
   photos:
-    - /photos/phin-1.jpg
-    - /photos/phin-2.jpg
+    - phin-1.jpg
+    - phin-2.jpg
   address: High Street, Boston, MA 02205
   url: https://www.phincoffeehouse.com/
   description: Vietnamese aesthetic cafe with great matcha and a nice view of the
@@ -1187,8 +1187,8 @@
 - name: Tao's
   category: store
   photos:
-    - /photos/taos-1.jpg
-    - /photos/taos-2.jpg
+    - taos-1.jpg
+    - taos-2.jpg
   address: 35 Harrison Avenue, Boston, MA 02111
   lat: 42.3515801
   lng: -71.0613316
@@ -1201,8 +1201,8 @@
 - name: Eastern Edge
   category: restaurant
   photos:
-    - /photos/eastern-1.jpg
-    - /photos/eastern-2.jpg
+    - eastern-1.jpg
+    - eastern-2.jpg
   address: 290 Main St, Cambridge, MA 02142
   url: https://www.easternedgefoodhall.com/
   bucketList: true
@@ -1215,8 +1215,8 @@
 - name: Ma Maison
   category: restaurant
   photos:
-    - /photos/ma-1.jpg
-    - /photos/ma-2.jpg
+    - ma-1.jpg
+    - ma-2.jpg
   address: 272 Cambridge Street, Boston, MA 02114
   lat: 42.3609889
   lng: -71.0679602
@@ -1229,8 +1229,8 @@
 - name: Dali
   category: restaurant
   photos:
-    - /photos/dalis-1.jpg
-    - /photos/dalis-2.jpg
+    - dalis-1.jpg
+    - dalis-2.jpg
   address: 415 Washington Street, Somerville, MA 02143
   lat: 42.3783568
   lng: -71.1067196
@@ -1243,8 +1243,8 @@
 - name: Machu Picchu
   category: restaurant
   photos:
-    - /photos/machu-1.jpg
-    - /photos/machu-2.jpg
+    - machu-1.jpg
+    - machu-2.jpg
   address: 307 Somerville Avenue, Somerville, MA 02143
   lat: 42.3804502
   lng: -71.0973366
@@ -1256,8 +1256,8 @@
 - name: Gufo
   category: restaurant
   photos:
-    - /photos/gufo-1.jpg
-    - /photos/gufo-2.jpg
+    - gufo-1.jpg
+    - gufo-2.jpg
   address: 660 Cambridge Street, Cambridge, MA 02141
   lat: 42.3719029
   lng: -71.0875864
@@ -1270,8 +1270,8 @@
 - name: Burg and Shaw
   category: restaurant
   photos:
-    - /photos/burg-1.jpg
-    - /photos/burg-2.jpg
+    - burg-1.jpg
+    - burg-2.jpg
   address: 211 Tremont St, Boston, MA 02116
   url: https://burgshaw.com/
   bucketList: true
@@ -1287,8 +1287,8 @@
 - name: Aatma at Widowmaker
   category: restaurant
   photos:
-    - /photos/aatma-1.jpg
-    - /photos/aatma-2.jpg
+    - aatma-1.jpg
+    - aatma-2.jpg
   address: 190 N Beacon St, Boston, MA 02135
   url: https://www.aatmacurryhouse.com/
   bucketList: true
@@ -1302,8 +1302,8 @@
 - name: Amorino's
   category: cafeDessert
   photos:
-    - /photos/amorinos-1.jpg
-    - /photos/amorinos-2.jpg
+    - amorinos-1.jpg
+    - amorinos-2.jpg
   address: 50 John F. Kennedy St, Cambridge, MA 02138
   url: https://www.amorino.com/
   description: Delicious gelato with tons of flavors.
@@ -1315,8 +1315,8 @@
 - name: Ten One Teahouse
   category: cafeDessert
   photos:
-    - /photos/ten-1.jpg
-    - /photos/ten-2.jpg
+    - ten-1.jpg
+    - ten-2.jpg
   address: 54 John F. Kennedy St, Cambridge, MA 02138
   description: One of my favorite boba places!
   url: https://www.tenoneteahouse.com/
@@ -1329,8 +1329,8 @@
 - name: Gyu-Kaku Japanese BBQ
   category: restaurant
   photos:
-    - /photos/gyukaku-1.jpg
-    - /photos/gyukaku-2.jpg
+    - gyukaku-1.jpg
+    - gyukaku-2.jpg
   address: 16-18 Eliot St, Cambridge, MA 02138
   description: Delicious Japanese barbecue, although a little pricey.
   url: https://www.gyu-kaku.com/cambridge-harvard-square/
@@ -1343,8 +1343,8 @@
 - name: Charles Street
   category: attraction
   photos:
-    - /photos/charles-1.jpg
-    - /photos/charles-2.jpg
+    - charles-1.jpg
+    - charles-2.jpg
   address: Charles Street, Boston, MA 02212
   lat: 42.3003635
   lng: -71.0625915
@@ -1353,8 +1353,8 @@
 - name: Charles River Esplanade
   category: attraction
   photos:
-    - /photos/charles-river-1.jpg
-    - /photos/charles-river-2.jpg
+    - charles-river-1.jpg
+    - charles-river-2.jpg
   address: Boston, MA 02214
   lat: 42.3587242
   lng: -71.0737127
@@ -1366,8 +1366,8 @@
 - name: Downtown Crossing
   category: store
   photos:
-    - /photos/downtown-1.jpg
-    - /photos/downtown-2.jpg
+    - downtown-1.jpg
+    - downtown-2.jpg
   address: 24 Winter Pl, Boston, MA 02108
   lat: 42.3554546
   lng: -71.0605787
@@ -1378,8 +1378,8 @@
 - name: Rodney's Bookstore
   category: store
   photos:
-    - /photos/rodneys-1.jpg
-    - /photos/rodneys-2.jpg
+    - rodneys-1.jpg
+    - rodneys-2.jpg
   address: 23 Church St, Cambridge, MA 02138
   description: Super vintage used bookstore.
   tags:
@@ -1391,8 +1391,8 @@
 - name: North Point Park
   category: attraction
   photos:
-    - /photos/north-point-1.jpg
-    - /photos/north-point-2.jpg
+    - north-point-1.jpg
+    - north-point-2.jpg
   address: Cambridge, MA 02141
   lat: 42.3689304
   lng: -71.0692181

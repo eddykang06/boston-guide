@@ -6,7 +6,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'A personal, walking record of Boston-area neighborhoods, restaurants, and favorite spots.' } = Astro.props;
+const { title, description = 'A personal guide to restaurants, cafes, stores and attractions around Boston and Cambridge.' } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,27 +19,7 @@ const { title, description = 'A personal, walking record of Boston-area neighbor
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>
-  <body class="bg-[var(--color-paper)] text-[var(--color-ink)] flex flex-col min-h-screen">
-    <header class="border-b border-[var(--color-line)]">
-      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-        <a href={import.meta.env.BASE_URL} class="font-[var(--font-display)] text-xl font-semibold tracking-tight">
-          Eddy's guide to Boston
-        </a>
-        <nav class="text-sm text-[var(--color-muted)] flex items-center gap-4">
-          <a href={import.meta.env.BASE_URL} class="hover:text-[var(--color-brand)] transition-colors">Map</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="flex-1 min-w-0">
-      <slot />
-    </main>
-
-    <footer class="border-t border-[var(--color-line)] mt-16">
-      <div class="max-w-7xl mx-auto px-6 py-8 text-sm text-[var(--color-muted)] flex flex-col sm:flex-row gap-2 sm:justify-between">
-        <p>A guide to some of my favorite spots across the greater Boston area.</p>
-        <p>Actively updating as I explore!</p>
-      </div>
-    </footer>
+  <body>
+    <slot />
   </body>
 </html>

@@ -35,9 +35,9 @@ function significantWords(name: string): string[] {
   return words.length > 0 ? words : ['place'];
 }
 
-/** Extracts the `foo-bar` out of `/photos/foo-bar-1.jpg`, if it matches that shape. */
+/** Extracts the `foo-bar` out of `foo-bar-1.jpg`, if it matches that shape. */
 function photoPrefixFromPath(photoPath: string): string | null {
-  const match = /^\/photos\/(.+)-\d+\.[a-z0-9]+$/i.exec(photoPath);
+  const match = /^(.+)-\d+\.[a-z0-9]+$/i.exec(photoPath);
   return match ? match[1] : null;
 }
 
@@ -81,7 +81,7 @@ function sleep(ms: number): Promise<void> {
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.bmp', '.tiff', '.tif']);
 
 /**
- * Every photo under public/photos should end in exactly `.jpg`, so entries in
+ * Every photo under src/assets/photos should end in exactly `.jpg`, so entries in
  * places.yaml never have to care what format an image was dropped in as (see
  * the mismatch this caught: places.yaml pointed at cafe-2.jpg/dumpling-1.jpg,
  * but the actual files on disk were still cafe-2.jpeg/dumpling-1.jpeg,
@@ -269,7 +269,7 @@ export function placesLoader(fileName: string): Loader {
           if (typeof name === 'string' && !hasPhotos) {
             const slug = pickUniquePhotoSlug(name, usedPhotoPrefixes);
             usedPhotoPrefixes.add(slug);
-            doc.setIn([i, 'photos'], [`/photos/${slug}-1.jpg`, `/photos/${slug}-2.jpg`]);
+            doc.setIn([i, 'photos'], [`${slug}-1.jpg`, `${slug}-2.jpg`]);
             changed = true;
             logger.debug(`"${name}" -> photos/${slug}-{1,2}.jpg`);
           }
@@ -370,7 +370,7 @@ export function placesLoader(fileName: string): Loader {
         }
       }
 
-      const photosDir = path.join(fileURLToPath(config.publicDir), 'photos');
+      const photosDir = path.join(fileURLToPath(config.root), 'src/assets/photos');
       await normalizePhotosDirectory(photosDir, logger);
       await sync();
 
@@ -382,7 +382,7 @@ export function placesLoader(fileName: string): Loader {
         }
       });
 
-      // Keeps normalizing photos dropped into public/photos while `astro
+      // Keeps normalizing photos dropped into src/assets/photos while `astro
       // dev` stays running, not just at startup.
       watcher?.add(photosDir);
       watcher?.on('add', async (addedPath) => {
