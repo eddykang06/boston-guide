@@ -7,7 +7,7 @@ import SiteNav from '../components/SiteNav.astro';
 import { SITE_NAME } from '../lib/site';
 import neighborhoodsGeo from '../data/neighborhoods-geo.json';
 import { getResolvedPlaces } from '../lib/places';
-import { categoryLabel, type PlaceCategory } from '../lib/placeCategories';
+import { categoryIcon, categoryLabel, type PlaceCategory } from '../lib/placeCategories';
 
 const photoModules = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
 const photoByName = new Map(Object.entries(photoModules).map(([path, mod]) => [path.split('/').pop()!, mod.default]));
@@ -42,12 +42,12 @@ const mapData = groups.flatMap((g) =>
 const counts = Object.fromEntries(groups.map((g) => [g.area.slug, g.places.length]));
 const areaData = areas.map((a) => ({ ...a, count: counts[a.slug] ?? 0 }));
 
-const chips: { key: string; label: string }[] = [
+const chips: { key: string; label: string; icon?: PlaceCategory }[] = [
   { key: 'all', label: 'All' },
-  { key: 'restaurant', label: 'Restaurants' },
-  { key: 'cafeDessert', label: 'Cafes & desserts' },
-  { key: 'store', label: 'Stores' },
-  { key: 'attraction', label: 'Attractions' },
+  { key: 'restaurant', label: 'Restaurants', icon: 'restaurant' },
+  { key: 'cafeDessert', label: 'Cafes & desserts', icon: 'cafeDessert' },
+  { key: 'store', label: 'Stores', icon: 'store' },
+  { key: 'attraction', label: 'Attractions', icon: 'attraction' },
   { key: 'bucket', label: 'Bucket list' },
 ];
 
@@ -67,7 +67,12 @@ const directionsUrl = (name: string, address?: string) =>
       <div class="controls">
         <input id="search" type="search" placeholder="Search places" aria-label="Search places" autocomplete="off" />
         <div class="chips" id="chips" role="group" aria-label="Filter places">
-          {chips.map((c) => <button type="button" class="chip" data-cat={c.key} aria-pressed={c.key === 'all'}>{c.label}</button>)}
+          {chips.map((c) => (
+            <button type="button" class:list={['chip', c.icon && `cat-${c.icon}`]} data-cat={c.key} aria-pressed={c.key === 'all'}>
+              {c.icon && <Fragment set:html={categoryIcon(c.icon)} />}
+              {c.label}
+            </button>
+          ))}
           <button type="button" class="chip" id="near" aria-pressed="false">Near me</button>
         </div>
         <div class="toggle" role="group" aria-label="View">
@@ -110,7 +115,8 @@ const directionsUrl = (name: string, address?: string) =>
                             <span>{p.name}</span>
                             <span class="dist"></span>
                           </span>
-                          <span class="row-cat">
+                          <span class={`row-cat cat-${p.category}`}>
+                            <span class="badge" set:html={categoryIcon(p.category as PlaceCategory)} />
                             {categoryLabel(p.category as PlaceCategory)}
                             {p.bucketList && ' · Bucket list'}
                           </span>

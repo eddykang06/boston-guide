@@ -11,9 +11,9 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/source-serif-4':
-        specifier: ^6.0.3
-        version: 6.0.3
+      '@fontsource-variable/inter':
+        specifier: ^6.0.2
+        version: 6.0.2
       '@tailwindcss/vite':
         specifier: ^4.3.3
         version: 4.3.3(vite@8.0.16(@types/node@26.1.2)(esbuild@0.28.1)(jiti@2.7.0)(yaml@2.9.0))
@@ -433,8 +433,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/source-serif-4@6.0.3':
-    resolution: {integrity: sha512-ZJvC+UPnoOwyH/4BUJwPMUK6n1/Ergkt/BrpLYbJnHw0pk7OAnKciGgje2mQ8jzyIvndylLT9szGLMS8XO+y9Q==}
+  '@fontsource-variable/inter@6.0.2':
+    resolution: {integrity: sha512-uAlj+iKhhJb1UCISBoaEvsUrZXHK/ku2MP63EB9jTkODXic6Huob0PSAkXhWLuGEN7Ug5lpjDtGF/T56ku3tNA==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2331,7 +2331,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.1':
     optional: true
 
-  '@fontsource-variable/source-serif-4@6.0.3': {}
+  '@fontsource-variable/inter@6.0.2': {}
 
   '@img/colour@1.1.0': {}
 
