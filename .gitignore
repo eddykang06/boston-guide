@@ -32,3 +32,8 @@ pnpm-debug.log*
 # test output
 test-results/
 playwright-report/
+
+# agent instruction files, kept local only
+AGENTS.md
+CLAUDE.md
+.claude/
