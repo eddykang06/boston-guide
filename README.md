@@ -1,6 +1,6 @@
 # Boston Guide
 
-A guide to Boston-area restaurants, cafes, stores and attractions, with short posts about trip ideas. A searchable list sits beside a map, grouped by neighborhood, and each post is drawn on the map. Live at <https://eddykang06.github.io/boston-guide/>.
+A guide to Boston-area restaurants, cafes, stores and attractions, with short posts about trip ideas. A searchable list sits beside a map, grouped by neighborhood, and each post is drawn on the map. Live at <https://eddykang06.github.io/boston-guide/>, with posts at <https://eddykang06.github.io/boston-guide/writing/>.
 
 ## How it works
 
@@ -19,7 +19,7 @@ Each place needs only a `name` and a `category` in `src/content/places.yaml`. On
 
 Share a neighborhood with `?area=<slug>` or a single place with `#<slug>`.
 
-A post is one Markdown file in `src/content/posts/`. Its front matter lists the places to map, in order, by their guide slug, or by name, `lat` and `lng` for a spot outside the guide. Linking a place in the text, such as `[Harvard Book Store](#harvard-book-store)`, opens it on the map. Set `draft: true` to see a post only in `pnpm dev`.
+A post is one Markdown file in `src/content/posts/`, and its filename sets its URL, `/writing/<filename>/`. Its front matter lists the places to map, in order, by their guide slug, or by name, `lat` and `lng` for a spot outside the guide. Linking a place in the text, such as `[Harvard Book Store](#harvard-book-store)`, opens it on the map. Set `draft: true` to see a post only in `pnpm dev`.
 
 ## Layout
 
@@ -45,6 +45,6 @@ pnpm install
 pnpm dev
 ```
 
-Open <http://localhost:4321/boston-guide/>. Build a production site into `dist/` with `pnpm build` and preview it with `pnpm preview`.
+Open <http://localhost:4321/boston-guide/>, and its writing section at <http://localhost:4321/boston-guide/writing/>. Build a production site into `dist/` with `pnpm build` and preview it with `pnpm preview`.
 
 Run the tests with `pnpm exec playwright install chromium` once, then `pnpm test`.
