@@ -32,7 +32,7 @@ A post is one Markdown file in `src/content/posts/`, and its filename sets its U
 | `src/scripts/`      | Client code for the guide map and the post maps          |
 | `src/pages/`, `src/layouts/`, `src/components/` | The guide, the writing pages and their shared parts |
 | `src/styles/`       | Global styles and the Inter font                         |
-| `tests/`            | Playwright tests for posts and their maps                |
+| `tests/`            | Playwright tests for the guide map, posts and post maps  |
 
 ## Quick start
 
