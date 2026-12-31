@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import SiteNav from '../components/SiteNav.astro';
+import { SITE_NAME } from '../lib/site';
 import neighborhoodsGeo from '../data/neighborhoods-geo.json';
 import { getResolvedPlaces } from '../lib/places';
 import { categoryLabel, type PlaceCategory } from '../lib/placeCategories';
@@ -53,11 +55,12 @@ const directionsUrl = (name: string, address?: string) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address ? `${name}, ${address}` : name)}`;
 ---
 
-<Layout title="Eddy's guide to Boston">
+<Layout title={SITE_NAME}>
   <div class="app" data-view="list">
     <div class="side">
       <header class="intro">
-        <h1>Eddy's guide to Boston</h1>
+        <SiteNav current="guide" />
+        <h1>{SITE_NAME}</h1>
         <p>{mapData.length} places around Boston and Cambridge, from favorites to a bucket list.</p>
       </header>
 

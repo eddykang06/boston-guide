@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import { visiblePosts } from '../lib/posts';
+
+interface Props {
+  current: 'guide' | 'writing';
+}
+
+const { current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+// The guide links to Writing only once a post is published, so the live site never shows an empty section.
+const show = current === 'writing' || visiblePosts(await getCollection('posts'), import.meta.env.DEV).length > 0;
+---
+
+{
+  show && (
+    <nav class="sitenav" aria-label="Site">
+      <a href={base} aria-current={current === 'guide' ? 'page' : undefined}>Guide</a>
+      <a href={`${base}writing/`} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
+    </nav>
+  )
+}
+
+<style>
+  .sitenav {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current='page'] {
+    color: var(--ink);
+  }
+
+  a[aria-current='page'] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { formatDate, visiblePosts } from '../../lib/posts';
+import { SITE_NAME } from '../../lib/site';
+import '../../styles/writing.css';
+
+const posts = visiblePosts(await getCollection('posts'), import.meta.env.DEV);
+const base = import.meta.env.BASE_URL;
+const lede = 'Trip ideas and things worth doing around Boston, each one drawn on the map.';
+---
+
+<Layout title={`Writing · ${SITE_NAME}`} description={lede}>
+  <main class="writing">
+    <SiteNav current="writing" />
+    <h1>Writing</h1>
+    <p class="lede">{lede}</p>
+    {
+      posts.length > 0 ? (
+        <ul class="post-list">
+          {posts.map((post) => (
+            <li>
+              <a href={`${base}writing/${post.id}/`}>
+                <p class="post-meta">
+                  <time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+                  <span>{post.data.places.length} {post.data.places.length === 1 ? 'stop' : 'stops'}</span>
+                  {post.data.draft && <span class="draft">Draft</span>}
+                </p>
+                <h2>{post.data.title}</h2>
+                <p>{post.data.summary}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="lede">No posts yet.</p>
+      )
+    }
+  </main>
+</Layout>

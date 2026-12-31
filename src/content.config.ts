@@ -32,4 +32,16 @@ const places = defineCollection({
   }),
 });
 
-export const collections = { neighborhoods, places };
+const posts = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/posts' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    // In map order: a guide place's slug, or a spot outside the guide.
+    places: z.array(z.union([z.string(), z.object({ name: z.string(), lat: z.number(), lng: z.number() })])).min(1),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { neighborhoods, places, posts };

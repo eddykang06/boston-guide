@@ -6,19 +6,13 @@ import { parseDocument } from 'yaml';
 import type { AstroIntegrationLogger } from 'astro';
 import type { Loader } from 'astro/loaders';
 import { findNeighborhoodSlug } from './geo';
+import { slugify } from './slug';
 
 const GEOCODE_USER_AGENT = 'boston-guide-geocoder/1.0 (personal project; https://github.com/eddykang06/boston-guide)';
 // Soft geographic bias for name lookups, covering the neighborhoods this site
 // maps (see src/data/neighborhoods-geo.json) plus a small buffer.
 const AREA_VIEWBOX = '-71.20,42.43,-70.98,42.30';
 const STATE_ABBREVIATIONS: Record<string, string> = { Massachusetts: 'MA' };
-
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-}
 
 const PHOTO_FILENAME_STOPWORDS = new Set(['the', 'a', 'an']);
 
