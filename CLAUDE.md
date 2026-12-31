@@ -43,13 +43,44 @@ Never put photos in `public/`, where they would ship at full size.
 
 ## Page layout
 
-The site is one page, `src/pages/index.astro`. It renders every place into a list grouped by
+The guide is one page, `src/pages/index.astro`. It renders every place into a list grouped by
 neighborhood (headings come from `src/content/neighborhoods/*.yaml`, colors from the boundaries file).
-`src/scripts/guide.ts` is the only client code. It builds the Leaflet map and handles search
+`src/scripts/guide.ts` is its client code. It builds the Leaflet map and handles search
 (a plain substring match), the category chips, Near me, the neighborhood filter (`?area=<slug>`),
 place links (`#<slug>`), and the phone List and Map toggle with its bottom place card.
 Colors and the serif font (Source Serif 4, self-hosted from `@fontsource-variable`) are set in `src/styles/global.css`.
 Wide screens show the list beside the map. Below 900 px one of them shows at a time.
+
+## Writing a post
+
+Each post is one Markdown file in `src/content/posts/`. Its filename is its URL (`/writing/<filename>/`).
+
+```md
+---
+title: An afternoon in Harvard Square
+date: 2026-12-31
+summary: One line for the writing index.
+places:                      # in map order, numbered 1, 2, 3...
+  - harvard-book-store       # a guide place, by its #link slug
+  - name: Harvard Yard       # a spot outside the guide
+    lat: 42.3744
+    lng: -71.1169
+draft: true                  # shows only in `pnpm dev` until removed
+---
+
+Text in plain Markdown. [Harvard Book Store](#harvard-book-store) links a place:
+it gets its number and opens that place on the map.
+```
+
+A guide place's slug is its name in lowercase with hyphens, the same as its `#link` on the guide.
+A slug that is not on the guide stops the build with a message naming the post.
+`src/pages/writing/index.astro` lists posts newest first, and `src/pages/writing/[slug].astro` shows a post
+beside a map of its stops (`src/scripts/postMap.ts`, styles in `src/styles/writing.css`).
+The guide's Guide and Writing links (`src/components/SiteNav.astro`) appear once a post is published.
+
+## Tests
+
+`pnpm test` runs Playwright (`tests/`) against `astro dev`. Run `pnpm exec playwright install chromium` once first.
 
 ## Mobile support
 

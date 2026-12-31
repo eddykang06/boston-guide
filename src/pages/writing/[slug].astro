@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { getResolvedPlaces } from '../../lib/places';
+import { categoryLabel } from '../../lib/placeCategories';
+import { formatDate, resolveStops, visiblePosts } from '../../lib/posts';
+import { SITE_NAME } from '../../lib/site';
+import '../../styles/writing.css';
+
+export async function getStaticPaths() {
+  const [posts, guide] = await Promise.all([getCollection('posts'), getResolvedPlaces()]);
+  return visiblePosts(posts, import.meta.env.DEV).map((post) => ({
+    params: { slug: post.id },
+    props: { post, stops: resolveStops(post.id, post.data.places, guide) },
+  }));
+}
+
+const { post, stops } = Astro.props;
+const { Content } = await render(post);
+const base = import.meta.env.BASE_URL;
+const pins = stops.map((s) =>
+  s.category
+    ? { ...s, note: categoryLabel(s.category), href: `${base}#${s.slug}`, link: 'Open in the guide' }
+    : { ...s, note: '', href: `https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}`, link: 'Directions' },
+);
+const { title, summary, date, draft } = post.data;
+---
+
+<Layout title={`${title} · ${SITE_NAME}`} description={summary}>
+  <div class="post-page">
+    <header class="post-head">
+      <SiteNav current="writing" />
+      <p class="post-meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+        {draft && <span class="draft">Draft</span>}
+      </p>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+    </header>
+
+    <div class="post-mapcol">
+      <div id="map" aria-label="Map of this post's places"></div>
+    </div>
+
+    <article class="post-body">
+      <ol class="stops" aria-label="Stops">
+        {
+          pins.map((p) => (
+            <li>
+              <a href={`#${p.slug}`}>
+                <span class="pin">{p.n}</span>
+                <span class="stop-name">{p.name}</span>
+                {p.note && <span class="stop-note">{p.note}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="prose">
+        <Content />
+      </div>
+    </article>
+  </div>
+
+  <script type="application/json" id="stops-data" is:inline set:html={JSON.stringify(pins)} />
+  <script>
+    import '../../scripts/postMap';
+  </script>
+</Layout>
