@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { findNeighborhoodSlug } from './geo';
 
-export type ResolvedPlace = CollectionEntry<'places'>['data'] & { neighborhoodSlug: string };
+export type ResolvedPlace = CollectionEntry<'places'>['data'] & { id: string; neighborhoodSlug: string };
 
 /**
  * Every place, with its neighborhood resolved (manual override if present,
@@ -20,12 +20,12 @@ export async function getResolvedPlaces(): Promise<ResolvedPlace[]> {
 
     if (!slug || !validSlugs.has(slug)) {
       console.warn(
-        `[places.yaml] "${name}" ${slug ? `resolved to unknown neighborhood "${slug}"` : 'has no address/coordinates and no manual neighborhood override'} — it won't appear on any neighborhood page.`,
+        `[places.yaml] "${name}" ${slug ? `resolved to unknown neighborhood "${slug}"` : 'has no address/coordinates and no manual neighborhood override'} — it won't appear on the guide.`,
       );
       continue;
     }
 
-    resolved.push({ ...place.data, neighborhoodSlug: slug });
+    resolved.push({ ...place.data, id: place.id, neighborhoodSlug: slug });
   }
 
   return resolved;
