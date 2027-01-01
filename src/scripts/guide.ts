@@ -1,6 +1,7 @@
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { haversineMiles } from '../lib/distance';
+import { categoryIcon, type PlaceCategory } from '../lib/placeCategories';
 
 interface Place {
   slug: string;
@@ -20,9 +21,7 @@ interface Area {
   geometry: GeoJSON.Geometry;
 }
 
-const INK = '#1c1b19';
-const PAPER = '#fbfaf7';
-const ACCENT = '#8e3b2f';
+const YOU = '#1a73e8';
 
 const readJson = <T,>(id: string): T => JSON.parse(document.getElementById(id)!.textContent!);
 const places = readJson<Place[]>('places-data');
@@ -88,16 +87,20 @@ function areaStyle(area: Area): L.PathOptions {
   };
 }
 
-function markerStyle(place: Place, selected: boolean): L.CircleMarkerOptions {
-  return selected
-    ? { radius: 10, color: ACCENT, weight: 3, fillColor: place.bucket ? PAPER : ACCENT, fillOpacity: 1 }
-    : { radius: 6, color: INK, weight: 2, fillColor: place.bucket ? PAPER : INK, fillOpacity: 1 };
+function markerIcon(place: Place, selected: boolean): L.DivIcon {
+  const pinClass = `pin cat-${place.cat}${place.bucket ? ' pin-bucket' : ''}${selected ? ' pin-selected' : ''}`;
+  return L.divIcon({ className: '', html: `<span class="${pinClass}">${categoryIcon(place.cat as PlaceCategory)}</span>`, iconSize: [24, 24] });
 }
 
-const markers = new Map<string, L.CircleMarker>();
+// Shrinks pins at city zoom, where full-size icons pile on top of each other downtown.
+const sizePins = () => map.getContainer().classList.toggle('zoomed-out', map.getZoom() < 13);
+map.on('zoomend', sizePins);
+sizePins();
+
+const markers = new Map<string, L.Marker>();
 for (const place of places) {
-  const marker = L.circleMarker([place.lat, place.lng], markerStyle(place, false));
-  marker.bindTooltip(place.name, { direction: 'top', offset: [0, -8], className: 'area-tip' });
+  const marker = L.marker([place.lat, place.lng], { icon: markerIcon(place, false), keyboard: false });
+  marker.bindTooltip(place.name, { direction: 'top', offset: [0, -12], className: 'area-tip' });
   marker.on('click', () => select(place.slug, 'map'));
   markers.set(place.slug, marker);
 }
@@ -235,7 +238,7 @@ nearBtn.addEventListener('click', () => {
       nearBtn.disabled = false;
       showStatus('');
       state.user = { lat: coords.latitude, lng: coords.longitude };
-      L.circleMarker([coords.latitude, coords.longitude], { radius: 7, color: '#fff', weight: 2, fillColor: ACCENT, fillOpacity: 1, interactive: false }).addTo(map);
+      L.circleMarker([coords.latitude, coords.longitude], { radius: 7, color: '#fff', weight: 2, fillColor: YOU, fillOpacity: 1, interactive: false }).addTo(map);
       setNear(true);
     },
     () => {
@@ -253,9 +256,9 @@ function collapse(slug: string) {
   row.classList.remove('open');
   row.querySelector('.row-head')!.setAttribute('aria-expanded', 'false');
   row.querySelector<HTMLElement>('.row-detail')!.hidden = true;
-  const place = placeBySlug.get(slug)!;
   const marker = markers.get(slug)!;
-  marker.setStyle(markerStyle(place, false));
+  marker.setIcon(markerIcon(placeBySlug.get(slug)!, false));
+  marker.setZIndexOffset(0);
 }
 
 function select(slug: string, from: 'row' | 'map' | 'hash') {
@@ -276,8 +279,8 @@ function select(slug: string, from: 'row' | 'map' | 'hash') {
   row.querySelector('.row-head')!.setAttribute('aria-expanded', 'true');
   row.querySelector<HTMLElement>('.row-detail')!.hidden = false;
   const marker = markers.get(slug)!;
-  marker.setStyle(markerStyle(place, true));
-  marker.bringToFront();
+  marker.setIcon(markerIcon(place, true));
+  marker.setZIndexOffset(1000);
 
   const url = new URL(location.href);
   url.hash = slug;

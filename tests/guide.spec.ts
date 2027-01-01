@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs';
+import { expect, test } from '@playwright/test';
+import { parse } from 'yaml';
+
+// Intent: the guide map marks each place with its category's icon instead of plain black and white dots,
+// and bucket-list places stay told apart (the category icons ask).
+// The site must work at 390 px and 1280 px with no sideways scroll.
+// The page lists only places the loader could place on the map.
+const places = (parse(readFileSync('src/content/places.yaml', 'utf8')) as { category: string; bucketList?: boolean; lat?: number }[]).filter(
+  (p) => p.lat != null,
+);
+const countOf = (category: string) => places.filter((p) => p.category === category).length;
+
+for (const width of [390, 1280]) {
+  test(`every place shows its category icon pin on the map at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('');
+    if (width < 900) await page.getByRole('button', { name: 'Map' }).click();
+
+    for (const category of ['restaurant', 'cafeDessert', 'store', 'attraction']) {
+      await expect(page.locator(`.leaflet-marker-pane .pin.cat-${category}:has(svg)`)).toHaveCount(countOf(category));
+    }
+    await expect(page.locator('.leaflet-marker-pane .pin-bucket')).toHaveCount(places.filter((p) => p.bucketList).length);
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+  });
+}
