@@ -1,0 +1,961 @@
+{
+  "7th-street-burger": {
+    "address": "267 Newbury St, Boston, MA 02116",
+    "lat": 42.3495586,
+    "lng": -71.0835271,
+    "url": "https://locations.7thstreetburger.com/locations/ma/boston/267-newbury-st"
+  },
+  "aatma-at-widowmaker": {
+    "address": "190 N Beacon St, Boston, MA 02135",
+    "lat": 42.3557045,
+    "lng": -71.147939,
+    "url": "https://www.aatmacurryhouse.com/"
+  },
+  "acorn-street": {
+    "address": "Acorn Street, Boston, MA 02108",
+    "lat": 42.3576199,
+    "lng": -71.0688367
+  },
+  "amc-assembly-row-12": {
+    "address": "395 Artisan Way, Somerville, MA 02145",
+    "lat": 42.394954,
+    "lng": -71.0797275,
+    "url": "https://www.amctheatres.com/movie-theatres/boston/amc-assembly-row-12"
+  },
+  "amc-downtown": {
+    "address": "175 Tremont Street, Boston, MA 02111",
+    "lat": 42.3532266,
+    "lng": -71.0640876
+  },
+  "amorino-s": {
+    "address": "50 John F. Kennedy St, Cambridge, MA 02138",
+    "lat": 42.372011,
+    "lng": -71.1203742,
+    "url": "https://www.amorino.com/"
+  },
+  "area-four": {
+    "address": "500 Technology Square, Cambridge, MA 02139",
+    "lat": 42.3635382,
+    "lng": -71.0925994,
+    "url": "https://www.areafour.com/"
+  },
+  "arnold-arboretum": {
+    "address": "125 Arborway, Boston, MA 02130",
+    "lat": 42.3073612,
+    "lng": -71.120803,
+    "url": "https://arboretum.harvard.edu/"
+  },
+  "assembly-row": {
+    "address": "Somerville, MA",
+    "lat": 42.3941763,
+    "lng": -71.0804586,
+    "url": "https://assemblyrow.com/"
+  },
+  "bagelsaurus": {
+    "address": "1796 Massachusetts Ave, Cambridge, MA 02140",
+    "lat": 42.3859515,
+    "lng": -71.1196139,
+    "url": "https://www.bagelsaurus.com/"
+  },
+  "bb-q-chicken": {
+    "address": "62 Boylston Street, Boston, MA 02128",
+    "lat": 42.3522299,
+    "lng": -71.0643294,
+    "url": "https://bbqchicken.com/"
+  },
+  "berryline": {
+    "address": "3 Arrow St, Cambridge, MA 02138",
+    "lat": 42.3711977,
+    "lng": -71.1146057,
+    "url": "https://berryline.com/"
+  },
+  "black-ruby": {
+    "address": "1790 Massachusetts Ave, Cambridge, MA 02140",
+    "lat": 42.3859515,
+    "lng": -71.1196139,
+    "url": "https://www.blackrubycambridge.com/"
+  },
+  "black-sheep-bagel": {
+    "address": "56 John F. Kennedy Street, Cambridge, MA 02138",
+    "lat": 42.3718251,
+    "lng": -71.120591,
+    "url": "https://www.blacksheepbagelcafe.com"
+  },
+  "boiling-crab": {
+    "address": "96 Winthrop St, Cambridge, MA 02138",
+    "lat": 42.3722818,
+    "lng": -71.1211741,
+    "url": "https://theboilingcrab.com/"
+  },
+  "bom-dough": {
+    "address": "1 Canal Park, Cambridge, MA 02214",
+    "lat": 42.3695947,
+    "lng": -71.0770268
+  },
+  "boston-common": {
+    "address": "Boston, MA",
+    "lat": 42.35504,
+    "lng": -71.066071,
+    "url": "http://www.cityofboston.gov/freedomtrail/bostoncommon.asp"
+  },
+  "boston-public-garden": {
+    "address": "4, Boston, MA 02116",
+    "lat": 42.3540901,
+    "lng": -71.0700402,
+    "url": "https://friendsofthepublicgarden.org/our-parks/the-garden/"
+  },
+  "boston-public-library": {
+    "address": "700 Boylston Street, Boston, MA 02116",
+    "lat": 42.3493298,
+    "lng": -71.0786547,
+    "url": "https://bpl.org/"
+  },
+  "boston-university": {
+    "address": "775 Commonwealth Ave, Boston, MA 02215",
+    "lat": 42.3509672,
+    "lng": -71.1089756,
+    "url": "https://www.bu.edu/"
+  },
+  "boston-whale-watching": {
+    "address": "Long Wharf, Boston, MA 02110",
+    "lat": 42.3599045,
+    "lng": -71.0501009,
+    "url": "https://www.cityexperiences.com/boston/city-cruises/whale-watch/"
+  },
+  "bow-market": {
+    "address": "335;337;341 Somerville Avenue, Somerville, MA 02143",
+    "lat": 42.3809981,
+    "lng": -71.0980175,
+    "url": "https://www.bowmarketsomerville.com/"
+  },
+  "bowling-at-lucky-strike": {
+    "address": "325 Revolution Dr, Somerville, MA 02145",
+    "lat": 42.3902282,
+    "lng": -71.081217,
+    "url": "https://www.luckystrikeent.com/location/lucky-strike-somerville"
+  },
+  "brattle-book-shop": {
+    "address": "9 West St, Boston, MA 02111",
+    "lat": 42.3546859,
+    "lng": -71.0620272,
+    "url": "https://www.brattlebookshop.com/"
+  },
+  "brookline-farmers-market": {
+    "address": "Centre St West Parking Lot, Brookline, MA 02446",
+    "lat": 42.342096,
+    "lng": -71.1239607,
+    "url": "https://www.brooklinefarmersmarket.com/"
+  },
+  "brookline-lunch": {
+    "address": "9 Brookline St, Cambridge, MA 02139",
+    "lat": 42.3638017,
+    "lng": -71.101702,
+    "url": "https://www.google.com/maps/search/?api=1&query=Brookline+Lunch%2C+9+Brookline+St%2C+Cambridge%2C+MA"
+  },
+  "bunker-hill-monument": {
+    "address": "Monument Square, Boston, MA 02129",
+    "lat": 42.3763522,
+    "lng": -71.0607673,
+    "url": "https://www.nps.gov/bost/learn/historyculture/bhm.htm"
+  },
+  "burg-and-shaw": {
+    "address": "211 Tremont St, Boston, MA 02116",
+    "lat": 42.3517446,
+    "lng": -71.0648552,
+    "url": "https://burgshaw.com/"
+  },
+  "bychae": {
+    "address": "222 Newbury St, Boston, MA 02116",
+    "lat": 42.3497578,
+    "lng": -71.0810801,
+    "url": "https://bychae.com/"
+  },
+  "caffe-bene": {
+    "address": "333 Massachusetts Avenue, Boston, MA 02115",
+    "lat": 42.3423715,
+    "lng": -71.0848027,
+    "url": "https://caffebenema.com/"
+  },
+  "caffe-nero": {
+    "address": "10 Summer St, Boston, MA 02110",
+    "lat": 42.355538,
+    "lng": -71.060095,
+    "url": "https://caffenero.com/"
+  },
+  "cambridge-common": {
+    "address": "Waterhouse St & Massachusetts Ave, Cambridge, MA 02138",
+    "lat": 42.3766751,
+    "lng": -71.1209997
+  },
+  "cantina-italiana": {
+    "address": "346 Hanover Street, Boston, MA 02113",
+    "lat": 42.3649864,
+    "lng": -71.0534128,
+    "url": "https://www.cantinaitaliana.com/"
+  },
+  "carmelina-s": {
+    "address": "307 Hanover St, Boston, MA 02113",
+    "lat": 42.3638729,
+    "lng": -71.0541727,
+    "url": "https://www.carmelinasboston.com/"
+  },
+  "castle-island": {
+    "address": "Boston, MA",
+    "lat": 42.3372832,
+    "lng": -71.0112739
+  },
+  "central-park": {
+    "address": "Central Park West & W 59th St, New York, NY 10019",
+    "lat": 40.7669995,
+    "lng": -73.9807192,
+    "url": "https://www.centralparknyc.org/"
+  },
+  "charles-river-esplanade": {
+    "address": "Boston, MA 02214",
+    "lat": 42.3587242,
+    "lng": -71.0737127,
+    "url": "https://esplanade.org/"
+  },
+  "charles-street": {
+    "address": "Charles Street, Boston, MA 02212",
+    "lat": 42.3003635,
+    "lng": -71.0625915
+  },
+  "cheongsu": {
+    "address": "144 Harvard Ave, Allston, MA 02134",
+    "lat": 42.3519034,
+    "lng": -71.1315903,
+    "url": "https://www.cheongsuboston.com/"
+  },
+  "chicha-san-chen": {
+    "address": "400 Newbury St, Boston, MA 02215",
+    "lat": 42.3477243,
+    "lng": -71.0886043,
+    "url": "https://www.chichasanchen.com/store/USA"
+  },
+  "christian-science-plaza": {
+    "address": "Christian Science Plaza, Boston, MA 02199",
+    "lat": 42.3444574,
+    "lng": -71.0833719
+  },
+  "commonwealth-books": {
+    "address": "9 Spring Lane, Boston, MA 02109",
+    "lat": 42.3573914,
+    "lng": -71.0579303,
+    "url": "https://commonwealthbooks.blackwidowpress.com/"
+  },
+  "dali": {
+    "address": "415 Washington Street, Somerville, MA 02143",
+    "lat": 42.3783568,
+    "lng": -71.1067196,
+    "url": "https://dalirestaurant.com/"
+  },
+  "dalia": {
+    "address": "429 W Broadway, Boston, MA 02127",
+    "lat": 42.3362671,
+    "lng": -71.0474628,
+    "url": "https://www.daliaboston.com/"
+  },
+  "diesel-cafe": {
+    "address": "257 Elm Street, Somerville, MA 02144",
+    "lat": 42.3957125,
+    "lng": -71.1219616,
+    "url": "https://www.diesel-cafe.com/"
+  },
+  "downtown-crossing": {
+    "address": "24 Winter Pl, Boston, MA 02108",
+    "lat": 42.3554546,
+    "lng": -71.0605787
+  },
+  "dumpling-house": {
+    "address": "950 Massachusetts Ave, Cambridge, MA 02139",
+    "lat": 42.3684683,
+    "lng": -71.1101644,
+    "url": "https://www.dumplinghousema.com/"
+  },
+  "eastern-edge": {
+    "address": "290 Main St, Cambridge, MA 02142",
+    "lat": 42.3623493,
+    "lng": -71.0859003,
+    "url": "https://www.easternedgefoodhall.com/"
+  },
+  "elephantine-bakery": {
+    "address": "332 Congress St, Boston, MA 02210",
+    "lat": 42.3511054,
+    "lng": -71.0491268,
+    "url": "https://www.elephantinebakery.com/"
+  },
+  "elizabeth-street-garden": {
+    "address": "209 Elizabeth St, New York, NY 10012",
+    "lat": 40.7223936,
+    "lng": -73.994499,
+    "url": "https://www.elizabethstreetgarden.com/"
+  },
+  "fan-pier-park": {
+    "address": "1 Courthouse Wy, Boston, MA 02210",
+    "lat": 42.3546576,
+    "lng": -71.0471783
+  },
+  "fao-schwarz": {
+    "address": "30 Rockefeller Plaza, New York, NY 10111",
+    "lat": 40.7591232,
+    "lng": -73.979556,
+    "url": "https://faoschwarz.com/pages/store-location-hours"
+  },
+  "felipe-s": {
+    "address": "21 Brattle Street, Cambridge, MA 02138",
+    "lat": 42.3734706,
+    "lng": -71.120511,
+    "url": "https://www.felipesboston.com/"
+  },
+  "flushing-chinatown": {
+    "address": "Main St & Roosevelt Ave, Flushing, NY 11354",
+    "lat": 40.759189,
+    "lng": -73.8300791,
+    "url": "https://www.google.com/maps/search/?api=1&query=Flushing+Chinatown%2C+Main+St+%26+Roosevelt+Ave%2C+Flushing%2C+NY+11354"
+  },
+  "friendly-toast": {
+    "address": "1230 Massachusetts Ave, Cambridge, MA 02138",
+    "lat": 42.3722616,
+    "lng": -71.1158899,
+    "url": "https://www.thefriendlytoast.com/"
+  },
+  "friends-family": {
+    "address": "1073 Massachusetts Ave, Cambridge, MA 02138",
+    "lat": 42.3702889,
+    "lng": -71.1130144,
+    "url": "https://www.google.com/maps/search/?api=1&query=friends+%2B+family+vintage%2C+1073+Massachusetts+Ave%2C+Cambridge%2C+MA"
+  },
+  "giacomo-s-ristorante": {
+    "address": "355 Hanover St, Boston, MA 02113",
+    "lat": 42.364597,
+    "lng": -71.0534901,
+    "url": "https://giacomosboston.com/"
+  },
+  "glass-ripples": {
+    "address": "200 Elm St, North Cambridge, MA 02140",
+    "lat": 42.3931,
+    "lng": -71.1207,
+    "url": "https://glassripples.com/"
+  },
+  "grace-street-coffee": {
+    "address": "17 W 32nd St, New York, NY 10001",
+    "lat": 40.7478601,
+    "lng": -73.986477,
+    "url": "https://www.bygracestreet.com/"
+  },
+  "grand-central": {
+    "address": "89 E 42nd St, New York, NY 10017",
+    "lat": 40.7528064,
+    "lng": -73.9771792,
+    "url": "https://grandcentralterminal.com/"
+  },
+  "growl-growl": {
+    "address": "48 Winter Street, Boston, MA 02108",
+    "lat": 42.3560034,
+    "lng": -71.0618838,
+    "url": "https://www.growlgrowl.com/"
+  },
+  "gufo": {
+    "address": "660 Cambridge Street, Cambridge, MA 02141",
+    "lat": 42.3719029,
+    "lng": -71.0875864,
+    "url": "https://gufocambridge.com/"
+  },
+  "gyu-kaku-japanese-bbq": {
+    "address": "16-18 Eliot St, Cambridge, MA 02138",
+    "lat": 42.3720342,
+    "lng": -71.1214747,
+    "url": "https://www.gyu-kaku.com/cambridge-harvard-square/"
+  },
+  "happy-lamb": {
+    "address": "138 Brighton Ave, Boston, MA 02134",
+    "lat": 42.3528003,
+    "lng": -71.1316912,
+    "url": "https://happylambhotpot.com/"
+  },
+  "harvard-art-museums": {
+    "address": "32 Quincy St, Cambridge, MA 02138",
+    "lat": 42.3742178,
+    "lng": -71.1145269,
+    "url": "https://harvardartmuseums.org/"
+  },
+  "harvard-book-store": {
+    "address": "1256 Massachusetts Avenue, Cambridge, MA 02138",
+    "lat": 42.3725414,
+    "lng": -71.1163631,
+    "url": "https://www.harvard.com/"
+  },
+  "harvard-medical-school": {
+    "address": "25 Shattuck St, Boston, MA 02115",
+    "lat": 42.3369167,
+    "lng": -71.1038922,
+    "url": "https://hms.harvard.edu/"
+  },
+  "harvard-natural-history-museum": {
+    "address": "26 Oxford St, Cambridge, MA 02138",
+    "lat": 42.3782074,
+    "lng": -71.1154484,
+    "url": "https://www.hmnh.harvard.edu/"
+  },
+  "haymarket": {
+    "address": "Blackstone St, Boston MA",
+    "lat": 42.3615067,
+    "lng": -71.0561757,
+    "url": "https://www.haymarketboston.org/"
+  },
+  "high-line": {
+    "address": "Gansevoort St & Washington St, New York, NY 10014",
+    "lat": 40.7392395,
+    "lng": -74.0081111,
+    "url": "https://www.thehighline.org/"
+  },
+  "honeycomb-creamery": {
+    "address": "1702 Massachusetts Ave, Cambridge, MA 02138",
+    "lat": 42.3831413,
+    "lng": -71.1194164,
+    "url": "https://www.honeycombcreamery.com/"
+  },
+  "hunan-cuisine": {
+    "address": "45 Beach Street, Boston, MA 02111",
+    "lat": 42.3513308,
+    "lng": -71.0609509,
+    "url": "https://www.hunancuisineboston.com/"
+  },
+  "institute-of-contemporary-art": {
+    "address": "25 Harbor Shore Drive, Boston, MA 02210",
+    "lat": 42.3528651,
+    "lng": -71.0429628,
+    "url": "https://www.icaboston.org/"
+  },
+  "isabella-stewart-gardner-museum": {
+    "address": "25 Evans Way, Boston, MA 02115",
+    "lat": 42.338245,
+    "lng": -71.0991538,
+    "url": "https://www.gardnermuseum.org/"
+  },
+  "j-p-licks": {
+    "address": "1312 Massachusetts Avenue, Cambridge, MA 02138",
+    "lat": 42.3728601,
+    "lng": -71.1174909,
+    "url": "https://jplicks.com/"
+  },
+  "japonaise-bakery-cafe": {
+    "address": "1020 Beacon Street, Brookline, MA 02446",
+    "lat": 42.346182,
+    "lng": -71.107795,
+    "url": "https://www.japonaisebakery.com/"
+  },
+  "joe-s-pizza": {
+    "address": "3 Brattle St, Cambridge, MA 02138",
+    "lat": 42.3733596,
+    "lng": -71.1208102,
+    "url": "https://joespizzacambridge.com/"
+  },
+  "kazumi-omakase": {
+    "address": "31 W 8th St, New York, NY 10011",
+    "lat": 40.733094,
+    "lng": -73.9978774,
+    "url": "https://kazuminy.com/"
+  },
+  "knight-moves": {
+    "address": "1402 Beacon St, Brookline, MA 02446",
+    "lat": 42.3409609,
+    "lng": -71.1251119,
+    "url": "https://www.knightmovescafe.com/"
+  },
+  "lan-feast": {
+    "address": "250 Harvard Street, Brookline, MA 02446",
+    "lat": 42.3414213,
+    "lng": -71.121229,
+    "url": "https://www.lan-feast.com"
+  },
+  "le-s": {
+    "address": "35 Dunster St, Cambridge, MA 02138",
+    "lat": 42.3721229,
+    "lng": -71.1193022,
+    "url": "https://www.grubhub.com/restaurant/les-vietnamese-cuisine-36-dunster-st-cambridge/269337"
+  },
+  "lego-store": {
+    "address": "636 5th Ave, New York, NY 10020",
+    "lat": 40.759144,
+    "lng": -73.9770723,
+    "url": "https://www.lego.com/en-us/stores/store/5th-avenue"
+  },
+  "lewis-wharf": {
+    "address": "28 Atlantic Ave, Boston, MA 02110",
+    "lat": 42.3632538,
+    "lng": -71.0501268,
+    "url": "https://www.google.com/maps/search/?api=1&query=Lewis%20Wharf%2C%20Commercial%20St%2C%20North%20End%2C%20Boston%2C%20MA"
+  },
+  "long-wharf": {
+    "address": "Long Wharf, Boston, MA 02110",
+    "lat": 42.3603164,
+    "lng": -71.048073
+  },
+  "ma-maison": {
+    "address": "272 Cambridge Street, Boston, MA 02114",
+    "lat": 42.3609889,
+    "lng": -71.0679602,
+    "url": "https://www.mamaisonboston.com/"
+  },
+  "machu-picchu": {
+    "address": "307 Somerville Avenue, Somerville, MA 02143",
+    "lat": 42.3804502,
+    "lng": -71.0973366,
+    "url": "https://machupicchuboston.com/"
+  },
+  "magnolia-bakery": {
+    "address": "401 Bleecker St, New York, NY 10014",
+    "lat": 40.7358879,
+    "lng": -74.005,
+    "url": "https://www.magnoliabakery.com/"
+  },
+  "maharaja": {
+    "address": "57 John F. Kennedy Street, Cambridge, MA 02138",
+    "lat": 42.3721709,
+    "lng": -71.1207789,
+    "url": "https://maharajaboston.com/"
+  },
+  "maruichi": {
+    "address": "299 Harvard Street, Brookline, MA 02446",
+    "lat": 42.3430554,
+    "lng": -71.1224304,
+    "url": "https://www.maruichius.net/"
+  },
+  "maruichi-select": {
+    "address": "299 Harvard St, Brookline, MA 02446",
+    "lat": 42.3430554,
+    "lng": -71.1224304,
+    "url": "https://www.google.com/maps/search/?api=1&query=Maruichi+Select%2C+299+Harvard+St%2C+Brookline%2C+MA"
+  },
+  "mcnally-jackson-books": {
+    "address": "134 Prince St, New York, NY 10012",
+    "lat": 40.7254909,
+    "lng": -74.0005101,
+    "url": "https://www.mcnallyjackson.com/"
+  },
+  "meet-fresh": {
+    "address": "140 Brighton Ave, Allston, MA 02134",
+    "lat": 42.3528174,
+    "lng": -71.1318763,
+    "url": "https://www.meetfresh.us/"
+  },
+  "mem-tea": {
+    "address": "196 Elm St, Cambridge, MA 02140",
+    "lat": 42.3931639,
+    "lng": -71.1206904,
+    "url": "https://memteaimports.com/"
+  },
+  "memorial-church": {
+    "address": "1 Harvard Yard, Cambridge, MA 02138",
+    "lat": 42.3744512,
+    "lng": -71.1170828,
+    "url": "https://memorialchurch.harvard.edu/"
+  },
+  "memory-shop": {
+    "address": "36 John F Kennedy St, Cambridge, MA 02138",
+    "lat": 42.3726837,
+    "lng": -71.1195771,
+    "url": "https://www.google.com/maps/search/?api=1&query=Memory+Shop%2C+36+JFK+St%2C+Cambridge%2C+MA"
+  },
+  "mit-museum": {
+    "address": "314 Main Street, Cambridge, MA 02139",
+    "lat": 42.3619754,
+    "lng": -71.0864154,
+    "url": "https://mitmuseum.mit.edu/"
+  },
+  "modern-pastry-shop": {
+    "address": "259 Hanover Street, Boston, MA 02113",
+    "lat": 42.3632657,
+    "lng": -71.0547881,
+    "url": "https://modernpastry.com/"
+  },
+  "molly-tea": {
+    "address": "122 Brighton Ave, Allston, MA 02134",
+    "lat": 42.3521282,
+    "lng": -71.1310882,
+    "url": "https://www.google.com/maps/search/?api=1&query=Molly+Tea%2C+122+Brighton+Ave%2C+Allston%2C+MA"
+  },
+  "monica-s-mercato": {
+    "address": "130 Salem St, Boston, MA 02113",
+    "lat": 42.3650964,
+    "lng": -71.0555907,
+    "url": "https://www.google.com/maps/search/?api=1&query=Monica%27s%20Mercato%2C%20130%20Salem%20St%2C%20Boston%2C%20MA%2002113"
+  },
+  "mount-auburn-cemetery": {
+    "address": "580 Mount Auburn St, Cambridge, MA 02138",
+    "lat": 42.375391,
+    "lng": -71.145493,
+    "url": "https://mountauburn.org/"
+  },
+  "museum-of-fine-arts": {
+    "address": "465 Huntington Avenue, Boston, MA 02115",
+    "lat": 42.3394573,
+    "lng": -71.093897,
+    "url": "https://www.mfa.org/"
+  },
+  "nan-xiang-express": {
+    "address": "52 Beach Street, Boston, MA 02111",
+    "lat": 42.3514881,
+    "lng": -71.0606747,
+    "url": "https://nanxiangexpress.com/"
+  },
+  "new-england-aquarium": {
+    "address": "1 Boston HarborWalk, Boston, MA 02110",
+    "lat": 42.3592003,
+    "lng": -71.0491841,
+    "url": "https://www.neaq.org/"
+  },
+  "new-york-university-area": {
+    "address": "Washington Square, New York, NY 10012",
+    "lat": 40.731643,
+    "lng": -74.0009941,
+    "url": "https://www.nycgovparks.org/parks/washington-square-park"
+  },
+  "newbury-street": {
+    "address": "Boston, MA 02116",
+    "lat": 42.3505265,
+    "lng": -71.0783948,
+    "url": "https://www.newburystboston.com/"
+  },
+  "nine-tastes": {
+    "address": "50 John F. Kennedy St, Cambridge, MA",
+    "lat": 42.3723583,
+    "lng": -71.1201008,
+    "url": "https://www.9taste.com/"
+  },
+  "nintendo-store": {
+    "address": "10 Rockefeller Plaza, New York, NY 10020",
+    "lat": 40.757976,
+    "lng": -73.9794142,
+    "url": "https://www.nintendo.com/us/new-york/"
+  },
+  "north-end-parks": {
+    "address": "John F. Fitzgerald Expressway, Boston, MA 02113",
+    "lat": 42.3622805,
+    "lng": -71.0556796
+  },
+  "north-point-park": {
+    "address": "Cambridge, MA 02141",
+    "lat": 42.3689304,
+    "lng": -71.0692181,
+    "url": "https://www.mass.gov/locations/richard-mckinnon-park"
+  },
+  "novo-marketplace": {
+    "address": "122 Brighton Ave, Allston, MA 02134",
+    "lat": 42.3521282,
+    "lng": -71.1310882,
+    "url": "https://novomarketplace.com/"
+  },
+  "ogawa-coffee": {
+    "address": "10 Milk St, Boston, MA 02108",
+    "lat": 42.3568422,
+    "lng": -71.0580786,
+    "url": "https://www.ogawacoffeeusa.com/"
+  },
+  "original-mike-s-pastry": {
+    "address": "300 Hanover St, Boston, MA 02113",
+    "lat": 42.3642641,
+    "lng": -71.0544954,
+    "url": "https://www.mikespastry.com/locations/"
+  },
+  "paddle-boston": {
+    "address": "1071 Soldiers Fld Rd, Boston, MA 02134",
+    "lat": 42.3666808,
+    "lng": -71.1336552,
+    "url": "https://paddleboston.com/rentals/our-locations/boston-allston-brighton/"
+  },
+  "pammy-s": {
+    "address": "928 Massachusetts Avenue, Cambridge, MA 02139",
+    "lat": 42.3684329,
+    "lng": -71.1091866,
+    "url": "https://www.pammyscambridge.com/"
+  },
+  "panza": {
+    "address": "326 Hanover St, Boston, MA 02113",
+    "lat": 42.364664,
+    "lng": -71.0538433,
+    "url": "https://panzarestaurant.com/"
+  },
+  "phin-coffee-house": {
+    "address": "High Street, Boston, MA 02205",
+    "lat": 42.3535474,
+    "lng": -71.0566398,
+    "url": "https://www.phincoffeehouse.com/"
+  },
+  "pinocchio-s-pizza": {
+    "address": "74 Winthrop St, Cambridge, MA 02138",
+    "lat": 42.3720032,
+    "lng": -71.1202684,
+    "url": "https://pinocchiospizza.net/"
+  },
+  "prb-boulangerie": {
+    "address": "295 Third Street, Cambridge, MA 02142",
+    "lat": 42.3643922,
+    "lng": -71.0833182,
+    "url": "https://www.prbboulangerie.com/"
+  },
+  "pressed-cafe": {
+    "address": "105 Huntington Avenue, Boston, MA 02199",
+    "lat": 42.3461694,
+    "lng": -71.0811833,
+    "url": "https://www.pressedcafe.com/"
+  },
+  "prudential-center": {
+    "address": "800 Boylston Street, Boston, MA 02199",
+    "lat": 42.3470908,
+    "lng": -71.081655,
+    "url": "https://www.prudentialcenter.com/"
+  },
+  "quincy-market": {
+    "address": "South Market Street, Boston, MA 02109",
+    "lat": 42.3602076,
+    "lng": -71.0549128,
+    "url": "https://www.quincy-market.com/"
+  },
+  "retrospect": {
+    "address": "940 Massachusetts Ave, Cambridge, MA 02139",
+    "lat": 42.3685237,
+    "lng": -71.1095779,
+    "url": "https://www.instagram.com/retrospect.harvardsq/"
+  },
+  "revere-beach": {
+    "address": "Revere, MA",
+    "lat": 42.4187939,
+    "lng": -70.9864183
+  },
+  "rodney-s-bookstore": {
+    "address": "23 Church St, Cambridge, MA 02138",
+    "lat": 42.3744792,
+    "lng": -71.1198457,
+    "url": "https://rodneysbookstore.net/"
+  },
+  "salumeria-italiana": {
+    "address": "151 Richmond St, Boston, MA 02109",
+    "lat": 42.3635168,
+    "lng": -71.0544107,
+    "url": "https://www.salumeriaitaliana.com/"
+  },
+  "sanbada": {
+    "address": "165 Brighton Ave, Allston, MA 02134",
+    "lat": 42.3529573,
+    "lng": -71.1328467,
+    "url": "https://www.google.com/maps/search/?api=1&query=Sanbada%2C+165+Brighton+Ave%2C+Allston%2C+MA"
+  },
+  "shake-the-tree": {
+    "address": "67 Salem St, Boston, MA 02113",
+    "lat": 42.363303,
+    "lng": -71.0558692,
+    "url": "https://shakethetreeboston.com/"
+  },
+  "shu-da-xia": {
+    "address": "580 Commonwealth Ave, Boston, MA 02215",
+    "lat": 42.348804,
+    "lng": -71.0995168,
+    "url": "https://www.google.com/maps/search/?api=1&query=Shu+Da+Xia+Hotpot%2C+580+Commonwealth+Ave%2C+Boston%2C+MA"
+  },
+  "souraji": {
+    "address": "23 Avenue B, New York, NY 10009",
+    "lat": 40.7221761,
+    "lng": -73.9831865,
+    "url": "https://www.google.com/maps/search/?api=1&query=SourAji+23+Avenue+B+New+York+NY+10009"
+  },
+  "source": {
+    "address": "Church Street, Cambridge, MA 02318",
+    "lat": 42.374526,
+    "lng": -71.1200301,
+    "url": "https://sourcerestaurants.com/"
+  },
+  "sowa-vintage-market": {
+    "address": "450 Harrison Ave, Boston, MA 02118",
+    "lat": 42.3426628,
+    "lng": -71.064556,
+    "url": "https://www.sowaboston.com/sowa-vintage-market"
+  },
+  "spring-shabu-shabu": {
+    "address": "304 Western Ave, Brighton, MA 02135",
+    "lat": 42.3627464,
+    "lng": -71.1359,
+    "url": "https://www.springshabu.com/"
+  },
+  "stussy": {
+    "address": "50 Prince St, New York, NY 10012",
+    "lat": 40.7233244,
+    "lng": -73.9958352,
+    "url": "https://www.stussy.com/blogs/chapters/stussy-new-york"
+  },
+  "sugar-spice": {
+    "address": "1933 Massachusetts Avenue, Cambridge, MA 02140",
+    "lat": 42.3896475,
+    "lng": -71.1199932,
+    "url": "https://sugarspices.com/"
+  },
+  "sumiao-hunan-kitchen": {
+    "address": "270 Third St, Cambridge, MA 02142",
+    "lat": 42.3658726,
+    "lng": -71.0821143,
+    "url": "https://www.sumiaohunan.com/"
+  },
+  "sushi-yolo": {
+    "address": "348 W 57th St, New York, NY 10019",
+    "lat": 40.767552,
+    "lng": -73.9852506,
+    "url": "https://sushiyolonyc.com/"
+  },
+  "sweet-cheeks-q": {
+    "address": "1381 Boylston Street, Boston, MA 02215",
+    "lat": 42.343909,
+    "lng": -71.1011137,
+    "url": "https://www.sweetcheeksq.com/"
+  },
+  "sylvester-baxter-park": {
+    "address": "Great River Rd & Assembly Row, Somerville, MA 02145",
+    "lat": 42.3971103,
+    "lng": -71.0822986,
+    "url": "https://www.google.com/maps/search/?api=1&query=Sylvester+Baxter+Riverfront+Park%2C+Somerville%2C+MA"
+  },
+  "tao-s": {
+    "address": "35 Harrison Avenue, Boston, MA 02111",
+    "lat": 42.3515801,
+    "lng": -71.0613316,
+    "url": "https://taosbeauty.com/"
+  },
+  "tasty-burger": {
+    "address": "Mount Auburn Street, Cambridge, MA 02163",
+    "lat": 42.3725971,
+    "lng": -71.1199019,
+    "url": "https://www.tastyburger.com/location/harvard-square/"
+  },
+  "tatte": {
+    "address": "1288 Massachusetts Ave, Cambridge, MA 02138",
+    "lat": 42.3726749,
+    "lng": -71.116863,
+    "url": "https://tattebakery.com/"
+  },
+  "ten-one-teahouse": {
+    "address": "54 John F. Kennedy St, Cambridge, MA 02138",
+    "lat": 42.3719112,
+    "lng": -71.1204531,
+    "url": "https://www.tenoneteahouse.com/"
+  },
+  "teso-life": {
+    "address": "459 Washington Street, Boston, MA 02111",
+    "lat": 42.35523,
+    "lng": -71.0609758
+  },
+  "the-abbey": {
+    "address": "1755 Massachusetts Ave, Cambridge, MA 02140",
+    "lat": 42.3851895,
+    "lng": -71.1190859,
+    "url": "https://abbeyonlinestore.com/"
+  },
+  "the-lawn-on-d": {
+    "address": "Boston, MA",
+    "lat": 42.3445607,
+    "lng": -71.0449452,
+    "url": "https://www.signatureboston.com/lawn-on-d"
+  },
+  "the-mad-monkfish": {
+    "address": "524 Massachusetts Ave, Cambridge, MA 02139",
+    "lat": 42.3641827,
+    "lng": -71.1020338,
+    "url": "https://www.exploretock.com/themadmonkfish/"
+  },
+  "the-paul-revere-house": {
+    "address": "19 North Square, Boston, MA 02113",
+    "lat": 42.3637378,
+    "lng": -71.0536827,
+    "url": "https://www.paulreverehouse.org/"
+  },
+  "the-tall-ship": {
+    "address": "1 East Pier Dr, East Boston, MA 02128",
+    "lat": 42.3649029,
+    "lng": -71.0415401,
+    "url": "https://www.tallshipboston.com/"
+  },
+  "the-vessel": {
+    "address": "20 Hudson Yards, New York, NY 10001",
+    "lat": 40.7559064,
+    "lng": -74.0005322,
+    "url": "https://www.hudsonyardsnewyork.com/attractions/vessel/"
+  },
+  "tora": {
+    "address": "99 Harrison Avenue, Boston, MA 02111",
+    "lat": 42.3508164,
+    "lng": -71.0615987,
+    "url": "https://toraboston.com"
+  },
+  "trattoria-il-panino": {
+    "address": "280 Hanover St, Boston, MA 02113",
+    "lat": 42.3638724,
+    "lng": -71.0545477,
+    "url": "https://trattoriailpanino.com/"
+  },
+  "uka-omakase": {
+    "address": "238 E 60th St, New York, NY 10022",
+    "lat": 40.7613896,
+    "lng": -73.9647555,
+    "url": "https://ukaomakase.com/"
+  },
+  "union-square": {
+    "address": "E 14th St & Broadway, New York, NY 10003",
+    "lat": 40.7346297,
+    "lng": -73.9909083,
+    "url": "https://www.unionsquarenyc.org/"
+  },
+  "uss-constitution-museum": {
+    "address": "22 First Avenue, Boston, MA 02129",
+    "lat": 42.3738878,
+    "lng": -71.0555158,
+    "url": "https://www.nps.gov/bost/learn/historyculture/cny.htm"
+  },
+  "viale": {
+    "address": "502 Massachusetts Ave, Cambridge, MA 02139",
+    "lat": 42.3639678,
+    "lng": -71.1018523,
+    "url": "https://www.vialecambridge.com/"
+  },
+  "vivant-vintage": {
+    "address": "318 Lincoln St, Allston, MA 02134",
+    "lat": 42.3571197,
+    "lng": -71.1326949,
+    "url": "https://www.vivantvintage.com/"
+  },
+  "waku-waku": {
+    "address": "2 Tyler St, Boston, MA 02111",
+    "lat": 42.3512289,
+    "lng": -71.0604295,
+    "url": "https://www.wakuwakuramen.com/"
+  },
+  "waypoint": {
+    "address": "1030 Massachusetts Avenue, Cambridge, MA 02138",
+    "lat": 42.3695287,
+    "lng": -71.1121903,
+    "url": "https://www.waypointharvard.com/"
+  },
+  "world-trade-center": {
+    "address": "285 Fulton St, New York, NY 10007",
+    "lat": 40.7129992,
+    "lng": -74.0131894,
+    "url": "https://www.wtc.com/"
+  },
+  "yoma-burmese": {
+    "address": "5 N Beacon St, Allston, MA 02134",
+    "lat": 42.3537493,
+    "lng": -71.1375944,
+    "url": "https://www.google.com/maps/search/?api=1&query=Yoma+Burmese%2C+5+N+Beacon+St%2C+Allston%2C+MA"
+  },
+  "yume-ga-arukara": {
+    "address": "1815 Massachusetts Ave, Cambridge, MA 02140",
+    "lat": 42.387339,
+    "lng": -71.1184589,
+    "url": "https://www.yumegaarukara.com/"
+  },
+  "yume-wo-katare": {
+    "address": "1923 Massachusetts Avenue, Cambridge, MA 02140",
+    "lat": 42.3893688,
+    "lng": -71.1197175,
+    "url": "https://www.yumewokatare.org/"
+  }
+}

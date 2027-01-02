@@ -47,7 +47,7 @@ async function fetchTransit(leg: Leg): Promise<Transit> {
 
 /**
  * Routes for every leg, read from src/data/routes.json. Legs missing there are fetched and written back,
- * like places.yaml geocoding, so a build with a full cache calls nothing. A routing outage only logs a
+ * like place lookups in src/data/places.json, so a build with a full cache calls nothing. A routing outage only logs a
  * warning: legs without routes render without minutes, and the next build tries again.
  */
 export async function loadRoutes(legs: Leg[]): Promise<RouteCache> {

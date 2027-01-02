@@ -13,7 +13,7 @@ const neighborhoods = defineCollection({
 });
 
 const places = defineCollection({
-  loader: placesLoader('./src/content/places.yaml'),
+  loader: placesLoader('src/content/places'),
   schema: z.object({
     name: z.string(),
     category: z.enum(['restaurant', 'cafeDessert', 'store', 'attraction']),
@@ -21,16 +21,15 @@ const places = defineCollection({
     address: z.string().optional(),
     lat: z.number().optional(),
     lng: z.number().optional(),
-    // Manual override for the neighborhood slug. Only needed when there's no
-    // address/coordinates to auto-detect a neighborhood from.
+    // Chosen by hand with a Neighborhood line, instead of from the coordinates.
     neighborhood: z.string().optional(),
     // `nyc` places are kept off the main guide and map: only trips use them.
     region: z.enum(['boston', 'nyc']).default('boston'),
-    photos: z.array(z.string()).max(2).default([]),
+    photos: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
     url: z.string().url().optional(),
+    // A bucket-list place's description says why it is on the list.
     bucketList: z.boolean().default(false),
-    reason: z.string().optional(),
   }),
 });
 

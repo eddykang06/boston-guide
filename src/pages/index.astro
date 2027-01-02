@@ -28,7 +28,7 @@ const groups = areas
       .sort((a, b) => a.name.localeCompare(b.name))
       .map((p) => ({
         ...p,
-        blurb: (p.bucketList ? p.reason : p.description) ?? '',
+        blurb: p.description,
         photos: p.photos.map((f) => photoByName.get(f)).filter((m): m is ImageMetadata => !!m),
       })),
   }))

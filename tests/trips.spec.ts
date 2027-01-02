@@ -1,16 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { parse } from 'yaml';
-import { slugify } from '../src/lib/slug';
+import { readPlaces } from '../src/lib/placeFiles';
 
 // Intent: clicking a day draws its stops in visiting order, and each leg links Google Maps with the right
 // origin and destination (the trip pages ask).
 const trip = parse(readFileSync('src/content/trips/spring-break-2027.md', 'utf8').split('---')[1]);
-const places = new Map<string, { name: string; lat: number; lng: number }>(
-  parse(readFileSync('src/content/places.yaml', 'utf8')).map((p: { name: string; lat: number; lng: number }) => [slugify(p.name), p]),
-);
+const lookups: Record<string, { lat: number; lng: number }> = JSON.parse(readFileSync('src/data/places.json', 'utf8'));
+const places = new Map(readPlaces('src/content/places').map((p) => [p.id, { name: p.name, ...lookups[p.id] }]));
 const dayOf = (date: string) => trip.days.find((d: { date: string }) => d.date === date);
-const stopsOf = (date: string) => dayOf(date).stops.map((s: { place: string }) => places.get(s.place)!);
+const stopsOf = (date: string): { name: string; lat: number; lng: number }[] =>
+  dayOf(date).stops.map((s: { place: string }) => places.get(s.place)!);
 
 test('clicking a day draws its stops in order and joins them', async ({ page }) => {
   await page.goto('trips/spring-break-2027/');
