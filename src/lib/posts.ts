@@ -21,14 +21,14 @@ export interface Stop {
 }
 
 /** A post's places as numbered map stops. A string is a guide place's slug (its `#link` on the guide). */
-export function resolveStops(postId: string, places: PostPlace[], guide: GuidePlace[]): Stop[] {
+export function resolveStops(postId: string, places: PostPlace[], guide: GuidePlace[], kind = 'Post'): Stop[] {
   const bySlug = new Map(guide.map((p) => [p.id, p]));
   return places.map((ref, i) => {
     if (typeof ref !== 'string') return { n: i + 1, slug: slugify(ref.name), name: ref.name, lat: ref.lat, lng: ref.lng };
     const place = bySlug.get(ref);
     if (!place || place.lat == null || place.lng == null) {
       throw new Error(
-        `Post "${postId}" lists "${ref}", which is not a place on the guide. Use the place's #link from the guide, or give a name, lat and lng.`,
+        `${kind} "${postId}" lists "${ref}", which is not a place on the guide. Use the place's #link from the guide, or give a name, lat and lng.`,
       );
     }
     return { n: i + 1, slug: place.id, name: place.name, lat: place.lat, lng: place.lng, category: place.category };

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { formatDate } from '../../lib/posts';
+import { SITE_NAME } from '../../lib/site';
+import '../../styles/writing.css';
+
+const base = import.meta.env.BASE_URL;
+const trips = (await getCollection('trips')).sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
+---
+
+<Layout title={`Trips · ${SITE_NAME}`} noindex>
+  <main class="writing">
+    <SiteNav current="trips" />
+    <h1>Trips</h1>
+    <ul class="post-list">
+      {
+        trips.map((t) => (
+          <li>
+            <a href={`${base}trips/${t.id}/`}>
+              <p class="post-meta">{formatDate(t.data.start)} to {formatDate(t.data.end)}</p>
+              <h2>{t.data.title}</h2>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Layout>

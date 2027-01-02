@@ -4,9 +4,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = 'A personal guide to restaurants, cafes, stores and attractions around Boston and Cambridge.' } = Astro.props;
+const {
+  title,
+  description = 'A personal guide to restaurants, cafes, stores and attractions around Boston and Cambridge.',
+  noindex = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -17,6 +22,7 @@ const { title, description = 'A personal guide to restaurants, cafes, stores and
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>

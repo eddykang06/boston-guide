@@ -3,20 +3,23 @@ import { getCollection } from 'astro:content';
 import { visiblePosts } from '../lib/posts';
 
 interface Props {
-  current: 'guide' | 'writing';
+  current: 'guide' | 'writing' | 'trips';
 }
 
 const { current } = Astro.props;
 const base = import.meta.env.BASE_URL;
-// The guide links to Writing only once a post is published, so the live site never shows an empty section.
-const show = current === 'writing' || visiblePosts(await getCollection('posts'), import.meta.env.DEV).length > 0;
+// A section is linked only once it has something published, so the live site never shows an empty one.
+const hasWriting = current === 'writing' || visiblePosts(await getCollection('posts'), import.meta.env.DEV).length > 0;
+const hasTrips = current === 'trips' || (await getCollection('trips')).length > 0;
+const show = hasWriting || hasTrips;
 ---
 
 {
   show && (
     <nav class="sitenav" aria-label="Site">
       <a href={base} aria-current={current === 'guide' ? 'page' : undefined}>Guide</a>
-      <a href={`${base}writing/`} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>
+      {hasWriting && <a href={`${base}writing/`} aria-current={current === 'writing' ? 'page' : undefined}>Writing</a>}
+      {hasTrips && <a href={`${base}trips/`} aria-current={current === 'trips' ? 'page' : undefined}>Trips</a>}
     </nav>
   )
 }

@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import SiteNav from '../../components/SiteNav.astro';
+import { categoryLabel } from '../../lib/placeCategories';
+import { formatDate } from '../../lib/posts';
+import { loadTrips } from '../../lib/tripPages';
+import { SITE_NAME } from '../../lib/site';
+import '../../styles/writing.css';
+import '../../styles/trips.css';
+
+export async function getStaticPaths() {
+  return (await loadTrips()).map(({ trip, days }) => ({ params: { slug: trip.id }, props: { trip, days } }));
+}
+
+const { trip, days } = Astro.props;
+const { Content } = await render(trip);
+const base = import.meta.env.BASE_URL;
+const { title, start, end } = trip.data;
+
+const longDay = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const chip = (date: string) => {
+  const d = new Date(`${date}T00:00:00Z`);
+  return `${d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })} ${d.getUTCDate()}`;
+};
+
+// What the map script draws: every day's pins and the path of each leg.
+const mapDays = days.map((day) => ({
+  date: day.date,
+  stops: day.stops.map((s) => ({
+    n: s.n,
+    name: s.name,
+    lat: s.lat,
+    lng: s.lng,
+    note: s.note ?? '',
+    href: s.inGuide ? `${base}#${s.slug}` : '',
+  })),
+  legs: day.legs.map((l) => ({ mode: l.mode, path: l.path ?? null })),
+}));
+---
+
+<Layout title={`${title} · ${SITE_NAME}`} description={`${title}, day by day.`} noindex>
+  <div class="post-page trip-page">
+    <header class="post-head">
+      <SiteNav current="trips" />
+      <p class="post-meta">{formatDate(start)} to {formatDate(end)}</p>
+      <h1>{title}</h1>
+      <div class="prose lede"><Content /></div>
+      <div class="day-chips" role="group" aria-label="Days">
+        {days.map((day) => <button type="button" class="chip" data-day={day.date} data-empty={day.stops.length === 0 || undefined}>{chip(day.date)}</button>)}
+      </div>
+    </header>
+
+    <div class="post-mapcol">
+      <div id="map" aria-label="Map of the selected day"></div>
+    </div>
+
+    <article class="post-body">
+      {
+        days.map((day) => (
+          <section class="day" data-day={day.date}>
+            <h2>
+              {longDay(day.date)}
+              {day.total != null && <span class="day-total">{day.total} min of travel</span>}
+            </h2>
+            {day.stops.length === 0 ? (
+              <p class="empty">Nothing planned yet.</p>
+            ) : (
+              <ol class="trip-stops">
+                {day.stops.map((s, i) => (
+                  <>
+                    <li class="trip-stop">
+                      <button type="button" class="stop-row" data-n={s.n}>
+                        <span class="pin">{s.n}</span>
+                        <span class="stop-name">{s.name}</span>
+                        <span class="stop-note">{[s.part, s.category && categoryLabel(s.category)].filter(Boolean).join(' · ')}</span>
+                      </button>
+                      {s.note && <p class="trip-note">{s.note}</p>}
+                    </li>
+                    {day.legs[i] && (
+                      <li class="leg" data-mode={day.legs[i].mode}>
+                        <span class="leg-time">{day.legs[i].label}</span>
+                        <a href={day.legs[i].href} target="_blank" rel="noopener">Directions</a>
+                      </li>
+                    )}
+                  </>
+                ))}
+              </ol>
+            )}
+          </section>
+        ))
+      }
+      <p class="credits">
+        Walking paths and times from <a href="https://routing.openstreetmap.de/">routing.openstreetmap.de</a>, with map data
+        &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Transit times from
+        <a href="https://transitous.org/">Transitous</a> (<a href="https://transitous.org/sources">data sources</a>).
+      </p>
+    </article>
+  </div>
+
+  <script type="application/json" id="trip-data" is:inline set:html={JSON.stringify(mapDays)} />
+  <script>
+    import '../../scripts/tripMap';
+  </script>
+</Layout>
