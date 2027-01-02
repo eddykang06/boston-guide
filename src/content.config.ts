@@ -46,4 +46,22 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { neighborhoods, places, posts };
+const trips = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/trips' }),
+  schema: z.object({
+    title: z.string(),
+    start: z.coerce.date(),
+    end: z.coerce.date(),
+    // A day's stops are guide place slugs in visiting order. A day may be empty.
+    days: z.array(
+      z.object({
+        date: z.coerce.date(),
+        stops: z
+          .array(z.object({ place: z.string(), part: z.enum(['Morning', 'Afternoon', 'Evening']).optional(), note: z.string().optional() }))
+          .default([]),
+      }),
+    ),
+  }),
+});
+
+export const collections = { neighborhoods, places, posts, trips };
