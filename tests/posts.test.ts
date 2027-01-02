@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { resolveStops, visiblePosts } from '../src/lib/posts';
 
 // Intent: a post is one Markdown file whose listed places are drawn on the map (the writing section ask).
-// Guide places as places.yaml records them. Their ids are the guide's #links.
+// Guide places as the places files and src/data/places.json record them. Their ids are the guide's #links.
 const guide = [
   { id: 'harvard-book-store', name: 'Harvard Book Store', lat: 42.3725414, lng: -71.1163631, category: 'store' as const },
   { id: 'berryline', name: 'BerryLine', lat: 42.3711977, lng: -71.1146057, category: 'cafeDessert' as const },

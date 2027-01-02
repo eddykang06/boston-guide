@@ -2,71 +2,16 @@ import { existsSync, promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { parseDocument } from 'yaml';
 import type { AstroIntegrationLogger } from 'astro';
 import type { Loader } from 'astro/loaders';
 import { findNeighborhoodSlug } from './geo';
-import { slugify } from './slug';
+import { readPlaces, type PlaceEntry } from './placeFiles';
 
 const GEOCODE_USER_AGENT = 'boston-guide-geocoder/1.0 (personal project; https://github.com/eddykang06/boston-guide)';
 // Soft geographic bias for name lookups, covering the neighborhoods this site
 // maps (see src/data/neighborhoods-geo.json) plus a small buffer.
 const AREA_VIEWBOX = '-71.20,42.43,-70.98,42.30';
-const STATE_ABBREVIATIONS: Record<string, string> = { Massachusetts: 'MA' };
-
-const PHOTO_FILENAME_STOPWORDS = new Set(['the', 'a', 'an']);
-
-/** `name` split into lowercase, punctuation-stripped words, dropping a
- * leading filler word ("the"/"a"/"an") so that word isn't what disambiguates
- * the photo filename — unless it's literally the only word. */
-function significantWords(name: string): string[] {
-  const words = name
-    .toLowerCase()
-    .split(/\s+/)
-    .map((w) => w.replace(/[^a-z0-9]/g, ''))
-    .filter(Boolean);
-  while (words.length > 1 && PHOTO_FILENAME_STOPWORDS.has(words[0])) words.shift();
-  return words.length > 0 ? words : ['place'];
-}
-
-/** Extracts the `foo-bar` out of `foo-bar-1.jpg`, if it matches that shape. */
-function photoPrefixFromPath(photoPath: string): string | null {
-  const match = /^(.+)-\d+\.[a-z0-9]+$/i.exec(photoPath);
-  return match ? match[1] : null;
-}
-
-/**
- * `doc.getIn([i, 'photos'])` returns yaml's own `YAMLSeq` AST node, not a
- * plain array — `Array.isArray()` on it is always false. This pulls the
- * actual values out of either a `YAMLSeq` (via its `.items`, unwrapping each
- * Scalar's `.value`) or an already-plain array, so callers don't have to care
- * which one they got.
- */
-function seqValues(node: unknown): unknown[] {
-  if (Array.isArray(node)) return node;
-  const items = (node as { items?: unknown[] } | null)?.items;
-  if (!Array.isArray(items)) return [];
-  return items.map((item) => (item != null && typeof item === 'object' && 'value' in item ? (item as { value: unknown }).value : item));
-}
-
-/**
- * Picks a filename prefix for a new place's photos: just the first
- * significant word of its name, e.g. "Spring Shabu Shabu" -> "spring". Only
- * pulls in more words (or, failing that, a numeric suffix) if that would
- * collide with a prefix some other place is already using — two unrelated
- * places should never end up pointing at the same photo files.
- */
-function pickUniquePhotoSlug(name: string, usedPrefixes: Set<string>): string {
-  const words = significantWords(name);
-  for (let take = 1; take <= words.length; take++) {
-    const candidate = words.slice(0, take).join('-');
-    if (!usedPrefixes.has(candidate)) return candidate;
-  }
-  const fullSlug = words.join('-');
-  let n = 2;
-  while (usedPrefixes.has(`${fullSlug}-${n}`)) n++;
-  return `${fullSlug}-${n}`;
-}
+const STATE_ABBREVIATIONS: Record<string, string> = { Massachusetts: 'MA', 'New York': 'NY' };
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -75,12 +20,11 @@ function sleep(ms: number): Promise<void> {
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.bmp', '.tiff', '.tif']);
 
 /**
- * Every photo under src/assets/photos should end in exactly `.jpg`, so entries in
- * places.yaml never have to care what format an image was dropped in as (see
- * the mismatch this caught: places.yaml pointed at cafe-2.jpg/dumpling-1.jpg,
- * but the actual files on disk were still cafe-2.jpeg/dumpling-1.jpeg,
- * silently breaking those two images). Files already stored as real JPEG
- * bytes just get renamed; anything else gets transcoded through sharp.
+ * Every photo under src/assets/photos should end in exactly `.jpg`, so a
+ * place's Photos line never has to care what format an image was dropped in
+ * as (a cafe-2.jpeg on disk once silently broke an entry that said
+ * cafe-2.jpg). Files already stored as real JPEG bytes just get renamed;
+ * anything else gets transcoded through sharp.
  */
 async function ensurePhotoIsJpg(photosDir: string, filename: string, logger: AstroIntegrationLogger): Promise<void> {
   const ext = path.extname(filename);
@@ -181,16 +125,18 @@ function formatAddress(addr: NominatimAddress): string | null {
 
 /**
  * Looks up a place by name alone (no address yet). Tries to disambiguate
- * chains/multiple branches using an existing `neighborhood` override as a
- * hint — if the entry says `neighborhood: harvard-square`, we only accept a
- * candidate that actually geocodes to harvard-square. Without a hint, we take
- * the top match and log where it landed so it's easy to sanity-check.
+ * chains/multiple branches using a `Neighborhood` line as a hint: with
+ * `Neighborhood: Harvard Square`, we only accept a candidate that actually
+ * geocodes to harvard-square. Without a hint, we take the top match and log
+ * where it landed so it's easy to sanity-check. New York places search New
+ * York instead, with no Boston bias or neighborhood.
  */
 async function lookupByName(
-  name: string,
-  neighborhoodHint?: string,
+  { name, region, neighborhood: neighborhoodHint }: PlaceEntry,
 ): Promise<{ address: string; lat: number; lng: number; url?: string; resolvedNeighborhood?: string } | null> {
-  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=8&addressdetails=1&extratags=1&countrycodes=us&viewbox=${AREA_VIEWBOX}&bounded=0&q=${encodeURIComponent(`${name}, Massachusetts`)}`;
+  const nyc = region === 'nyc';
+  const area = nyc ? `q=${encodeURIComponent(`${name}, New York`)}` : `viewbox=${AREA_VIEWBOX}&bounded=0&q=${encodeURIComponent(`${name}, Massachusetts`)}`;
+  const url = `https://nominatim.openstreetmap.org/search?format=json&limit=8&addressdetails=1&extratags=1&countrycodes=us&${area}`;
   const res = await fetch(url, { headers: { 'User-Agent': GEOCODE_USER_AGENT } });
   if (!res.ok) return null;
   const results: NominatimResult[] = await res.json();
@@ -199,7 +145,7 @@ async function lookupByName(
   for (const result of results) {
     const lat = Number(result.lat);
     const lng = Number(result.lon);
-    const resolvedNeighborhood = findNeighborhoodSlug(lat, lng);
+    const resolvedNeighborhood = nyc ? undefined : findNeighborhoodSlug(lat, lng);
     if (neighborhoodHint && resolvedNeighborhood !== neighborhoodHint) continue;
 
     const address = result.address ? formatAddress(result.address) : null;
@@ -217,162 +163,110 @@ async function lookupByName(
   return null;
 }
 
+interface Lookup {
+  address: string;
+  lat: number;
+  lng: number;
+  url?: string;
+}
+
+// Relative to the project root, like src/data/routes.json: bundled code has no source-relative path.
+const LOOKUPS_FILE = 'src/data/places.json';
+
 /**
- * Loads every place from a single flat YAML file (an array of entries) instead
- * of requiring each entry to carry its own unique id/slug — ids are derived
- * automatically from `name`, so adding a new spot is just adding a list item.
- *
- * Also fills in missing details right here at load time, writing the results
- * back to the file so lookups only happen once per place:
- *  - entry has `address` but no `lat`/`lng` -> geocode the address
- *  - entry has neither -> look up by `name` alone, filling in address, url,
- *    and coordinates (and dropping any manual `neighborhood` override, since
- *    real coordinates make auto-detection reliable)
+ * Looks up the address, website and coordinates of a place that has none yet in src/data/places.json
+ * (by its Address line if it has one, otherwise by name) and saves them there, so each place is looked up
+ * once and builds call nothing. A changed Address line looks the place up again.
  */
-export function placesLoader(fileName: string): Loader {
+async function lookUpMissing(places: PlaceEntry[], lookups: Record<string, Lookup>, logger: AstroIntegrationLogger): Promise<boolean> {
+  let changed = false;
+  for (const place of places) {
+    const known = lookups[place.id];
+    if (known && (!place.address || place.address === known.address)) continue;
+
+    // Per-attempt noise is on the debug channel: a place that stays unresolvable would otherwise re-print
+    // the same line on every sync. Run with `DEBUG=astro:places-loader` to see it.
+    logger.debug(`Looking up "${place.name}"...`);
+    try {
+      if (place.address) {
+        const coords = await geocodeAddress(place.address);
+        if (coords) {
+          lookups[place.id] = { ...known, address: place.address, ...coords };
+          changed = true;
+          logger.info(`"${place.name}" -> ${coords.lat}, ${coords.lng}`);
+        } else {
+          logger.debug(`No geocoding match for "${place.name}" (${place.address})`);
+        }
+      } else {
+        const found = await lookupByName(place);
+        if (found) {
+          const { resolvedNeighborhood, ...lookup } = found;
+          lookups[place.id] = lookup;
+          changed = true;
+          logger.info(`"${place.name}" -> ${found.address}${resolvedNeighborhood ? ` (${resolvedNeighborhood})` : ''}`);
+        } else {
+          logger.debug(`No confident match for "${place.name}". Add an Address line to it.`);
+        }
+      }
+    } catch (err) {
+      logger.warn(`Network error looking up "${place.name}", skipping (${(err as Error).message})`);
+      continue;
+    }
+    // Nominatim's usage policy caps public requests at 1/second.
+    await sleep(1100);
+  }
+
+  const ids = new Set(places.map((p) => p.id));
+  for (const id of Object.keys(lookups)) {
+    if (!ids.has(id)) {
+      delete lookups[id];
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+/**
+ * Loads places from one Markdown file per category in `dir` (see src/lib/placeFiles.ts), adding each
+ * place's looked-up address, website and coordinates from src/data/places.json.
+ */
+export function placesLoader(dir: string): Loader {
   return {
     name: 'places-loader',
     load: async ({ store, parseData, config, watcher, logger }) => {
-      const url = new URL(fileName, config.root);
-      const filePath = fileURLToPath(url);
-
-      async function fillMissingDetails(doc: ReturnType<typeof parseDocument>): Promise<boolean> {
-        const items = (doc.contents as unknown as { items: unknown[] } | null)?.items ?? [];
-        let changed = false;
-
-        // Collect every photo-filename prefix already in use, so newly
-        // generated ones for other entries never collide with them.
-        const usedPhotoPrefixes = new Set<string>();
-        for (let i = 0; i < items.length; i++) {
-          for (const photo of seqValues(doc.getIn([i, 'photos']))) {
-            if (typeof photo !== 'string') continue;
-            const prefix = photoPrefixFromPath(photo);
-            if (prefix) usedPhotoPrefixes.add(prefix);
-          }
-        }
-
-        for (let i = 0; i < items.length; i++) {
-          const name = doc.getIn([i, 'name']);
-          const address = doc.getIn([i, 'address']);
-          const lat = doc.getIn([i, 'lat']);
-          const lng = doc.getIn([i, 'lng']);
-
-          // Photo filenames only depend on the name, not on geocoding, so
-          // this runs for every entry regardless of address/coordinate state.
-          const hasPhotos = seqValues(doc.getIn([i, 'photos'])).length > 0;
-          if (typeof name === 'string' && !hasPhotos) {
-            const slug = pickUniquePhotoSlug(name, usedPhotoPrefixes);
-            usedPhotoPrefixes.add(slug);
-            doc.setIn([i, 'photos'], [`${slug}-1.jpg`, `${slug}-2.jpg`]);
-            changed = true;
-            logger.debug(`"${name}" -> photos/${slug}-{1,2}.jpg`);
-          }
-
-          if (lat != null && lng != null) continue;
-
-          if (typeof address === 'string') {
-            // Per-attempt progress/failure noise is on the debug channel, not
-            // shown by default — otherwise every entry that's permanently
-            // unresolvable (or just hasn't been given an address yet) would
-            // re-print the same line on every single sync. Run with
-            // `DEBUG=astro:places-loader` (or `astro dev --verbose`) to see it.
-            logger.debug(`Geocoding "${name}"...`);
-            let coords: { lat: number; lng: number } | null = null;
-            try {
-              coords = await geocodeAddress(address);
-            } catch (err) {
-              logger.warn(`Network error geocoding "${name}", skipping (${(err as Error).message})`);
-              continue;
-            }
-            if (coords) {
-              doc.setIn([i, 'lat'], coords.lat);
-              doc.setIn([i, 'lng'], coords.lng);
-              changed = true;
-              logger.info(`"${name}" -> ${coords.lat}, ${coords.lng}`);
-            } else {
-              logger.debug(`No geocoding match for "${name}" (${address})`);
-            }
-          } else if (typeof name === 'string') {
-            const neighborhoodHint = doc.getIn([i, 'neighborhood']);
-            logger.debug(`Looking up "${name}"...`);
-            let found: Awaited<ReturnType<typeof lookupByName>> = null;
-            try {
-              found = await lookupByName(name, typeof neighborhoodHint === 'string' ? neighborhoodHint : undefined);
-            } catch (err) {
-              logger.warn(`Network error looking up "${name}", skipping (${(err as Error).message})`);
-              continue;
-            }
-            if (found) {
-              doc.setIn([i, 'address'], found.address);
-              doc.setIn([i, 'lat'], found.lat);
-              doc.setIn([i, 'lng'], found.lng);
-              if (found.url && doc.getIn([i, 'url']) == null) doc.setIn([i, 'url'], found.url);
-              if (neighborhoodHint != null) doc.deleteIn([i, 'neighborhood']);
-              changed = true;
-              logger.info(`"${name}" -> ${found.address} (${found.resolvedNeighborhood})`);
-            } else {
-              logger.debug(
-                `No confident match for "${name}"${neighborhoodHint ? ` in "${neighborhoodHint}"` : ''} — add an address by hand.`,
-              );
-            }
-          } else {
-            continue;
-          }
-
-          // Nominatim's usage policy caps public requests at 1/second.
-          await sleep(1100);
-        }
-
-        return changed;
-      }
+      const root = fileURLToPath(config.root);
+      const dirPath = path.join(root, dir);
+      const lookupsPath = path.join(root, LOOKUPS_FILE);
 
       async function sync() {
-        if (!existsSync(filePath)) {
-          logger.error(`File not found: ${fileName}`);
-          return;
+        const places = readPlaces(dirPath);
+        const lookups: Record<string, Lookup> = JSON.parse(await fs.readFile(lookupsPath, 'utf8').catch(() => '{}'));
+        if (await lookUpMissing(places, lookups, logger)) {
+          const sorted = Object.fromEntries(Object.entries(lookups).sort(([a], [b]) => a.localeCompare(b)));
+          await fs.writeFile(lookupsPath, `${JSON.stringify(sorted, null, 2)}\n`);
         }
 
-        const contents = await fs.readFile(filePath, 'utf-8');
-        const doc = parseDocument(contents);
-
-        if (!Array.isArray(doc.toJS())) {
-          logger.error(`Invalid data in ${fileName}. Expected a top-level array of places.`);
-          return;
-        }
-
-        const changed = await fillMissingDetails(doc);
-        if (changed) {
-          await fs.writeFile(filePath, doc.toString(), 'utf-8');
-        }
-
-        // Populate the store from `doc` directly (already updated in memory
-        // above) rather than re-reading the file — this needs to work the
-        // same in `astro build`, where there's no watcher to re-trigger sync.
-        const data = doc.toJS() ?? [];
         store.clear();
-        const seen = new Map<string, number>();
-        const relativePath = path.relative(fileURLToPath(config.root), filePath).split(path.sep).join('/');
-
-        for (const rawItem of data) {
-          const base = slugify(String(rawItem?.name ?? 'place'));
-          const count = (seen.get(base) ?? 0) + 1;
-          seen.set(base, count);
-          const id = count === 1 ? base : `${base}-${count}`;
-
-          const parsedData = await parseData({ id, data: rawItem, filePath });
-          store.set({ id, data: parsedData, filePath: relativePath });
+        for (const { id, category, file, ...slots } of places) {
+          const filePath = path.join(dir, file).split(path.sep).join('/');
+          const data = await parseData({ id, data: { ...lookups[id], ...slots, category }, filePath });
+          store.set({ id, data, filePath });
         }
       }
 
-      const photosDir = path.join(fileURLToPath(config.root), 'src/assets/photos');
+      const photosDir = path.join(root, 'src/assets/photos');
       await normalizePhotosDirectory(photosDir, logger);
       await sync();
 
-      watcher?.add(filePath);
+      // In `astro dev`, a broken edit logs its file and line and keeps the last good places.
+      watcher?.add(dirPath);
       watcher?.on('change', async (changedPath) => {
-        if (changedPath === filePath) {
-          logger.info(`Reloading data from ${fileName}`);
+        if (path.dirname(changedPath) !== dirPath) return;
+        logger.info(`Reloading places from ${path.basename(changedPath)}`);
+        try {
           await sync();
+        } catch (err) {
+          logger.error((err as Error).message);
         }
       });
 

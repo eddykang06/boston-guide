@@ -1,14 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
-import { parse } from 'yaml';
+import { readPlaces } from '../src/lib/placeFiles';
 
 // Intent: the guide map marks each place with its category's icon instead of plain black and white dots,
 // and bucket-list places stay told apart (the category icons ask).
 // The site must work at 390 px and 1280 px with no sideways scroll.
 // The page lists only places the loader could place on the map, and none from the New York region (trips use those).
-const places = (
-  parse(readFileSync('src/content/places.yaml', 'utf8')) as { category: string; bucketList?: boolean; lat?: number; region?: string }[]
-).filter((p) => p.lat != null && (p.region ?? 'boston') === 'boston');
+const lookups: Record<string, { lat: number }> = JSON.parse(readFileSync('src/data/places.json', 'utf8'));
+const places = readPlaces('src/content/places').filter((p) => lookups[p.id] && (p.region ?? 'boston') === 'boston');
 const countOf = (category: string) => places.filter((p) => p.category === category).length;
 
 for (const width of [390, 1280]) {
