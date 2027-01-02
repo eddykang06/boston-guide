@@ -5,10 +5,10 @@ import { parse } from 'yaml';
 // Intent: the guide map marks each place with its category's icon instead of plain black and white dots,
 // and bucket-list places stay told apart (the category icons ask).
 // The site must work at 390 px and 1280 px with no sideways scroll.
-// The page lists only places the loader could place on the map.
-const places = (parse(readFileSync('src/content/places.yaml', 'utf8')) as { category: string; bucketList?: boolean; lat?: number }[]).filter(
-  (p) => p.lat != null,
-);
+// The page lists only places the loader could place on the map, and none from the New York region (trips use those).
+const places = (
+  parse(readFileSync('src/content/places.yaml', 'utf8')) as { category: string; bucketList?: boolean; lat?: number; region?: string }[]
+).filter((p) => p.lat != null && (p.region ?? 'boston') === 'boston');
 const countOf = (category: string) => places.filter((p) => p.category === category).length;
 
 for (const width of [390, 1280]) {

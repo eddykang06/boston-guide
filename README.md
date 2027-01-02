@@ -17,6 +17,8 @@ posts/*.md ──► places looked up ──► a page per post
 
 Each place needs only a `name` and a `category` in `src/content/places.yaml`. On `pnpm dev` or `pnpm build`, the loader looks up its address, link and coordinates, assigns a neighborhood from `src/data/neighborhoods-geo.json`, and writes the results back to the file. Photos in `src/assets/photos` are resized to WebP at build time.
 
+A place outside Boston, such as in New York City, sets `region: nyc` (the default is `boston`). It skips neighborhood matching and stays off the guide list and map, so only trips can use it by slug.
+
 Share a neighborhood with `?area=<slug>` or a single place with `#<slug>`.
 
 A post is one Markdown file in `src/content/posts/`, and its filename sets its URL, `/writing/<filename>/`. Its front matter lists the places to map, in order, by their guide slug, or by name, `lat` and `lng` for a spot outside the guide. Linking a place in the text, such as `[Harvard Book Store](#harvard-book-store)`, opens it on the map. Set `draft: true` to see a post only in `pnpm dev`.

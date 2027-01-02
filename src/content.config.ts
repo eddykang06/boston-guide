@@ -24,6 +24,8 @@ const places = defineCollection({
     // Manual override for the neighborhood slug. Only needed when there's no
     // address/coordinates to auto-detect a neighborhood from.
     neighborhood: z.string().optional(),
+    // `nyc` places are kept off the main guide and map: only trips use them.
+    region: z.enum(['boston', 'nyc']).default('boston'),
     photos: z.array(z.string()).max(2).default([]),
     tags: z.array(z.string()).default([]),
     url: z.string().url().optional(),
