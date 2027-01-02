@@ -17,6 +17,7 @@
 #     category: restaurant
 #     description: A short blurb.
 #     tags: [tag-one, tag-two]
+#     region: nyc                  (only for places outside Boston; defaults to boston)
 #     photos: [some-place-1.jpg]   (files in src/assets/photos)
 #
 # If the name alone is too ambiguous to find automatically (chains especially),
@@ -1400,3 +1401,643 @@
   bucketList: true
   reason: I heard this is one of the most beautiful parks in Boston! Will
     definitely stop by one day.
+
+# --- Spring break itinerary: Boston area ---
+- name: Memorial Church
+  category: attraction
+  description: Sunday service in Harvard Yard.
+  address: 1 Harvard Yard, Cambridge, MA 02138
+  url: https://memorialchurch.harvard.edu/
+  photos:
+    - memorial-1.jpg
+    - memorial-2.jpg
+  lat: 42.3744512
+  lng: -71.1170828
+
+# --- Spring break itinerary: New York City ---
+- name: FAO Schwarz
+  category: store
+  region: nyc
+  description: Huge toy store at Rockefeller Center, has the giant floor piano.
+  address: 30 Rockefeller Plaza, New York, NY 10111
+  url: https://faoschwarz.com/pages/store-location-hours
+  photos:
+    - fao-1.jpg
+    - fao-2.jpg
+  lat: 40.7591232
+  lng: -73.979556
+- name: Stussy
+  category: store
+  region: nyc
+  description: Streetwear shop in SoHo.
+  address: 50 Prince St, New York, NY 10012
+  url: https://www.stussy.com/blogs/chapters/stussy-new-york
+  photos:
+    - stussy-1.jpg
+    - stussy-2.jpg
+  lat: 40.7233244
+  lng: -73.9958352
+- name: New York University area
+  category: attraction
+  region: nyc
+  description: Washington Square Park and the streets around NYU.
+  address: Washington Square, New York, NY 10012
+  url: https://www.nycgovparks.org/parks/washington-square-park
+  photos:
+    - new-york-1.jpg
+    - new-york-2.jpg
+  lat: 40.731643
+  lng: -74.0009941
+- name: High Line
+  category: attraction
+  region: nyc
+  description: Old train tracks turned into a park, good walk.
+  address: Gansevoort St & Washington St, New York, NY 10014
+  url: https://www.thehighline.org/
+  photos:
+    - high-1.jpg
+    - high-2.jpg
+  lat: 40.7392395
+  lng: -74.0081111
+- name: Grand Central
+  category: attraction
+  region: nyc
+  description: The famous train station, look up at the ceiling.
+  address: 89 E 42nd St, New York, NY 10017
+  url: https://grandcentralterminal.com/
+  photos:
+    - grand-1.jpg
+    - grand-2.jpg
+  lat: 40.7528064
+  lng: -73.9771792
+- name: Central Park
+  category: attraction
+  region: nyc
+  description: Walk around, rent a boat or just chill.
+  address: Central Park West & W 59th St, New York, NY 10019
+  url: https://www.centralparknyc.org/
+  photos:
+    - central-1.jpg
+    - central-2.jpg
+  lat: 40.7669995
+  lng: -73.9807192
+- name: Union Square
+  category: attraction
+  region: nyc
+  description: Busy square with a farmers market most days.
+  address: E 14th St & Broadway, New York, NY 10003
+  url: https://www.unionsquarenyc.org/
+  photos:
+    - union-1.jpg
+    - union-2.jpg
+  lat: 40.7346297
+  lng: -73.9909083
+- name: World Trade Center
+  category: attraction
+  region: nyc
+  description: 9/11 memorial pools and the Oculus, go up One World for the view.
+  address: 285 Fulton St, New York, NY 10007
+  url: https://www.wtc.com/
+  photos:
+    - world-1.jpg
+    - world-2.jpg
+  lat: 40.7129992
+  lng: -74.0131894
+- name: Flushing Chinatown
+  category: attraction
+  region: nyc
+  description: Huge Chinatown in Queens, tons of good cheap food. Take the 7 train.
+  address: Main St & Roosevelt Ave, Flushing, NY 11354
+  url: https://www.google.com/maps/search/?api=1&query=Flushing+Chinatown%2C+Main+St+%26+Roosevelt+Ave%2C+Flushing%2C+NY+11354
+  photos:
+    - flushing-1.jpg
+    - flushing-2.jpg
+  lat: 40.759189
+  lng: -73.8300791
+- name: Lego Store
+  category: store
+  region: nyc
+  description: Big Lego store, you can build your own minifig.
+  address: 636 5th Ave, New York, NY 10020
+  url: https://www.lego.com/en-us/stores/store/5th-avenue
+  photos:
+    - lego-1.jpg
+    - lego-2.jpg
+  lat: 40.759144
+  lng: -73.9770723
+- name: Nintendo Store
+  category: store
+  region: nyc
+  description: Two floors of Nintendo games and merch.
+  address: 10 Rockefeller Plaza, New York, NY 10020
+  url: https://www.nintendo.com/us/new-york/
+  photos:
+    - nintendo-1.jpg
+    - nintendo-2.jpg
+  lat: 40.757976
+  lng: -73.9794142
+- name: Magnolia Bakery
+  category: cafeDessert
+  region: nyc
+  description: The original one, get the banana pudding.
+  address: 401 Bleecker St, New York, NY 10014
+  url: https://www.magnoliabakery.com/
+  photos:
+    - magnolia-1.jpg
+    - magnolia-2.jpg
+  lat: 40.7358879
+  lng: -74.005
+- name: The Vessel
+  category: attraction
+  region: nyc
+  description: Giant honeycomb staircase at Hudson Yards.
+  address: 20 Hudson Yards, New York, NY 10001
+  url: https://www.hudsonyardsnewyork.com/attractions/vessel/
+  photos:
+    - vessel-1.jpg
+    - vessel-2.jpg
+  lat: 40.7559064
+  lng: -74.0005322
+- name: Elizabeth Street Garden
+  category: attraction
+  region: nyc
+  description: Quiet sculpture garden in Nolita, a few blocks from Stussy.
+  address: 209 Elizabeth St, New York, NY 10012
+  url: https://www.elizabethstreetgarden.com/
+  photos:
+    - elizabeth-1.jpg
+    - elizabeth-2.jpg
+  lat: 40.7223936
+  lng: -73.994499
+- name: McNally Jackson Books
+  category: store
+  region: nyc
+  description: Big indie bookstore in SoHo, on the same street as Stussy.
+  address: 134 Prince St, New York, NY 10012
+  url: https://www.mcnallyjackson.com/
+  photos:
+    - mcnally-1.jpg
+    - mcnally-2.jpg
+  lat: 40.7254909
+  lng: -74.0005101
+- name: Grace Street Coffee
+  category: cafeDessert
+  region: nyc
+  description: Korean cafe in Koreatown, good coffee and desserts.
+  address: 17 W 32nd St, New York, NY 10001
+  url: https://www.bygracestreet.com/
+  photos:
+    - grace-1.jpg
+    - grace-2.jpg
+  lat: 40.7478601
+  lng: -73.986477
+- name: Souraji
+  category: restaurant
+  region: nyc
+  description: All-you-can-eat omakase in the East Village, drinks included.
+  address: 23 Avenue B, New York, NY 10009
+  url: https://www.google.com/maps/search/?api=1&query=SourAji+23+Avenue+B+New+York+NY+10009
+  photos:
+    - souraji-1.jpg
+    - souraji-2.jpg
+  lat: 40.7221761
+  lng: -73.9831865
+- name: Kazumi Omakase
+  category: restaurant
+  region: nyc
+  description: Omakase sushi.
+  address: 31 W 8th St, New York, NY 10011
+  url: https://kazuminy.com/
+  photos:
+    - kazumi-1.jpg
+    - kazumi-2.jpg
+  lat: 40.733094
+  lng: -73.9978774
+- name: Uka Omakase
+  category: restaurant
+  region: nyc
+  description: Omakase sushi.
+  address: 238 E 60th St, New York, NY 10022
+  url: https://ukaomakase.com/
+  photos:
+    - uka-1.jpg
+    - uka-2.jpg
+  lat: 40.7613896
+  lng: -73.9647555
+- name: Sushi Yolo
+  category: restaurant
+  region: nyc
+  description: Small omakase spot near Columbus Circle, it's BYOB.
+  address: 348 W 57th St, New York, NY 10019
+  url: https://sushiyolonyc.com/
+  photos:
+    - sushi-1.jpg
+    - sushi-2.jpg
+  lat: 40.767552
+  lng: -73.9852506
+
+# --- Spring break itinerary: Boston area ---
+- name: Brattle Book Shop
+  category: store
+  description: Old used bookstore by Downtown Crossing, with cheap books in the outdoor lot.
+  address: 9 West St, Boston, MA 02111
+  url: https://www.brattlebookshop.com/
+  photos:
+    - brattle-1.jpg
+    - brattle-2.jpg
+  lat: 42.3546859
+  lng: -71.0620272
+- name: SoWa Vintage Market
+  category: store
+  description: Indoor vintage market in the South End, clothes, records and
+    furniture. Sundays only, 11 am to 4 pm.
+  address: 450 Harrison Ave, Boston, MA 02118
+  url: https://www.sowaboston.com/sowa-vintage-market
+  photos:
+    - sowa-1.jpg
+    - sowa-2.jpg
+  lat: 42.3426628
+  lng: -71.064556
+- name: Chicha San Chen
+  category: cafeDessert
+  description: Taiwanese tea shop.
+  address: 400 Newbury St, Boston, MA 02215
+  url: https://www.chichasanchen.com/store/USA
+  photos:
+    - chicha-1.jpg
+    - chicha-2.jpg
+  lat: 42.3477243
+  lng: -71.0886043
+- name: Ogawa Coffee
+  category: cafeDessert
+  description: Japanese coffee shop from Kyoto.
+  address: 10 Milk St, Boston, MA 02108
+  url: https://www.ogawacoffeeusa.com/
+  photos:
+    - ogawa-1.jpg
+    - ogawa-2.jpg
+  lat: 42.3568422
+  lng: -71.0580786
+- name: 7th Street Burger
+  category: restaurant
+  description: Smash burgers on Newbury.
+  address: 267 Newbury St, Boston, MA 02116
+  url: https://locations.7thstreetburger.com/locations/ma/boston/267-newbury-st
+  photos:
+    - 7th-1.jpg
+    - 7th-2.jpg
+  lat: 42.3495586
+  lng: -71.0835271
+- name: byChae
+  category: cafeDessert
+  description: Matcha café on Newbury, below Dirty Water Dough. Go in through the 222A door.
+  address: 222 Newbury St, Boston, MA 02116
+  url: https://bychae.com/
+  photos:
+    - bychae-1.jpg
+    - bychae-2.jpg
+  lat: 42.3497578
+  lng: -71.0810801
+- name: Harvard Medical School
+  category: attraction
+  description: Nice marble quad to walk through.
+  address: 25 Shattuck St, Boston, MA 02115
+  url: https://hms.harvard.edu/
+  photos:
+    - harvard-medical-1.jpg
+    - harvard-medical-2.jpg
+  lat: 42.3369167
+  lng: -71.1038922
+- name: Boston University
+  category: attraction
+  description: Walk down Comm Ave through campus.
+  address: 775 Commonwealth Ave, Boston, MA 02215
+  url: https://www.bu.edu/
+  photos:
+    - boston-university-1.jpg
+    - boston-university-2.jpg
+  lat: 42.3509672
+  lng: -71.1089756
+- name: Shu Da Xia
+  category: restaurant
+  description: Sichuan hot pot across from BU.
+  address: 580 Commonwealth Ave, Boston, MA 02215
+  url: https://www.google.com/maps/search/?api=1&query=Shu+Da+Xia+Hotpot%2C+580+Commonwealth+Ave%2C+Boston%2C+MA
+  photos:
+    - shu-1.jpg
+    - shu-2.jpg
+  lat: 42.348804
+  lng: -71.0995168
+- name: Bowling at Lucky Strike
+  category: attraction
+  description: Bowling, arcade games and food.
+  address: 325 Revolution Dr, Somerville, MA 02145
+  url: https://www.luckystrikeent.com/location/lucky-strike-somerville
+  photos:
+    - bowling-1.jpg
+    - bowling-2.jpg
+  lat: 42.3902282
+  lng: -71.081217
+- name: AMC Assembly Row 12
+  category: attraction
+  description: Movie theater with the big recliner seats.
+  address: 395 Artisan Way, Somerville, MA 02145
+  url: https://www.amctheatres.com/movie-theatres/boston/amc-assembly-row-12
+  photos:
+    - amc-assembly-1.jpg
+    - amc-assembly-2.jpg
+  lat: 42.394954
+  lng: -71.0797275
+- name: Sylvester Baxter Park
+  category: attraction
+  description: Small park on the river next to Assembly Row.
+  address: Great River Rd & Assembly Row, Somerville, MA 02145
+  lat: 42.3971103
+  lng: -71.0822986
+  url: https://www.google.com/maps/search/?api=1&query=Sylvester+Baxter+Riverfront+Park%2C+Somerville%2C+MA
+  photos:
+    - sylvester-1.jpg
+    - sylvester-2.jpg
+- name: Brookline Farmers Market
+  category: store
+  description: Local farmers market.
+  address: Centre St West Parking Lot, Brookline, MA 02446
+  url: https://www.brooklinefarmersmarket.com/
+  photos:
+    - brookline-1.jpg
+    - brookline-2.jpg
+  lat: 42.342096
+  lng: -71.1239607
+- name: Vivant Vintage
+  category: store
+  description: Vintage clothes, lots of denim.
+  address: 318 Lincoln St, Allston, MA 02134
+  url: https://www.vivantvintage.com/
+  photos:
+    - vivant-1.jpg
+    - vivant-2.jpg
+  lat: 42.3571197
+  lng: -71.1326949
+- name: Knight Moves
+  category: attraction
+  description: Board game cafe in Coolidge Corner, pay a cover and play anything
+    off the shelves.
+  address: 1402 Beacon St, Brookline, MA 02446
+  url: https://www.knightmovescafe.com/
+  photos:
+    - knight-1.jpg
+    - knight-2.jpg
+  lat: 42.3409609
+  lng: -71.1251119
+- name: Sanbada
+  category: restaurant
+  description: Korean place, known for grilled fish sets.
+  address: 165 Brighton Ave, Allston, MA 02134
+  url: https://www.google.com/maps/search/?api=1&query=Sanbada%2C+165+Brighton+Ave%2C+Allston%2C+MA
+  photos:
+    - sanbada-1.jpg
+    - sanbada-2.jpg
+  lat: 42.3529573
+  lng: -71.1328467
+- name: Maruichi Select
+  category: restaurant
+  description: Smaller Maruichi with snacks and grab-and-go food.
+  address: 299 Harvard St, Brookline, MA 02446
+  url: https://www.google.com/maps/search/?api=1&query=Maruichi+Select%2C+299+Harvard+St%2C+Brookline%2C+MA
+  photos:
+    - maruichi-select-1.jpg
+    - maruichi-select-2.jpg
+  lat: 42.3430554
+  lng: -71.1224304
+- name: Cheongsu
+  category: cafeDessert
+  description: Korean shaved ice spot. Bingsu cafe, listed as opening in 2026.
+  address: 144 Harvard Ave, Allston, MA 02134
+  url: https://www.cheongsuboston.com/
+  photos:
+    - cheongsu-1.jpg
+    - cheongsu-2.jpg
+  lat: 42.3519034
+  lng: -71.1315903
+- name: Yoma Burmese
+  category: restaurant
+  description: Burmese food, try the tea leaf salad.
+  address: 5 N Beacon St, Allston, MA 02134
+  url: https://www.google.com/maps/search/?api=1&query=Yoma+Burmese%2C+5+N+Beacon+St%2C+Allston%2C+MA
+  photos:
+    - yoma-1.jpg
+    - yoma-2.jpg
+  lat: 42.3537493
+  lng: -71.1375944
+- name: Molly Tea
+  category: cafeDessert
+  description: Chinese flower and milk tea shop.
+  address: 122 Brighton Ave, Allston, MA 02134
+  url: https://www.google.com/maps/search/?api=1&query=Molly+Tea%2C+122+Brighton+Ave%2C+Allston%2C+MA
+  photos:
+    - molly-1.jpg
+    - molly-2.jpg
+  lat: 42.3521282
+  lng: -71.1310882
+- name: Meet Fresh
+  category: cafeDessert
+  description: Taiwanese dessert chain, taro balls and grass jelly bowls.
+  address: 140 Brighton Ave, Allston, MA 02134
+  url: https://www.meetfresh.us/
+  photos:
+    - meet-1.jpg
+    - meet-2.jpg
+  lat: 42.3528174
+  lng: -71.1318763
+- name: Shake the Tree
+  category: store
+  description: Cute gift shop in the North End.
+  address: 67 Salem St, Boston, MA 02113
+  url: https://shakethetreeboston.com/
+  photos:
+    - shake-1.jpg
+    - shake-2.jpg
+  lat: 42.363303
+  lng: -71.0558692
+- name: Monica's Mercato
+  category: store
+  description: Italian deli, great sandwiches.
+  address: 130 Salem St, Boston, MA 02113
+  url: https://www.google.com/maps/search/?api=1&query=Monica%27s%20Mercato%2C%20130%20Salem%20St%2C%20Boston%2C%20MA%2002113
+  photos:
+    - monicas-1.jpg
+    - monicas-2.jpg
+  lat: 42.3650964
+  lng: -71.0555907
+- name: Salumeria Italiana
+  category: store
+  description: Old-school Italian grocery.
+  address: 151 Richmond St, Boston, MA 02109
+  url: https://www.salumeriaitaliana.com/
+  photos:
+    - salumeria-1.jpg
+    - salumeria-2.jpg
+  lat: 42.3635168
+  lng: -71.0544107
+- name: Lewis Wharf
+  category: attraction
+  description: Quiet spot on the water to sit.
+  address: 28 Atlantic Ave, Boston, MA 02110
+  url: https://www.google.com/maps/search/?api=1&query=Lewis%20Wharf%2C%20Commercial%20St%2C%20North%20End%2C%20Boston%2C%20MA
+  photos:
+    - lewis-1.jpg
+    - lewis-2.jpg
+  lat: 42.3632538
+  lng: -71.0501268
+- name: Trattoria Il Panino
+  category: restaurant
+  description: Italian, pasta and stuff.
+  address: 280 Hanover St, Boston, MA 02113
+  url: https://trattoriailpanino.com/
+  photos:
+    - trattoria-1.jpg
+    - trattoria-2.jpg
+  lat: 42.3638724
+  lng: -71.0545477
+- name: Original Mike's Pastry
+  category: cafeDessert
+  description: The original Mike's, get a cannoli.
+  address: 300 Hanover St, Boston, MA 02113
+  url: https://www.mikespastry.com/locations/
+  photos:
+    - original-1.jpg
+    - original-2.jpg
+  lat: 42.3642641
+  lng: -71.0544954
+- name: Panza
+  category: restaurant
+  description: Small Italian place, homemade pasta.
+  address: 326 Hanover St, Boston, MA 02113
+  url: https://panzarestaurant.com/
+  photos:
+    - panza-1.jpg
+    - panza-2.jpg
+  lat: 42.364664
+  lng: -71.0538433
+- name: Giacomo's Ristorante
+  category: restaurant
+  description: Italian, cash only and usually a line.
+  address: 355 Hanover St, Boston, MA 02113
+  url: https://giacomosboston.com/
+  photos:
+    - giacomos-1.jpg
+    - giacomos-2.jpg
+  lat: 42.364597
+  lng: -71.0534901
+- name: The Tall Ship
+  category: restaurant
+  description: Oyster bar on an old ship in East Boston, with a view of the
+    skyline. Seasonal, usually opens in April, so it may be closed during the
+    trip.
+  address: 1 East Pier Dr, East Boston, MA 02128
+  url: https://www.tallshipboston.com/
+  photos:
+    - tall-1.jpg
+    - tall-2.jpg
+  lat: 42.3649029
+  lng: -71.0415401
+- name: Mount Auburn Cemetery
+  category: attraction
+  description: Old garden cemetery, climb the tower for a view.
+  address: 580 Mount Auburn St, Cambridge, MA 02138
+  url: https://mountauburn.org/
+  photos:
+    - mount-1.jpg
+    - mount-2.jpg
+  lat: 42.375391
+  lng: -71.145493
+- name: Memory Shop
+  category: store
+  description: Photo booth shop in Harvard Square.
+  address: 36 John F Kennedy St, Cambridge, MA 02138
+  url: https://www.google.com/maps/search/?api=1&query=Memory+Shop%2C+36+JFK+St%2C+Cambridge%2C+MA
+  photos:
+    - memory-1.jpg
+    - memory-2.jpg
+  lat: 42.3726837
+  lng: -71.1195771
+- name: Retrospect
+  category: store
+  description: Vintage furniture and random cool stuff.
+  address: 940 Massachusetts Ave, Cambridge, MA 02139
+  url: https://www.instagram.com/retrospect.harvardsq/
+  photos:
+    - retrospect-1.jpg
+    - retrospect-2.jpg
+  lat: 42.3685237
+  lng: -71.1095779
+- name: Friends + Family
+  category: store
+  description: Vintage clothing store.
+  address: 1073 Massachusetts Ave, Cambridge, MA 02138
+  url: https://www.google.com/maps/search/?api=1&query=friends+%2B+family+vintage%2C+1073+Massachusetts+Ave%2C+Cambridge%2C+MA
+  photos:
+    - friends-1.jpg
+    - friends-2.jpg
+  lat: 42.3702889
+  lng: -71.1130144
+- name: Brookline Lunch
+  category: restaurant
+  description: Classic breakfast spot, get the shakshuka.
+  address: 9 Brookline St, Cambridge, MA 02139
+  url: https://www.google.com/maps/search/?api=1&query=Brookline+Lunch%2C+9+Brookline+St%2C+Cambridge%2C+MA
+  photos:
+    - brookline-lunch-1.jpg
+    - brookline-lunch-2.jpg
+  lat: 42.3638017
+  lng: -71.101702
+- name: The Mad Monkfish
+  category: restaurant
+  description: Sushi with live jazz some nights.
+  address: 524 Massachusetts Ave, Cambridge, MA 02139
+  url: https://www.exploretock.com/themadmonkfish/
+  photos:
+    - mad-1.jpg
+    - mad-2.jpg
+  lat: 42.3641827
+  lng: -71.1020338
+- name: Viale
+  category: restaurant
+  description: Mediterranean-ish, $1 oysters at happy hour.
+  address: 502 Massachusetts Ave, Cambridge, MA 02139
+  url: https://www.vialecambridge.com/
+  photos:
+    - viale-1.jpg
+    - viale-2.jpg
+  lat: 42.3639678
+  lng: -71.1018523
+- name: Sumiao Hunan Kitchen
+  category: restaurant
+  description: Spicy Hunan food in Kendall, nice inside.
+  address: 270 Third St, Cambridge, MA 02142
+  url: https://www.sumiaohunan.com/
+  photos:
+    - sumiao-1.jpg
+    - sumiao-2.jpg
+  lat: 42.3658726
+  lng: -71.0821143
+- name: Arnold Arboretum
+  category: attraction
+  description: Huge park with tons of trees, nice for a walk.
+  address: 125 Arborway, Boston, MA 02130
+  url: https://arboretum.harvard.edu/
+  photos:
+    - arnold-1.jpg
+    - arnold-2.jpg
+  lat: 42.3073612
+  lng: -71.120803
+- name: Dalia
+  category: restaurant
+  description: Spanish tapas and paella.
+  address: 429 W Broadway, Boston, MA 02127
+  url: https://www.daliaboston.com/
+  photos:
+    - dalia-1.jpg
+    - dalia-2.jpg
+  lat: 42.3362671
+  lng: -71.0474628
