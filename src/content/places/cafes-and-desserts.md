@@ -2,8 +2,9 @@
 
 Copy the blank place below to the end of the file and fill in what you know. Empty slots are fine.
 
-- Tags and Photos: separate several with commas.
-- Photos: file names in src/assets/photos. JPG, PNG and WebP all work, and the first two show.
+- Tags: separate several with commas.
+- Photos: drop them in a folder named after the place, such as src/assets/photos/Diesel Cafe.
+  Any file name works, iPhone HEIC too, and the first two show.
 - Bucket list: yes for a place you haven't been to yet. Its description says why.
 - Region: nyc for New York City. The place then stays off the Boston map, and trips can still use it.
 - The address, website and map pin are looked up from the name. If the pin is wrong, add an Address line.
@@ -12,7 +13,6 @@ Copy the blank place below to the end of the file and fill in what you know. Emp
 Name:
 Description:
 Tags:
-Photos:
 Bucket list:
 Region:
 

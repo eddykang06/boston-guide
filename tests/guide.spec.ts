@@ -24,3 +24,15 @@ for (const width of [390, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
   });
 }
+
+// Intent: photos already named on a Photos line keep showing once photos can also live in a folder per place
+// (the add photos without renaming ask). Happy Lamb's Photos line names two photos that are on disk.
+test('a place shows the photos its Photos line names when its row opens', async ({ page }) => {
+  await page.goto('');
+  await page.locator('#happy-lamb .row-head').click();
+  const photos = page.locator('#detail-happy-lamb .photos img');
+  await expect(photos).toHaveCount(2);
+  for (const photo of await photos.all()) {
+    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  }
+});
