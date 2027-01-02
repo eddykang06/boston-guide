@@ -9,8 +9,8 @@ import neighborhoodsGeo from '../data/neighborhoods-geo.json';
 import { getResolvedPlaces } from '../lib/places';
 import { categoryIcon, categoryLabel, type PlaceCategory } from '../lib/placeCategories';
 
-const photoModules = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
-const photoByName = new Map(Object.entries(photoModules).map(([path, mod]) => [path.split('/').pop()!, mod.default]));
+const photoModules = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/**/*.jpg', { eager: true });
+const photoByName = new Map(Object.entries(photoModules).map(([path, mod]) => [path.slice('../assets/photos/'.length), mod.default]));
 
 const neighborhoods = await getCollection('neighborhoods');
 const geoBySlug = new Map(neighborhoodsGeo.map((n) => [n.slug, n]));

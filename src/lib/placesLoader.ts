@@ -1,11 +1,11 @@
-import { existsSync, promises as fs } from 'node:fs';
+import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import sharp from 'sharp';
 import type { AstroIntegrationLogger } from 'astro';
 import type { Loader } from 'astro/loaders';
 import { findNeighborhoodSlug } from './geo';
-import { readPlaces, type PlaceEntry } from './placeFiles';
+import { preparePhotos } from './photos';
+import { attachPhotos, readPlaces, type PlaceEntry } from './placeFiles';
 
 const GEOCODE_USER_AGENT = 'boston-guide-geocoder/1.0 (personal project; https://github.com/eddykang06/boston-guide)';
 // Soft geographic bias for name lookups, covering the neighborhoods this site
@@ -15,75 +15,6 @@ const STATE_ABBREVIATIONS: Record<string, string> = { Massachusetts: 'MA', 'New 
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.bmp', '.tiff', '.tif']);
-
-/**
- * Every photo under src/assets/photos should end in exactly `.jpg`, so a
- * place's Photos line never has to care what format an image was dropped in
- * as (a cafe-2.jpeg on disk once silently broke an entry that said
- * cafe-2.jpg). Files already stored as real JPEG bytes just get renamed;
- * anything else gets transcoded through sharp.
- */
-async function ensurePhotoIsJpg(photosDir: string, filename: string, logger: AstroIntegrationLogger): Promise<void> {
-  const ext = path.extname(filename);
-  if (ext === '.jpg') return;
-  if (!IMAGE_EXTENSIONS.has(ext.toLowerCase())) return;
-
-  const sourcePath = path.join(photosDir, filename);
-  const targetName = `${filename.slice(0, -ext.length)}.jpg`;
-  const targetPath = path.join(photosDir, targetName);
-
-  if (existsSync(targetPath)) {
-    logger.warn(`Can't convert photos/${filename} -> photos/${targetName}: that name is already taken.`);
-    return;
-  }
-
-  if (ext.toLowerCase() === '.jpg') {
-    // Already real JPEG bytes, just non-lowercase extension - a plain rename
-    // avoids a pointless lossy re-encode.
-    await removeWithRetry(() => fs.rename(sourcePath, targetPath));
-  } else {
-    await sharp(sourcePath).flatten({ background: '#ffffff' }).jpeg({ quality: 90 }).toFile(targetPath);
-    // On Windows, a file just written by another process (or still open in
-    // an editor/antivirus scan/Explorer preview) can briefly fail to unlink
-    // with EBUSY/EPERM - retry instead of letting that reject and take down
-    // the whole dev server.
-    await removeWithRetry(() => fs.unlink(sourcePath));
-  }
-  logger.info(`photos/${filename} -> photos/${targetName}`);
-}
-
-function isTransientFsError(err: unknown): boolean {
-  const code = (err as { code?: string } | null)?.code;
-  return code === 'EBUSY' || code === 'EPERM' || code === 'EACCES';
-}
-
-async function removeWithRetry(op: () => Promise<void>, attempts = 5, delayMs = 200): Promise<void> {
-  for (let attempt = 1; attempt <= attempts; attempt++) {
-    try {
-      await op();
-      return;
-    } catch (err) {
-      if (!isTransientFsError(err) || attempt === attempts) throw err;
-      await sleep(delayMs);
-    }
-  }
-}
-
-async function normalizePhotosDirectory(photosDir: string, logger: AstroIntegrationLogger): Promise<void> {
-  if (!existsSync(photosDir)) return;
-  const entries = await fs.readdir(photosDir);
-  for (const entry of entries) {
-    try {
-      await ensurePhotoIsJpg(photosDir, entry, logger);
-    } catch (err) {
-      // One locked/broken file shouldn't take down the whole dev server or
-      // build - log it and keep going.
-      logger.warn(`Couldn't normalize photos/${entry}: ${(err as Error).message}`);
-    }
-  }
 }
 
 async function geocodeAddress(address: string): Promise<{ lat: number; lng: number } | null> {
@@ -237,9 +168,10 @@ export function placesLoader(dir: string): Loader {
       const root = fileURLToPath(config.root);
       const dirPath = path.join(root, dir);
       const lookupsPath = path.join(root, LOOKUPS_FILE);
+      const photosDir = path.join(root, 'src/assets/photos');
 
       async function sync() {
-        const places = readPlaces(dirPath);
+        const places = attachPhotos(readPlaces(dirPath), await preparePhotos(photosDir, logger));
         const lookups: Record<string, Lookup> = JSON.parse(await fs.readFile(lookupsPath, 'utf8').catch(() => '{}'));
         if (await lookUpMissing(places, lookups, logger)) {
           const sorted = Object.fromEntries(Object.entries(lookups).sort(([a], [b]) => a.localeCompare(b)));
@@ -254,33 +186,32 @@ export function placesLoader(dir: string): Loader {
         }
       }
 
-      const photosDir = path.join(root, 'src/assets/photos');
-      await normalizePhotosDirectory(photosDir, logger);
       await sync();
 
-      // In `astro dev`, a broken edit logs its file and line and keeps the last good places.
+      // In `astro dev`, a broken edit or a stray photo logs its message and keeps the last good places.
+      // Syncs run one at a time, so a photo being converted is never converted twice, and the events that
+      // arrive during a sync (a dropped batch of photos, or a conversion's own files) share one next sync.
+      let syncing = Promise.resolve();
+      let queued = false;
+      const resync = () => {
+        if (queued) return;
+        queued = true;
+        syncing = syncing
+          .then(() => {
+            queued = false;
+            return sync();
+          })
+          .catch((err) => logger.error((err as Error).message));
+      };
       watcher?.add(dirPath);
-      watcher?.on('change', async (changedPath) => {
+      watcher?.add(photosDir);
+      watcher?.on('change', (changedPath) => {
         if (path.dirname(changedPath) !== dirPath) return;
         logger.info(`Reloading places from ${path.basename(changedPath)}`);
-        try {
-          await sync();
-        } catch (err) {
-          logger.error((err as Error).message);
-        }
+        resync();
       });
-
-      // Keeps normalizing photos dropped into src/assets/photos while `astro
-      // dev` stays running, not just at startup.
-      watcher?.add(photosDir);
-      watcher?.on('add', async (addedPath) => {
-        if (path.dirname(addedPath) !== photosDir) return;
-        const filename = path.basename(addedPath);
-        try {
-          await ensurePhotoIsJpg(photosDir, filename, logger);
-        } catch (err) {
-          logger.warn(`Couldn't normalize photos/${filename}: ${(err as Error).message}`);
-        }
+      watcher?.on('all', (event, changedPath) => {
+        if ((event === 'add' || event === 'unlink') && changedPath.startsWith(photosDir + path.sep)) resync();
       });
     },
   };

@@ -25,7 +25,7 @@ export interface PlaceSlots {
 const SLOT = /^(name|description|tags|photos|bucket list|region|address|neighborhood)\s*:(.*)$/i;
 const list = (value = '') => value.split(',').map((s) => s.trim()).filter(Boolean);
 // The loader turns every photo into a .jpg, so any image name in the slot points at that file.
-const photoFile = (name: string) => `${name.replace(/\.(jpe?g|png|webp|avif|gif|bmp|tiff?)$/i, '')}.jpg`;
+const photoFile = (name: string) => `${name.replace(/\.(jpe?g|png|webp|avif|gif|bmp|tiff?|heic|heif)$/i, '')}.jpg`;
 
 /**
  * Reads one category file. Each `Name:` line starts a place, and the `Slot: value` lines under it fill it in.
@@ -89,4 +89,24 @@ export function readPlaces(dir: string): PlaceEntry[] {
       return { ...place, id: count === 1 ? base : `${base}-${count}`, category, file };
     }),
   );
+}
+
+/**
+ * Gives each place its photos: the files its Photos line names, then every photo in the folder of
+ * src/assets/photos named after it, in name order. `files` are paths inside src/assets/photos, such as
+ * `happy-lamb-1.jpg` or `Happy Lamb/IMG_1234.jpg`. A photo that matches no place stops the build.
+ */
+export function attachPhotos(places: PlaceEntry[], files: string[]): PlaceEntry[] {
+  const ids = new Set(places.map((p) => p.id));
+  const named = new Set(places.flatMap((p) => p.photos));
+  const folderOf = (file: string) => (file.includes('/') ? slugify(file.split('/')[0]) : undefined);
+  const unmatched = files.filter((file) => {
+    const folder = folderOf(file);
+    return folder ? !ids.has(folder) : !named.has(file);
+  });
+  if (unmatched.length > 0) {
+    throw new Error(unmatched.map((f) => `src/assets/photos/${f} matches no place. Move it into a folder named after its place.`).join('\n'));
+  }
+  const sorted = [...files].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  return places.map((p) => ({ ...p, photos: [...p.photos, ...sorted.filter((f) => folderOf(f) === p.id)] }));
 }
